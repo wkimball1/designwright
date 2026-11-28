@@ -30,11 +30,13 @@ A later tier cannot bypass a qualified earlier tier. New implementation requires
 Run these commands from the repository root before sharing or installing the package:
 
 ```text
+python -m pip install -r tools/requirements.txt
 python tools/validate_portable_plugin.py
+python tools/test_validate_portable_plugin.py
 hermes plugins doctor --ci .
 ```
 
-The first command checks the manifest values, the exact ten skills, frontmatter name matches, and the deliberate absence of MCP, native-plugin, and workflow files. The Hermes command exercises the installed runtime's portable-plugin validation. Both are intended to run locally; this bootstrap intentionally adds no GitHub Actions workflow.
+The validator checks the manifest values, the exact ten skills, and the deliberate absence of MCP, native-plugin, and workflow files. It parses each skill's frontmatter as YAML, so a description with an unquoted colon fails instead of being split on the first colon. The test command checks that behavior. The Hermes command exercises the installed runtime's portable-plugin validation. These checks are intended to run locally; this bootstrap intentionally adds no GitHub Actions workflow.
 
 ## Install and enable with Hermes
 

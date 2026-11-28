@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The local validator parses skill frontmatter as YAML. An unquoted colon in a description fails validation.
+
 ## 0.3.0
 
 - Added `designwright-ui-loop`: the standardized UI build conveyor — surface-mode picker, direction, component selection, craft gate, independent critique, visual verification, and decision log. Your agents' default UI process.
