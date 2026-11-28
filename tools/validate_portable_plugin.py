@@ -9,6 +9,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+try:
+    import yaml
+except ImportError:
+    yaml = None
+
 
 SCHEMA_URL = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 EXPECTED_MANIFEST = {
@@ -84,47 +89,93 @@ def _check_manifest(manifest: dict[str, Any], errors: list[str]) -> None:
             errors.append(f"plugin name is invalid: {name!r}")
 
 
-def _parse_frontmatter(content: str, expected_name: str) -> list[str]:
-    errors: list[str] = []
-    lines = content.splitlines()
-    if not lines or lines[0] != "---":
-        return ["frontmatter must start with --- at byte 0"]
+class RepeatedYamlKey(ValueError):
+    def __init__(self, key: object) -> None:
+        self.key = key
+        super().__init__(key)
 
+
+class _UniqueKeyLoader(yaml.SafeLoader if yaml is not None else object):
+    pass
+
+
+def _construct_unique_mapping(loader: yaml.SafeLoader, node: yaml.Node, deep: bool = False) -> dict[Any, Any]:
+    # PyYAML keeps the last duplicate key. A repeated name or description must fail.
+    mapping: dict[Any, Any] = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node, deep=deep)
+        if key in mapping:
+            raise RepeatedYamlKey(key)
+        mapping[key] = loader.construct_object(value_node, deep=deep)
+    return mapping
+
+
+if yaml is not None:
+    _UniqueKeyLoader.add_constructor(
+        yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,
+        _construct_unique_mapping,
+    )
+
+
+def _frontmatter_block(content: str) -> tuple[str | None, list[str]]:
+    lines = content.splitlines()
+    if not lines or lines[0] != "---" or not content.startswith("---"):
+        return None, ["frontmatter must start with --- at byte 0"]
     closing_index = next((index for index in range(1, len(lines)) if lines[index] == "---"), None)
     if closing_index is None:
-        return ["frontmatter is missing its closing ---"]
+        return None, ["frontmatter is missing its closing ---"]
+    errors: list[str] = []
     if not any(line.strip() for line in lines[closing_index + 1 :]):
         errors.append("skill body is empty")
+    return "\n".join(lines[1:closing_index]) + "\n", errors
 
-    fields: dict[str, str] = {}
-    for line_number, line in enumerate(lines[1:closing_index], start=2):
-        if not line.strip():
-            continue
-        if line[0].isspace():
-            # Nested YAML is valid; this validator only needs the required scalars.
-            continue
-        match = re.match(r"^([^:#][^:]*):(?:[ \t]*(.*))?$", line)
-        if not match:
-            errors.append(f"frontmatter line {line_number} is not a YAML mapping entry")
-            continue
-        key = match.group(1).strip()
-        value = (match.group(2) or "").strip()
-        if not FRONTMATTER_KEY_PATTERN.fullmatch(key):
+
+def _string_field(fields: dict[Any, Any], key: str, errors: list[str]) -> str | None:
+    if key not in fields or fields[key] is None:
+        errors.append(f"frontmatter {key} is missing")
+        return None
+    value = fields[key]
+    if not isinstance(value, str):
+        errors.append(f"frontmatter {key} must be a string")
+        return None
+    if not value.strip():
+        errors.append(f"frontmatter {key} is missing")
+        return None
+    return value
+
+
+def read_skill_frontmatter(content: str, expected_name: str) -> tuple[dict[str, Any] | None, list[str]]:
+    block, errors = _frontmatter_block(content)
+    if block is None:
+        return None, errors
+    if yaml is None:
+        errors.append("PyYAML is required to parse skill frontmatter")
+        return None, errors
+    try:
+        loaded = yaml.load(block, Loader=_UniqueKeyLoader)
+    except RepeatedYamlKey as exc:
+        errors.append(f"frontmatter repeats key {exc.key!r}")
+        return None, errors
+    except yaml.YAMLError as exc:
+        detail = str(exc).splitlines()[0].strip()
+        errors.append(f"frontmatter is not valid YAML: {detail}")
+        return None, errors
+    if not isinstance(loaded, dict):
+        errors.append("frontmatter must be a YAML mapping")
+        return None, errors
+
+    for key in loaded:
+        if not isinstance(key, str) or not FRONTMATTER_KEY_PATTERN.fullmatch(key):
             errors.append(f"frontmatter key {key!r} is invalid")
-            continue
-        if key in fields:
-            errors.append(f"frontmatter repeats key {key!r}")
-            continue
-        fields[key] = value
+    name = _string_field(loaded, "name", errors)
+    if name is not None and name != expected_name:
+        errors.append(f"frontmatter name {name!r} does not match directory {expected_name!r}")
+    _string_field(loaded, "description", errors)
+    return loaded, errors
 
-    if not fields.get("name"):
-        errors.append("frontmatter name is missing")
-    elif fields["name"] != expected_name:
-        errors.append(
-            f"frontmatter name {fields['name']!r} does not match directory {expected_name!r}"
-        )
-    if not fields.get("description"):
-        errors.append("frontmatter description is missing")
+
+def _parse_frontmatter(content: str, expected_name: str) -> list[str]:
+    _mapping, errors = read_skill_frontmatter(content, expected_name)
     return errors
 
 
@@ -186,7 +237,7 @@ def main() -> int:
         return 1
 
     print("PASS: plugin.json manifest matches the Designwright 0.3.0 contract")
-    print("PASS: ten required Agent Skills have matching frontmatter names")
+    print("PASS: ten required Agent Skills have YAML frontmatter and matching names")
     print("PASS: no MCP, native Hermes, or GitHub workflow content is present")
     print("Portable plugin validation passed.")
     return 0
