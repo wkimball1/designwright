@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Added v0.3 contract templates: `templates/STACK.md` (policy-gated `Allowed` / `Conditional` / `Blocked` stack matrix and UI/engine boundary), `templates/DESIGN.md` (anti-cliché bans, token roles, reference ledger), and `templates/UX_SPEC.md` (primary workspace, three-step critical path, required states, ergonomics).
+- Added `docs/taste-ledger.md` (append-only miss log) and `docs/maintenance-and-growth-plan.md` (per-project, monthly, and quarterly rhythms plus an intake filter).
+- `designwright-direction`: checks `STACK.md` eligibility before locking a direction, rejects unreasoned anti-cliché ban hits, works in skeleton then aesthetic passes, and records why alternatives were rejected.
+- `designwright-ui-loop`: adds a UX spec step between direction and component selection, and a runtime parity gate after implementation.
+- `designwright-verify-visual`: keeps the Playwright viewport matrix for web and adds a non-browser / desktop profile.
+- `designwright-independent-critique`: scores sameness, state clarity, and surface fit 0 to 2 against the project's contracts, and requires diff-backed closure.
+- Added `tools/validate_v03_additions.py`: checks the v0.3 templates and docs exist, every `STACK.md` runtime row has a valid status or placeholder, the decision log is present, `DESIGN.md` holds no reference URL, and the UX spec lists its required states.
+- The portable validator now also enforces Agent Skills portability rules locally (frontmatter keys, name format, 64/1024 length limits, resolving skill links, no symlinks), so the Hermes doctor is optional.
+- Tests cover both validators in `tools/test_validate_portable_plugin.py`. The portable manifest and the exact ten-skill contract are unchanged.
+- Templates ship as blanks: `STACK.md` statuses are placeholders, `DESIGN.md` token roles match `templates/design-tokens.template.json` and keep reference sources in the decision record, and UX states are product-neutral.
 - The local validator parses skill frontmatter as YAML. An unquoted colon in a description fails validation.
 
 ## 0.3.0

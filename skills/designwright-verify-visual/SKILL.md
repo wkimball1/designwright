@@ -19,9 +19,12 @@ responsive behavior. Do not use it for video rendering.
 
 ## Prerequisites
 
-The client must expose browser automation (Playwright MCP or equivalent).
-If none is available, stop and report that visual verification is blocked —
-do not claim the UI is verified.
+For web surfaces, the client must expose browser automation (Playwright
+MCP or equivalent). For a non-browser surface (desktop utility or native
+desktop, per the project's `STACK.md`), it must expose desktop capture or
+automation and follow the non-browser profile below. If neither is
+available, stop and report that visual verification is blocked — do not
+claim the UI is verified.
 
 ## Procedure
 
@@ -45,9 +48,25 @@ do not claim the UI is verified.
 6. **Hand off the evidence.** Keep the final clean captures with the
    deliverable. Note anything that could not be captured and why.
 
+## Non-browser / desktop profile
+
+Keep the Playwright viewport matrix for web apps. For desktop and other
+non-browser surfaces, replace step 3 with this profile and run the rest of
+the procedure unchanged:
+
+- **Window resize:** minimum supported, default, and maximized window sizes.
+- **DPI scaling:** 100%, 150%, and 200% display scaling.
+- **Keyboard and focus:** capture focus-visible state along the full keyboard
+  path of the critical flow, including shortcuts.
+- **Offline and error states:** network loss, intranet or service
+  unavailable, and auth or policy block, each with an actionable message.
+- **Real-fixture run:** execute the critical path end to end once against a
+  real (non-mock) fixture, not only synthetic data.
+
 ## Acceptance contract
 
-A UI passes when: every required state is captured at every matrix viewport,
+A UI passes when: every required state is captured at every matrix viewport
+or non-browser profile check,
 no defect from the hunt list is visible, interactions photographed actually
 work (the screenshot proves the state, the control proves the behavior),
 and the verifier role is separate from the implementer role.

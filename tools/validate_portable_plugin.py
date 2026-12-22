@@ -39,6 +39,13 @@ REQUIRED_SKILLS = {
 }
 PLUGIN_NAME_PATTERN = re.compile(r"^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$")
 FRONTMATTER_KEY_PATTERN = re.compile(r"^[A-Za-z0-9_-]+$")
+# Agent Skills portability rules, checked locally instead of relying on a runtime doctor.
+SKILL_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+SKILL_NAME_MAX = 64
+SKILL_DESCRIPTION_MAX = 1024
+SKILL_COMPATIBILITY_MAX = 500
+SKILL_FRONTMATTER_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+MARKDOWN_LINK_PATTERN = re.compile(r"\]\(([^)\s]+)\)")
 
 
 class DuplicateKeyError(ValueError):
@@ -167,10 +174,24 @@ def read_skill_frontmatter(content: str, expected_name: str) -> tuple[dict[str, 
     for key in loaded:
         if not isinstance(key, str) or not FRONTMATTER_KEY_PATTERN.fullmatch(key):
             errors.append(f"frontmatter key {key!r} is invalid")
+    unknown = sorted(str(key) for key in loaded if key not in SKILL_FRONTMATTER_KEYS)
+    if unknown:
+        errors.append(f"frontmatter has non-portable keys: {', '.join(unknown)}")
     name = _string_field(loaded, "name", errors)
-    if name is not None and name != expected_name:
-        errors.append(f"frontmatter name {name!r} does not match directory {expected_name!r}")
-    _string_field(loaded, "description", errors)
+    if name is not None:
+        if name != expected_name:
+            errors.append(f"frontmatter name {name!r} does not match directory {expected_name!r}")
+        if len(name) > SKILL_NAME_MAX or not SKILL_NAME_PATTERN.fullmatch(name):
+            errors.append(f"frontmatter name {name!r} must be 1-{SKILL_NAME_MAX} lowercase letters, digits, and single hyphens")
+    description = _string_field(loaded, "description", errors)
+    if description is not None and len(description) > SKILL_DESCRIPTION_MAX:
+        errors.append(f"frontmatter description is {len(description)} characters; the limit is {SKILL_DESCRIPTION_MAX}")
+    if "compatibility" in loaded:
+        compatibility = loaded["compatibility"]
+        if not isinstance(compatibility, str) or len(compatibility) > SKILL_COMPATIBILITY_MAX:
+            errors.append(f"frontmatter compatibility must be a string of at most {SKILL_COMPATIBILITY_MAX} characters")
+    if "metadata" in loaded and not isinstance(loaded["metadata"], dict):
+        errors.append("frontmatter metadata must be a mapping")
     return loaded, errors
 
 
@@ -208,6 +229,35 @@ def _check_skills(root: Path, errors: list[str]) -> None:
             errors.append(f"{skill_name}/SKILL.md: {message}")
 
 
+def _check_skill_links(root: Path, errors: list[str]) -> None:
+    # Relative links in a skill must resolve inside that skill's own directory.
+    for skill_name in sorted(REQUIRED_SKILLS):
+        skill_dir = root / "skills" / skill_name
+        for doc in sorted(skill_dir.rglob("*.md")) if skill_dir.is_dir() else []:
+            try:
+                text = doc.read_text(encoding="utf-8")
+            except (OSError, UnicodeError):
+                continue
+            for target in MARKDOWN_LINK_PATTERN.findall(text):
+                if re.match(r"^[a-z][a-z0-9+.-]*:", target) or target.startswith("#"):
+                    continue
+                path = target.split("#", 1)[0]
+                resolved = (doc.parent / path).resolve()
+                rel_doc = doc.relative_to(root).as_posix()
+                if not resolved.is_relative_to(skill_dir.resolve()):
+                    errors.append(f"{rel_doc}: link {target!r} leaves the skill directory")
+                elif not resolved.exists():
+                    errors.append(f"{rel_doc}: link {target!r} does not resolve")
+
+
+def _check_no_symlinks(root: Path, errors: list[str]) -> None:
+    for path in sorted(root.rglob("*")):
+        if ".git" in path.relative_to(root).parts:
+            continue
+        if path.is_symlink():
+            errors.append(f"unexpected symlink in package: {path.relative_to(root).as_posix()}")
+
+
 def _check_forbidden_content(root: Path, errors: list[str]) -> None:
     for filename in ("mcp.json", "plugin.yaml", "plugin.yml"):
         if (root / filename).exists():
@@ -223,6 +273,8 @@ def validate(root: Path) -> list[str]:
     if manifest is not None:
         _check_manifest(manifest, errors)
     _check_skills(root, errors)
+    _check_skill_links(root, errors)
+    _check_no_symlinks(root, errors)
     _check_forbidden_content(root, errors)
     return errors
 
@@ -238,6 +290,7 @@ def main() -> int:
 
     print("PASS: plugin.json manifest matches the Designwright 0.3.0 contract")
     print("PASS: ten required Agent Skills have YAML frontmatter and matching names")
+    print("PASS: skill frontmatter keys, name format, and length limits are portable; skill links resolve; no symlinks")
     print("PASS: no MCP, native Hermes, or GitHub workflow content is present")
     print("Portable plugin validation passed.")
     return 0
