@@ -45,7 +45,13 @@ claim the UI is verified.
    re-capture the affected states and viewports. Repeat until a full matrix
    capture is clean. Cap at three cycles; if defects persist, escalate to
    the user with the evidence attached.
-6. **Hand off the evidence.** Keep the final clean captures with the
+6. **Offer the optional tests when they fit.** For a new screen, a big
+   redesign, a dense work tool, or two versions that are close, offer the
+   fitting test from
+   [`references/optional-tests.md`](references/optional-tests.md) in one
+   question with its cost and gain. Never run one unasked, and do not raise
+   them for a small change.
+7. **Hand off the evidence.** Keep the final clean captures with the
    deliverable. Note anything that could not be captured and why.
 
 ## Non-browser / desktop profile

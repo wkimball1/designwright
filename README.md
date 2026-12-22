@@ -10,7 +10,7 @@ This package provides exactly ten portable Agent Skills:
 - `designwright-direction` turns project evidence and user goals into an approved design direction, with an optional divergent mode for big redesigns (two independent designers, cross-critique, a blind deciding reviewer).
 - `designwright-component-intelligence` records ordered, evidence-backed component selection.
 - `designwright-ui-loop` runs the standardized UI build conveyor: surface mode, direction, UX spec, component selection, runtime parity gate, craft gate, independent critique, visual verification, decision log.
-- `designwright-verify-visual` verifies built UI with real browser screenshots at the viewport matrix — it selects the client's Playwright MCP and bundles no renderer — plus a non-browser profile (window size, DPI, keyboard focus, offline/error, real fixture) for desktop surfaces.
+- `designwright-verify-visual` verifies built UI with real browser screenshots at the viewport matrix — it selects the client's Playwright MCP and bundles no renderer — plus a non-browser profile (window size, DPI, keyboard focus, offline/error, real fixture) for desktop surfaces. It can also offer three optional tests, never run unasked: script checks, a hands-on test by a fresh agent, and an unlabeled side by side.
 - `designwright-data-density` keeps data-dense screens production-ready: tables, states, scale, charts, keyboard access.
 - `designwright-evidence-loop` runs the bounded design-to-verification workflow.
 - `designwright-independent-critique` gives a separate reviewer a structured critique and closure contract.
