@@ -9,8 +9,8 @@ This package provides exactly ten portable Agent Skills:
 - `designwright-init` maps a project and proposes metadata without editing product code.
 - `designwright-direction` turns project evidence and user goals into an approved design direction.
 - `designwright-component-intelligence` records ordered, evidence-backed component selection.
-- `designwright-ui-loop` runs the standardized UI build conveyor: surface mode, direction, component selection, craft gate, independent critique, visual verification, decision log.
-- `designwright-verify-visual` verifies built UI with real browser screenshots at the viewport matrix — it selects the client's Playwright MCP and bundles no renderer.
+- `designwright-ui-loop` runs the standardized UI build conveyor: surface mode, direction, UX spec, component selection, runtime parity gate, craft gate, independent critique, visual verification, decision log.
+- `designwright-verify-visual` verifies built UI with real browser screenshots at the viewport matrix — it selects the client's Playwright MCP and bundles no renderer — plus a non-browser profile (window size, DPI, keyboard focus, offline/error, real fixture) for desktop surfaces.
 - `designwright-data-density` keeps data-dense screens production-ready: tables, states, scale, charts, keyboard access.
 - `designwright-evidence-loop` runs the bounded design-to-verification workflow.
 - `designwright-independent-critique` gives a separate reviewer a structured critique and closure contract.
@@ -33,10 +33,12 @@ Run these commands from the repository root before sharing or installing the pac
 python -m pip install -r tools/requirements.txt
 python tools/validate_portable_plugin.py
 python tools/test_validate_portable_plugin.py
-hermes plugins doctor --ci .
+python tools/validate_v03_additions.py
 ```
 
-The validator checks the manifest values, the exact ten skills, and the deliberate absence of MCP, native-plugin, and workflow files. It parses each skill's frontmatter as YAML, so a description with an unquoted colon fails instead of being split on the first colon. The test command checks that behavior. The Hermes command exercises the installed runtime's portable-plugin validation. These checks are intended to run locally; this bootstrap intentionally adds no GitHub Actions workflow.
+Optional, when a Hermes runtime is installed: `hermes plugins doctor --ci .`
+
+The validator checks the manifest values, the exact ten skills, and the deliberate absence of MCP, native-plugin, and workflow files. It parses each skill's frontmatter as YAML, so a description with an unquoted colon fails instead of being split on the first colon. It also enforces the portable Agent Skills rules locally, so no runtime is required: only portable frontmatter keys, lowercase hyphenated names of at most 64 characters, descriptions of at most 1024 characters, relative links that resolve inside each skill, and no symlinks. The test command checks that behavior. `validate_v03_additions.py` checks that the v0.3 contract templates (`templates/STACK.md`, `templates/DESIGN.md`, `templates/UX_SPEC.md`), `docs/taste-ledger.md`, and `docs/maintenance-and-growth-plan.md` exist; that every `STACK.md` runtime row has an `Allowed`, `Conditional`, or `Blocked` status (or a placeholder) and the decision log is present; that `DESIGN.md` carries no reference URL; and that the UX spec lists its required states. See `docs/maintenance-and-growth-plan.md` for the per-project, monthly, and quarterly maintenance rhythms. The optional Hermes command additionally exercises an installed runtime's own portable-plugin validation. These checks are intended to run locally; this bootstrap intentionally adds no GitHub Actions workflow.
 
 ## Install and enable with Hermes
 

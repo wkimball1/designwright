@@ -6,12 +6,15 @@ validation. A line split on the first colon accepts that description.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 import validate_portable_plugin as validator
+import validate_v03_additions as v03
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,6 +75,126 @@ class FrontmatterYamlTests(unittest.TestCase):
 
     def test_repository_skills_pass(self) -> None:
         self.assertEqual(validator.validate(ROOT), [])
+
+
+class PortableSkillRuleTests(unittest.TestCase):
+    """Local stand-ins for the runtime doctor: Agent Skills portability rules."""
+
+    def _copy(self) -> Path:
+        temp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, temp)
+        dest = Path(temp) / "plugin"
+        shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(".git"))
+        return dest
+
+    def _skill_text(self) -> str:
+        return (ROOT / "skills" / SKILL / "SKILL.md").read_text(encoding="utf-8")
+
+    def test_uppercase_name_fails(self) -> None:
+        content = self._skill_text().replace(f"name: {SKILL}", "name: Designwright-Data-Density", 1)
+        _mapping, errors = validator.read_skill_frontmatter(content, "Designwright-Data-Density")
+        self.assertEqual(
+            errors,
+            ["frontmatter name 'Designwright-Data-Density' must be 1-64 lowercase letters, digits, and single hyphens"],
+        )
+
+    def test_overlong_description_fails(self) -> None:
+        content = _with_description(f"description: {'x' * 1025}")
+        _mapping, errors = validator.read_skill_frontmatter(content, SKILL)
+        self.assertEqual(errors, ["frontmatter description is 1025 characters; the limit is 1024"])
+
+    def test_non_portable_key_fails(self) -> None:
+        content = self._skill_text().replace("license: MIT", "license: MIT\nmodel: opus", 1)
+        _mapping, errors = validator.read_skill_frontmatter(content, SKILL)
+        self.assertEqual(errors, ["frontmatter has non-portable keys: model"])
+
+    def test_broken_skill_link_fails(self) -> None:
+        root = self._copy()
+        (root / "skills" / "designwright-direction" / "references" / "comparative-reference-intake.md").unlink()
+        self.assertEqual(
+            validator.validate(root),
+            [
+                "skills/designwright-direction/SKILL.md: link "
+                "'references/comparative-reference-intake.md' does not resolve"
+            ],
+        )
+
+    def test_symlink_fails(self) -> None:
+        root = self._copy()
+        (root / "docs" / "linked.md").symlink_to(root / "README.md")
+        self.assertEqual(validator.validate(root), ["unexpected symlink in package: docs/linked.md"])
+
+
+class V03AdditionsTests(unittest.TestCase):
+    def _copy(self) -> Path:
+        temp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, temp)
+        dest = Path(temp) / "plugin"
+        shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(".git"))
+        return dest
+
+    def _run(self, root: Path) -> tuple[int, str]:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = v03.main(str(root))
+        return code, out.getvalue()
+
+    def _edit(self, root: Path, rel: str, old: str, new: str) -> None:
+        path = root / rel
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+    def test_repository_passes_v03_checks(self) -> None:
+        self.assertEqual(v03.check(ROOT), [])
+
+    def test_missing_stack_template_fails(self) -> None:
+        root = self._copy()
+        (root / "templates" / "STACK.md").unlink()
+        code, output = self._run(root)
+        self.assertEqual(code, 1)
+        self.assertEqual(output, "ERROR: Missing required file: templates/STACK.md\n")
+
+    def test_missing_maintenance_plan_fails(self) -> None:
+        root = self._copy()
+        (root / "docs" / "maintenance-and-growth-plan.md").unlink()
+        self.assertEqual(v03.check(root), ["Missing required file: docs/maintenance-and-growth-plan.md"])
+
+    def test_stack_without_runtime_rows_fails(self) -> None:
+        root = self._copy()
+        path = root / "templates" / "STACK.md"
+        kept = [line for line in path.read_text(encoding="utf-8").splitlines() if not line.startswith("| `<runtime")]
+        path.write_text("\n".join(kept) + "\n", encoding="utf-8")
+        self.assertEqual(v03.check(root), ["templates/STACK.md eligibility table has no runtime rows"])
+
+    def test_stack_invalid_status_fails(self) -> None:
+        root = self._copy()
+        self._edit(root, "templates/STACK.md", "| `<status>` |", "| Maybe |")
+        self.assertEqual(
+            v03.check(root),
+            [
+                "templates/STACK.md row '`<runtime, e.g. .NET / C#>`' has status 'Maybe'; "
+                "use Allowed, Conditional, Blocked, or a <placeholder>"
+            ],
+        )
+
+    def test_stack_without_decision_log_fails(self) -> None:
+        root = self._copy()
+        self._edit(root, "templates/STACK.md", "## 4. Decision Log", "## 4. Notes")
+        self.assertEqual(v03.check(root), ["templates/STACK.md is missing section: ## 4. Decision Log"])
+
+    def test_design_with_reference_url_fails(self) -> None:
+        root = self._copy()
+        self._edit(root, "templates/DESIGN.md", "`<ID>`", "https://example.com/ref")
+        self.assertEqual(
+            v03.check(root),
+            ["templates/DESIGN.md contains a URL; reference sources belong in the decision record"],
+        )
+
+    def test_ux_spec_missing_state_fails(self) -> None:
+        root = self._copy()
+        self._edit(root, "templates/UX_SPEC.md", "  - Undo / Revert", "  - Revert")
+        self.assertEqual(v03.check(root), ["templates/UX_SPEC.md is missing required state: Undo"])
 
 
 if __name__ == "__main__":

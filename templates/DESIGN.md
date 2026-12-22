@@ -1,0 +1,27 @@
+# DESIGN.md — Direction & Anti-Default Contract
+
+Copy this template into a project as a proposed `DESIGN.md` only after the direction is approved. Fill it from project evidence; nothing here is a default identity.
+
+## 1. Point of View (Pick One)
+- Archetype: `<e.g., Technical Instrument | Editorial Broadsheet | Tactile Studio | High-Density Ops>`
+- Primary Job Tone: `<calm, fast, auditable, expressive>`
+
+## 2. Explicit Anti-Cliché Bans (Unless Brief Demands Otherwise)
+- No unprompted warm-cream / parchment AI surfaces.
+- No default purple-to-blue gradients or uniform rounded-card bento grids.
+- No decorative SaaS marketing headers on utilities or converters.
+- No raw shadows without elevation rules or uncalibrated contrast.
+
+## 3. Token Roles (Owning Layer: CSS / Theme)
+Role names match `templates/design-tokens.template.json`. Values come from the project, never from this template.
+- Surfaces: `surface`, `surface-raised`, `surface-sunken`, `line`
+- Ink: `ink`, `ink-secondary`, `ink-tertiary`
+- Accent & Semantic: `accent`, `accent-ink`, `success`, `warning`, `danger`, `info` (status is dot + text, never color alone)
+- Type: exactly three roles, `display`, `body`, and `data` (tabular numerals)
+- Motion: duration scale, easing, `prefers-reduced-motion` fallback.
+
+## 4. Comparative Reference Gate (If Used)
+Reference names, URLs, source pins, and license evidence stay in the project's decision record, never in this file (see `skills/designwright-direction/references/comparative-reference-intake.md`).
+- Reference decision record ID: `<ID>`
+- Source-influence cap respected (max 1 adopted principle per reference; <= 1/3 of packet weight): `<pass/fail>`
+- Blind origin check: `<pass/fail + reviewer>`
