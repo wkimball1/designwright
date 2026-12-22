@@ -7,7 +7,7 @@ Designwright is a skills-first package in the portable Agent Plugins v1 format. 
 This package provides exactly ten portable Agent Skills:
 
 - `designwright-init` maps a project and proposes metadata without editing product code.
-- `designwright-direction` turns project evidence and user goals into an approved design direction.
+- `designwright-direction` turns project evidence and user goals into an approved design direction, with an optional divergent mode for big redesigns (two independent designers, cross-critique, a blind deciding reviewer).
 - `designwright-component-intelligence` records ordered, evidence-backed component selection.
 - `designwright-ui-loop` runs the standardized UI build conveyor: surface mode, direction, UX spec, component selection, runtime parity gate, craft gate, independent critique, visual verification, decision log.
 - `designwright-verify-visual` verifies built UI with real browser screenshots at the viewport matrix — it selects the client's Playwright MCP and bundles no renderer — plus a non-browser profile (window size, DPI, keyboard focus, offline/error, real fixture) for desktop surfaces.

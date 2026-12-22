@@ -115,7 +115,9 @@ class PortableSkillRuleTests(unittest.TestCase):
             validator.validate(root),
             [
                 "skills/designwright-direction/SKILL.md: link "
-                "'references/comparative-reference-intake.md' does not resolve"
+                "'references/comparative-reference-intake.md' does not resolve",
+                "skills/designwright-direction/references/divergent-redesign-mode.md: link "
+                "'comparative-reference-intake.md' does not resolve",
             ],
         )
 
@@ -195,6 +197,62 @@ class V03AdditionsTests(unittest.TestCase):
         root = self._copy()
         self._edit(root, "templates/UX_SPEC.md", "  - Undo / Revert", "  - Revert")
         self.assertEqual(v03.check(root), ["templates/UX_SPEC.md is missing required state: Undo"])
+
+
+class DivergentRedesignModeTests(unittest.TestCase):
+    """The optional big-redesign mode lives inside an existing skill, not as an eleventh one."""
+
+    MODE = ROOT / "skills" / "designwright-direction" / "references" / "divergent-redesign-mode.md"
+
+    def test_mode_is_a_direction_reference_not_a_skill(self) -> None:
+        self.assertTrue(self.MODE.is_file())
+        self.assertEqual(list((ROOT / "skills" / "designwright-direction" / "references").rglob("SKILL.md")), [])
+
+    def test_skills_point_to_the_mode(self) -> None:
+        direction = (ROOT / "skills" / "designwright-direction" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("](references/divergent-redesign-mode.md)", direction)
+        self.assertIn("never start it unasked", direction)
+        loop = (ROOT / "skills" / "designwright-ui-loop" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("## Optional modes", loop)
+        self.assertIn("never starts unasked", loop)
+        self.assertIn("once per piece of work", loop)
+        self.assertIn("`.design/decisions.md`", loop)
+        critique = (ROOT / "skills" / "designwright-independent-critique" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("divergent redesign mode", critique)
+
+    def test_mode_keeps_its_required_parts(self) -> None:
+        text = self.MODE.read_text(encoding="utf-8")
+        for part in (
+            "It never starts unasked",
+            "## When to offer it",
+            "Offer it once per piece of work",
+            "do not offer it again unless the owner raises it",
+            "Cost:",
+            "Gain:",
+            "one project",
+            "different models",
+            "never by the other designer",
+            "Label the directions 1 and 2 at random",
+            "never real user or client records",
+            "dark and light",
+            "every prompt given to each role",
+            "turned-down lists with reasons",
+            "the final values",
+            "**On a yes,**",
+            "**On a no,**",
+            "Do not offer it for",
+            "**Evidence so far:**",
+            "**Single-model fallback:**",
+            "**Share one fixture set.**",
+            "**Draw pictures before code.**",
+            "**Give each color one meaning.**",
+            "**Cross-critique once.**",
+            "**Revise once.**",
+            "**Decide blind.**",
+            "question that structure and the flow",
+            "## Kept record",
+        ):
+            self.assertIn(part, text)
 
 
 if __name__ == "__main__":
