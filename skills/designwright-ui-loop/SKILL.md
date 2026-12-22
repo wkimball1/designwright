@@ -70,6 +70,8 @@ non-visual engineering.
 9. **Verify visually.** Run `designwright-verify-visual`: capture required
    states at the viewport matrix, inspect the evidence, fix, re-shoot.
    A screenshot alone is not proof — the verifier role stays separate.
+   When its triggers fit, that skill offers optional tests: script checks,
+   a hands-on test, or a side by side (see Optional modes).
 10. **Log decisions.** Append to the project's `.design/decisions.md`: date,
    decision, rationale, alternatives rejected, approver. Future sessions
    read it instead of re-litigating settled choices.
@@ -77,13 +79,13 @@ non-visual engineering.
 ## Optional modes
 
 Some steps carry an optional mode, such as Direction's divergent redesign
-mode. An optional mode never starts unasked. When its stated trigger fits,
-offer it once per piece of work, in one question with one line on its cost
-and its gain. Read `.design/decisions.md` first, and after a no, do not
-offer it again unless the owner raises it. On a yes, run it; on a no or no
-answer, continue the standard loop and log the answer in
-`.design/decisions.md`. Any optional mode added later follows the same
-rule.
+mode or Verify Visual's optional tests. An optional mode never starts
+unasked. When its stated trigger fits, offer it once per piece of work, in
+one question with one line on its cost and its gain. Read
+`.design/decisions.md` first, and after a no, do not offer it again unless
+the owner raises it. On a yes, run it; on a no or no answer, continue the
+standard loop and log the answer in `.design/decisions.md`. Any optional
+mode added later follows the same rule.
 
 ## Default quality bar
 
