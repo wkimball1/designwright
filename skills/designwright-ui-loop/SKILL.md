@@ -29,7 +29,9 @@ non-visual engineering.
    change, run `designwright-direction`: it presents two or three genuinely
    different directions — layout thesis, color/type/spacing roles, responsive
    rules — and the loop PAUSES for your pick before any code is written.
-   For constrained changes, reuse the approved direction.
+   For constrained changes, reuse the approved direction. For a big
+   redesign, offer Direction's optional divergent mode (see Optional
+   modes); the loop still pauses for the owner's approval.
 3. **Write the UX spec.** After the direction pick and before component
    selection, record the primary workspace, a critical path of three steps
    or fewer, required states, and the ergonomics matrix in the project's
@@ -71,6 +73,17 @@ non-visual engineering.
 10. **Log decisions.** Append to the project's `.design/decisions.md`: date,
    decision, rationale, alternatives rejected, approver. Future sessions
    read it instead of re-litigating settled choices.
+
+## Optional modes
+
+Some steps carry an optional mode, such as Direction's divergent redesign
+mode. An optional mode never starts unasked. When its stated trigger fits,
+offer it once per piece of work, in one question with one line on its cost
+and its gain. Read `.design/decisions.md` first, and after a no, do not
+offer it again unless the owner raises it. On a yes, run it; on a no or no
+answer, continue the standard loop and log the answer in
+`.design/decisions.md`. Any optional mode added later follows the same
+rule.
 
 ## Default quality bar
 

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added an optional divergent redesign mode to `designwright-direction` (`references/divergent-redesign-mode.md`) for big redesigns: two designers work apart from one brief and one shared fixture set, cross-critique, one revision round, a blind deciding reviewer, pictures before code, one meaning per color, and a kept record. It is offered once when a trigger fits and never started unasked; a no falls back to the normal procedure. It works with a single model and has been tried on one project so far. `designwright-ui-loop` adds a short Optional modes rule for this and any later mode. Still exactly ten skills.
 - Added v0.3 contract templates: `templates/STACK.md` (policy-gated `Allowed` / `Conditional` / `Blocked` stack matrix and UI/engine boundary), `templates/DESIGN.md` (anti-cliché bans, token roles, reference ledger), and `templates/UX_SPEC.md` (primary workspace, three-step critical path, required states, ergonomics).
 - Added `docs/taste-ledger.md` (append-only miss log) and `docs/maintenance-and-growth-plan.md` (per-project, monthly, and quarterly rhythms plus an intake filter).
 - `designwright-direction`: checks `STACK.md` eligibility before locking a direction, rejects unreasoned anti-cliché ban hits, works in skeleton then aesthetic passes, and records why alternatives were rejected.

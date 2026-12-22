@@ -10,7 +10,7 @@ Use this skill after an implementer has produced a bounded rendered result and i
 
 ## Independence boundary
 
-The critic must be distinct from the implementer for material work. Where practical, review neutralized rendered evidence before reading implementation rationale. The verifier is a separate role again: the critic identifies and prioritizes problems; the verifier reproduces the path and decides whether gates pass.
+The critic must be distinct from the implementer for material work. Where practical, review neutralized rendered evidence before reading implementation rationale. In Direction's optional divergent redesign mode, the cross-critic reviews one direction without seeing the other, and the deciding reviewer is not told who made which. The verifier is a separate role again: the critic identifies and prioritizes problems; the verifier reproduces the path and decides whether gates pass.
 
 ## Procedure
 
