@@ -1,0 +1,148 @@
+{
+  "id": "bold-marketing",
+  "name": "Bold Marketing",
+  "summary": "Landing pages and product launches. High-contrast ink, burnt-orange accent, large display type, sparse layout.",
+  "themeMode": "base-kit",
+  "profileFit": [
+    "marketing-site"
+  ],
+  "themeToggle": "settings",
+  "surfaceFamily": "neutral-launch",
+  "color": {
+    "light": {
+      "surface": "#f7f7f5",
+      "surface-raised": "#ffffff",
+      "surface-sunken": "#ecece8",
+      "line": "#8a8a84",
+      "ink": "#111110",
+      "ink-secondary": "#3a3a36",
+      "ink-tertiary": "#555550",
+      "accent": "#c2410c",
+      "accent-ink": "#ffffff",
+      "success": "#166534",
+      "warning": "#9a3412",
+      "danger": "#b91c1c",
+      "info": "#1d4ed8",
+      "accent_fill": "#c2410c",
+      "accent_text": "#9a3412",
+      "accent_wash": "#f8ebe4",
+      "on_accent": "#ffffff"
+    },
+    "dark": {
+      "surface": "#121211",
+      "surface-raised": "#1c1c1a",
+      "surface-sunken": "#0b0b0a",
+      "line": "#6f6f68",
+      "ink": "#f5f5f2",
+      "ink-secondary": "#c8c8c0",
+      "ink-tertiary": "#9c9c94",
+      "accent": "#fb923c",
+      "accent-ink": "#2a1206",
+      "success": "#4ade80",
+      "warning": "#fdba74",
+      "danger": "#f87171",
+      "info": "#93c5fd",
+      "accent_fill": "#fb923c",
+      "accent_text": "#fb923c",
+      "accent_wash": "#2a1c12",
+      "on_accent": "#2a1206"
+    }
+  },
+  "type": {
+    "roles": {
+      "display": {
+        "stack": "Outfit, 'Source Sans 3', system-ui, sans-serif",
+        "weight": 720,
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "stack": "'Source Sans 3', system-ui, sans-serif",
+        "weight": 450,
+        "license": "OFL-1.1"
+      },
+      "data": {
+        "stack": "'IBM Plex Mono', ui-monospace, monospace",
+        "weight": 500,
+        "license": "OFL-1.1",
+        "slashedZero": true
+      }
+    },
+    "scale": [
+      14,
+      16,
+      18,
+      24,
+      40,
+      64
+    ]
+  },
+  "spacing": {
+    "density": "sparse",
+    "scale": [
+      8,
+      12,
+      16,
+      24,
+      40,
+      64,
+      96
+    ]
+  },
+  "radius": {
+    "control": 10,
+    "card": 16,
+    "pill": 999
+  },
+  "motion": {
+    "durationMs": [
+      140,
+      200,
+      280
+    ],
+    "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  },
+  "components": {
+    "button": {
+      "height": 48,
+      "paddingX": 20
+    },
+    "input": {
+      "height": 48
+    },
+    "tableRow": {
+      "height": 48
+    }
+  },
+  "states": {
+    "loading": "button busy state with the original label reserved",
+    "empty": "not used on a launch page; waitlist empty is a prompt",
+    "error": "form error beside the field, never a toast alone",
+    "success": "confirmation that names what was submitted"
+  },
+  "carbon_index_tokens": {
+    "light": {
+      "accent": "#c2410c",
+      "bg": "#f7f7f5",
+      "fg": "#111110",
+      "muted": "#3a3a36",
+      "danger": "#b91c1c",
+      "success": "#166534",
+      "radius": "10px",
+      "space": "16px",
+      "duration": "200ms",
+      "ease": "ease-out"
+    },
+    "dark": {
+      "accent": "#fb923c",
+      "bg": "#121211",
+      "fg": "#f5f5f2",
+      "muted": "#c8c8c0",
+      "danger": "#f87171",
+      "success": "#4ade80",
+      "radius": "10px",
+      "space": "16px",
+      "duration": "200ms",
+      "ease": "ease-out"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+/* Playful Consumer tokens. Light and dark are designed separately. */
+:root, [data-theme="light"] {
+  --surface: #f4f7fb;
+  --surface-raised: #ffffff;
+  --surface-sunken: #e7eef6;
+  --line: #7b8ea3;
+  --ink: #142033;
+  --ink-secondary: #334155;
+  --ink-tertiary: #4b5d73;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --success: #157a3a;
+  --warning: #9a4d00;
+  --danger: #be123c;
+  --info: #1d4ed8;
+  --accent_fill: #0f766e;
+  --accent_text: #0f766e;
+  --accent_wash: #e6f4f2;
+  --on_accent: #ffffff;
+}
+[data-theme="dark"] {
+  --surface: #101826;
+  --surface-raised: #1a2436;
+  --surface-sunken: #0b111b;
+  --line: #64748b;
+  --ink: #eef4ff;
+  --ink-secondary: #c0cde0;
+  --ink-tertiary: #93a4bb;
+  --accent: #2dd4bf;
+  --accent-ink: #04211c;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --info: #7dd3fc;
+  --accent_fill: #2dd4bf;
+  --accent_text: #2dd4bf;
+  --accent_wash: #0d2422;
+  --on_accent: #04211c;
+}
+:root {
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --weight-display: 700;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --weight-body: 450;
+  --font-data: 'IBM Plex Mono', ui-monospace, monospace;
+  --weight-data: 500;
+  --text-1: 13px;
+  --text-2: 15px;
+  --text-3: 16px;
+  --text-4: 20px;
+  --text-5: 28px;
+  --text-6: 36px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}

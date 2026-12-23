@@ -1,0 +1,148 @@
+{
+  "id": "crisp-utility",
+  "name": "Crisp Utility",
+  "summary": "Dense work tools, dashboards, and data converters. Cool gray surfaces, compact type, quiet chrome.",
+  "themeMode": "base-kit",
+  "profileFit": [
+    "internal-b2b-tool"
+  ],
+  "themeToggle": "icon",
+  "surfaceFamily": "cool-neutral",
+  "color": {
+    "light": {
+      "surface": "#f3f5f7",
+      "surface-raised": "#ffffff",
+      "surface-sunken": "#e6ebf0",
+      "line": "#7d8b9a",
+      "ink": "#12161c",
+      "ink-secondary": "#3a4554",
+      "ink-tertiary": "#546070",
+      "accent": "#0b57d0",
+      "accent-ink": "#ffffff",
+      "success": "#0b6b38",
+      "warning": "#8a4b00",
+      "danger": "#b42318",
+      "info": "#0b4f8a",
+      "accent_fill": "#0b57d0",
+      "accent_text": "#0b57d0",
+      "accent_wash": "#e7f0ff",
+      "on_accent": "#ffffff"
+    },
+    "dark": {
+      "surface": "#10151c",
+      "surface-raised": "#1a212b",
+      "surface-sunken": "#0b0e13",
+      "line": "#6b7c90",
+      "ink": "#e8eef6",
+      "ink-secondary": "#b7c2d0",
+      "ink-tertiary": "#93a0b0",
+      "accent": "#7eb0ff",
+      "accent-ink": "#071018",
+      "success": "#5dcea0",
+      "warning": "#f0c14d",
+      "danger": "#ff8a80",
+      "info": "#7ec8ff",
+      "accent_fill": "#7eb0ff",
+      "accent_text": "#7eb0ff",
+      "accent_wash": "#152033",
+      "on_accent": "#071018"
+    }
+  },
+  "type": {
+    "roles": {
+      "display": {
+        "stack": "'IBM Plex Sans', system-ui, sans-serif",
+        "weight": 650,
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "stack": "'IBM Plex Sans', system-ui, sans-serif",
+        "weight": 450,
+        "license": "OFL-1.1"
+      },
+      "data": {
+        "stack": "'IBM Plex Mono', ui-monospace, monospace",
+        "weight": 500,
+        "license": "OFL-1.1",
+        "slashedZero": true
+      }
+    },
+    "scale": [
+      12,
+      13,
+      14,
+      16,
+      20,
+      28
+    ]
+  },
+  "spacing": {
+    "density": "dense",
+    "scale": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40
+    ]
+  },
+  "radius": {
+    "control": 4,
+    "card": 6,
+    "pill": 999
+  },
+  "motion": {
+    "durationMs": [
+      80,
+      120,
+      160
+    ],
+    "easing": "ease-out"
+  },
+  "components": {
+    "button": {
+      "height": 32,
+      "paddingX": 10
+    },
+    "input": {
+      "height": 32
+    },
+    "tableRow": {
+      "height": 32
+    }
+  },
+  "states": {
+    "loading": "skeleton rows matching the table",
+    "empty": "reason plus the next operator action",
+    "error": "named failure, preserved filters, retry",
+    "success": "inline confirmation on the changed row"
+  },
+  "carbon_index_tokens": {
+    "light": {
+      "accent": "#0b57d0",
+      "bg": "#f3f5f7",
+      "fg": "#12161c",
+      "muted": "#3a4554",
+      "danger": "#b42318",
+      "success": "#0b6b38",
+      "radius": "4px",
+      "space": "12px",
+      "duration": "120ms",
+      "ease": "ease-out"
+    },
+    "dark": {
+      "accent": "#7eb0ff",
+      "bg": "#10151c",
+      "fg": "#e8eef6",
+      "muted": "#b7c2d0",
+      "danger": "#ff8a80",
+      "success": "#5dcea0",
+      "radius": "4px",
+      "space": "12px",
+      "duration": "120ms",
+      "ease": "ease-out"
+    }
+  }
+}

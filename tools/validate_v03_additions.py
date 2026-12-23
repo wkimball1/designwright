@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Designwright v0.3 contract templates and governance docs.
+"""Validate the Designwright contract templates, governance docs, and v0.5 additions.
 
 Skill frontmatter (including unquoted colons) is validated as YAML by
 validate_portable_plugin.py, so it is not re-checked here.
@@ -7,9 +7,12 @@ validate_portable_plugin.py, so it is not re-checked here.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
+
+from validate_theme import check_path as check_theme_path
 
 REQUIRED_FILES = [
     "templates/STACK.md",
@@ -17,11 +20,72 @@ REQUIRED_FILES = [
     "templates/UX_SPEC.md",
     "docs/taste-ledger.md",
     "docs/maintenance-and-growth-plan.md",
+    "rules/invariants.md",
+    "patterns/patterns.json",
+    "recipes/index.json",
+    "recipes/microcopy.md",
+    "rubrics/ux-rubric.md",
+    "kits/README.md",
+    "tools/validate_theme.py",
+    "tools/save_theme.py",
+    "skills/designwright-verify-visual/scripts/page-checks.js",
+    "skills/designwright-verify-visual/references/optional-tests.md",
+]
+REQUIRED_PROFILES = [
+    "profiles/marketing-site.json",
+    "profiles/internal-b2b-tool.json",
+    "profiles/consumer-mobile-app.json",
+    "profiles/operational-workbench.json",
+]
+REQUIRED_KITS = [
+    "crisp-utility",
+    "dark-technical",
+    "warm-editorial",
+    "bold-marketing",
+    "playful-consumer",
+    "signal-workbench",
+]
+REQUIRED_RECIPES = [
+    "overlay-dialog",
+    "side-drawer",
+    "toast-feedback",
+    "inline-validation",
+    "empty-state",
+    "download-export",
+    "icon-theme-toggle",
+    "skeleton-loading",
+    "error-retry",
+    "settings-theme",
+    "side-by-side-evidence",
 ]
 STACK_STATUSES = {"Allowed", "Conditional", "Blocked"}
 UX_REQUIRED_STATES = ["Empty", "Loading", "Warning", "Error", "Undo"]
 URL_PATTERN = re.compile(r"https?://", re.IGNORECASE)
 PLACEHOLDER_PATTERN = re.compile(r"^`?<[^>]+>`?$")
+INVARIANT_MARKERS = [
+    "Overlay dismissal",
+    "Focus return",
+    "Theme toggle",
+    "Action feedback",
+    "WCAG AA contrast",
+    "Keyboard navigation",
+    "No horizontal overflow",
+    "Visual hierarchy",
+    "Anti-AI-slop",
+    "Named controls",
+    "No pre-selected decision",
+    "Enter does not approve",
+    "Raw evidence stays visible",
+    "Key-caps on buttons",
+    "One signal color",
+]
+DESIGN_HEADER = [
+    "Profile:",
+    "Theme Mode & Kit/Custom Name:",
+    "Core Tokens:",
+    "Active Patterns:",
+    "Invariants Status:",
+]
 
 
 def _table_rows(lines: list[str]) -> list[list[str]]:
@@ -81,6 +145,10 @@ def _check_design(text: str, errors: list[str]) -> None:
     for role in ("`display`", "`body`", "`data`"):
         if role not in text:
             errors.append(f"templates/DESIGN.md is missing type role {role}")
+    header = "\n".join(text.splitlines()[:8])
+    for label in DESIGN_HEADER:
+        if label not in header:
+            errors.append(f"templates/DESIGN.md is missing summary header line: {label}")
 
 
 def _check_ux(text: str, errors: list[str]) -> None:
@@ -99,6 +167,148 @@ def _check_ledger(text: str, errors: list[str]) -> None:
         errors.append("docs/taste-ledger.md table header must be: " + " | ".join(expected))
 
 
+def _check_invariants(text: str, errors: list[str]) -> None:
+    numbered = re.findall(r"^\d+\.\s+\*\*", text, re.MULTILINE)
+    if len(numbered) != 15:
+        errors.append(f"rules/invariants.md must list 10 universal invariants plus 5 operational-workbench invariants; found {len(numbered)}")
+    for marker in INVARIANT_MARKERS:
+        if marker not in text:
+            errors.append(f"rules/invariants.md is missing invariant: {marker}")
+
+
+def _check_profiles(root: Path, errors: list[str]) -> None:
+    kits = set(REQUIRED_KITS)
+    for rel in REQUIRED_PROFILES:
+        path = root / rel
+        if not path.is_file():
+            errors.append(f"Missing required file: {rel}")
+            continue
+        try:
+            profile = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"{rel} is not valid JSON: {exc}")
+            continue
+        for key in ("id", "layoutDensity", "motionBudget", "typography", "defaultBaseKit", "themeToggle", "wideDesktop"):
+            if key not in profile:
+                errors.append(f"{rel} is missing {key}")
+        wide = profile.get("wideDesktop") or {}
+        if wide.get("viewport") != "2560x1440":
+            errors.append(f"{rel} wideDesktop.viewport must be 2560x1440")
+        if "contentMaxWidth" not in wide or "proseMaxCh" not in wide:
+            errors.append(f"{rel} wideDesktop must set contentMaxWidth and proseMaxCh")
+        if profile.get("defaultBaseKit") not in kits:
+            errors.append(f"{rel} defaultBaseKit must be one of the six base kits")
+        if profile.get("themeToggle") not in {"icon", "settings"}:
+            errors.append(f"{rel} themeToggle must be icon or settings")
+
+
+def _check_kits(root: Path, errors: list[str]) -> None:
+    for kit_id in REQUIRED_KITS:
+        kit_json = root / "kits" / kit_id / "kit.json"
+        kit_css = root / "kits" / kit_id / "tokens.css"
+        if not kit_json.is_file():
+            errors.append(f"Missing required file: kits/{kit_id}/kit.json")
+            continue
+        if not kit_css.is_file():
+            errors.append(f"Missing required file: kits/{kit_id}/tokens.css")
+        errors.extend(check_theme_path(kit_json))
+        try:
+            kit = json.loads(kit_json.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"kits/{kit_id}/kit.json is not valid JSON: {exc}")
+            continue
+        if kit.get("id") != kit_id:
+            errors.append(f"kits/{kit_id}/kit.json id must be {kit_id}")
+        for key in ("type", "spacing", "radius", "components", "states", "carbon_index_tokens"):
+            if key not in kit:
+                errors.append(f"kits/{kit_id}/kit.json is missing {key}")
+
+
+def _check_patterns(root: Path, errors: list[str]) -> None:
+    path = root / "patterns" / "patterns.json"
+    if not path.is_file():
+        return
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"patterns/patterns.json is not valid JSON: {exc}")
+        return
+    patterns = payload.get("patterns")
+    if not isinstance(patterns, list) or not 12 <= len(patterns) <= 15:
+        errors.append("patterns/patterns.json must contain 12 to 15 patterns")
+        return
+    seen = set()
+    for pattern in patterns:
+        if not isinstance(pattern, dict):
+            errors.append("patterns/patterns.json entries must be objects")
+            continue
+        for key in ("id", "name", "when_to_use", "avoid_when"):
+            if not str(pattern.get(key) or "").strip():
+                errors.append(f"pattern {pattern.get('id')!r} is missing {key}")
+        pattern_id = pattern.get("id")
+        if pattern_id in seen:
+            errors.append(f"duplicate pattern id: {pattern_id}")
+        seen.add(pattern_id)
+
+
+def _check_recipes(root: Path, errors: list[str]) -> None:
+    index_path = root / "recipes" / "index.json"
+    if index_path.is_file():
+        try:
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"recipes/index.json is not valid JSON: {exc}")
+            index = {}
+        listed = {item.get("id") for item in index.get("recipes", []) if isinstance(item, dict)}
+        for slug in REQUIRED_RECIPES:
+            if slug not in listed:
+                errors.append(f"recipes/index.json is missing {slug}")
+    for slug in REQUIRED_RECIPES:
+        recipe_json = root / "recipes" / slug / "recipe.json"
+        recipe_html = root / "recipes" / slug / "index.html"
+        if not recipe_json.is_file():
+            errors.append(f"Missing required file: recipes/{slug}/recipe.json")
+        else:
+            try:
+                recipe = json.loads(recipe_json.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                errors.append(f"recipes/{slug}/recipe.json is not valid JSON: {exc}")
+                recipe = {}
+            if recipe.get("level") not in {"L1", "L2"}:
+                errors.append(f"recipes/{slug}/recipe.json level must be L1 or L2")
+            demo_states = recipe.get("demoStates") or []
+            for state in ("ready", "loading", "empty", "error"):
+                if state not in demo_states:
+                    errors.append(f"recipes/{slug}/recipe.json demoStates is missing {state}")
+            if recipe.get("prefersReducedMotion") is not True:
+                errors.append(f"recipes/{slug}/recipe.json must set prefersReducedMotion true")
+        if not recipe_html.is_file():
+            errors.append(f"Missing required file: recipes/{slug}/index.html")
+        else:
+            html = recipe_html.read_text(encoding="utf-8")
+            if "https://" in html:
+                errors.append(f"recipes/{slug}/index.html must stay offline and contain no remote URL")
+            if "--ix-accent" not in html or "prefers-reduced-motion" not in html:
+                errors.append(f"recipes/{slug}/index.html must use --ix-* tokens and a prefers-reduced-motion branch")
+
+
+def _check_rubric(text: str, errors: list[str]) -> None:
+    for marker in ("Job clarity", "State coverage", "Anti-slop", "Theme & contrast"):
+        if marker not in text:
+            errors.append(f"rubrics/ux-rubric.md is missing dimension: {marker}")
+
+
+def _check_page_checks(text: str, errors: list[str]) -> None:
+    if "window.designwrightPageChecks" not in text:
+        errors.append("page-checks.js must export window.designwrightPageChecks")
+    if "low contrast" not in text:
+        errors.append("page-checks.js must check low contrast")
+    if "prose wider than 90ch" not in text:
+        errors.append("page-checks.js must flag unrestrained prose wider than 90ch on wide desktop")
+    if "W >= 2000" not in text:
+        errors.append("page-checks.js must check wide desktop viewports such as 2560x1440")
+
+
 def check(root: Path) -> list[str]:
     errors: list[str] = []
     for rel in REQUIRED_FILES:
@@ -109,22 +319,32 @@ def check(root: Path) -> list[str]:
         "templates/DESIGN.md": _check_design,
         "templates/UX_SPEC.md": _check_ux,
         "docs/taste-ledger.md": _check_ledger,
+        "rules/invariants.md": _check_invariants,
+        "rubrics/ux-rubric.md": _check_rubric,
+        "skills/designwright-verify-visual/scripts/page-checks.js": _check_page_checks,
     }
     for rel, func in checks.items():
         path = root / rel
         if path.is_file():
             func(path.read_text(encoding="utf-8"), errors)
+    _check_profiles(root, errors)
+    _check_kits(root, errors)
+    _check_patterns(root, errors)
+    _check_recipes(root, errors)
     return errors
 
 
 def main(repo_root: str | None = None) -> int:
     root = Path(repo_root) if repo_root else Path(__file__).resolve().parents[1]
+    tools_dir = Path(__file__).resolve().parent
+    if str(tools_dir) not in sys.path:
+        sys.path.insert(0, str(tools_dir))
     errors = check(root)
     if errors:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("OK: v0.3 template and governance checks passed.")
+    print("OK: v0.3 template, governance, and v0.5 addition checks passed.")
     return 0
 
 

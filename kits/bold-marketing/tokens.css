@@ -1,0 +1,63 @@
+/* Bold Marketing tokens. Light and dark are designed separately. */
+:root, [data-theme="light"] {
+  --surface: #f7f7f5;
+  --surface-raised: #ffffff;
+  --surface-sunken: #ecece8;
+  --line: #8a8a84;
+  --ink: #111110;
+  --ink-secondary: #3a3a36;
+  --ink-tertiary: #555550;
+  --accent: #c2410c;
+  --accent-ink: #ffffff;
+  --success: #166534;
+  --warning: #9a3412;
+  --danger: #b91c1c;
+  --info: #1d4ed8;
+  --accent_fill: #c2410c;
+  --accent_text: #9a3412;
+  --accent_wash: #f8ebe4;
+  --on_accent: #ffffff;
+}
+[data-theme="dark"] {
+  --surface: #121211;
+  --surface-raised: #1c1c1a;
+  --surface-sunken: #0b0b0a;
+  --line: #6f6f68;
+  --ink: #f5f5f2;
+  --ink-secondary: #c8c8c0;
+  --ink-tertiary: #9c9c94;
+  --accent: #fb923c;
+  --accent-ink: #2a1206;
+  --success: #4ade80;
+  --warning: #fdba74;
+  --danger: #f87171;
+  --info: #93c5fd;
+  --accent_fill: #fb923c;
+  --accent_text: #fb923c;
+  --accent_wash: #2a1c12;
+  --on_accent: #2a1206;
+}
+:root {
+  --font-display: Outfit, 'Source Sans 3', system-ui, sans-serif;
+  --weight-display: 720;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --weight-body: 450;
+  --font-data: 'IBM Plex Mono', ui-monospace, monospace;
+  --weight-data: 500;
+  --text-1: 14px;
+  --text-2: 16px;
+  --text-3: 18px;
+  --text-4: 24px;
+  --text-5: 40px;
+  --text-6: 64px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+}

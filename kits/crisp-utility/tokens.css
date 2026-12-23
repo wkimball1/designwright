@@ -1,0 +1,63 @@
+/* Crisp Utility tokens. Light and dark are designed separately. */
+:root, [data-theme="light"] {
+  --surface: #f3f5f7;
+  --surface-raised: #ffffff;
+  --surface-sunken: #e6ebf0;
+  --line: #7d8b9a;
+  --ink: #12161c;
+  --ink-secondary: #3a4554;
+  --ink-tertiary: #546070;
+  --accent: #0b57d0;
+  --accent-ink: #ffffff;
+  --success: #0b6b38;
+  --warning: #8a4b00;
+  --danger: #b42318;
+  --info: #0b4f8a;
+  --accent_fill: #0b57d0;
+  --accent_text: #0b57d0;
+  --accent_wash: #e7f0ff;
+  --on_accent: #ffffff;
+}
+[data-theme="dark"] {
+  --surface: #10151c;
+  --surface-raised: #1a212b;
+  --surface-sunken: #0b0e13;
+  --line: #6b7c90;
+  --ink: #e8eef6;
+  --ink-secondary: #b7c2d0;
+  --ink-tertiary: #93a0b0;
+  --accent: #7eb0ff;
+  --accent-ink: #071018;
+  --success: #5dcea0;
+  --warning: #f0c14d;
+  --danger: #ff8a80;
+  --info: #7ec8ff;
+  --accent_fill: #7eb0ff;
+  --accent_text: #7eb0ff;
+  --accent_wash: #152033;
+  --on_accent: #071018;
+}
+:root {
+  --font-display: 'IBM Plex Sans', system-ui, sans-serif;
+  --weight-display: 650;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --weight-body: 450;
+  --font-data: 'IBM Plex Mono', ui-monospace, monospace;
+  --weight-data: 500;
+  --text-1: 12px;
+  --text-2: 13px;
+  --text-3: 14px;
+  --text-4: 16px;
+  --text-5: 20px;
+  --text-6: 28px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --radius-control: 4px;
+  --radius-card: 6px;
+  --radius-pill: 999px;
+}

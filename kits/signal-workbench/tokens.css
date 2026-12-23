@@ -1,0 +1,63 @@
+/* Signal Workbench tokens. Light and dark are designed separately. */
+:root, [data-theme="light"] {
+  --surface: #ffffff;
+  --surface-raised: #f2f3f6;
+  --surface-sunken: #e5e7ec;
+  --line: #6c717e;
+  --ink: #0c0d10;
+  --ink-secondary: #434751;
+  --ink-tertiary: #5a5f6b;
+  --accent: #f05a14;
+  --accent-ink: #160800;
+  --accent_fill: #f05a14;
+  --accent_text: #b23a00;
+  --accent_wash: #ffeadf;
+  --on_accent: #160800;
+  --success: #5a5f6b;
+  --warning: #b23a00;
+  --danger: #b23a00;
+  --info: #434751;
+}
+[data-theme="dark"] {
+  --surface: #0a0b0e;
+  --surface-raised: #1e2129;
+  --surface-sunken: #14161b;
+  --line: #7e8493;
+  --ink: #f3f4f6;
+  --ink-secondary: #bcc1cc;
+  --ink-tertiary: #979dab;
+  --accent: #ff6f33;
+  --accent-ink: #160800;
+  --accent_fill: #ff6f33;
+  --accent_text: #ff8450;
+  --accent_wash: #2b1509;
+  --on_accent: #160800;
+  --success: #979dab;
+  --warning: #ff8450;
+  --danger: #ff8450;
+  --info: #bcc1cc;
+}
+:root {
+  --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  --weight-display: 700;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --weight-body: 450;
+  --font-data: 'Google Sans Code', 'IBM Plex Mono', ui-monospace, monospace;
+  --weight-data: 500;
+  --text-1: 12px;
+  --text-2: 13px;
+  --text-3: 15px;
+  --text-4: 16px;
+  --text-5: 28px;
+  --text-6: 40px;
+  --space-1: 6px;
+  --space-2: 8px;
+  --space-3: 10px;
+  --space-4: 12px;
+  --space-5: 14px;
+  --space-6: 24px;
+  --space-7: 40px;
+  --radius-control: 10px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+}

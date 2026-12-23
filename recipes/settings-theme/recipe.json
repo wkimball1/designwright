@@ -1,0 +1,34 @@
+{
+  "id": "settings-theme",
+  "title": "Theme in settings",
+  "offline": true,
+  "entry": "index.html",
+  "level": "L1",
+  "invariants": [
+    "theme-toggle",
+    "named-controls"
+  ],
+  "states": [
+    "light",
+    "dark"
+  ],
+  "demoStates": [
+    "ready",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "prefersReducedMotion": true,
+  "cssVars": [
+    "--ix-accent",
+    "--ix-bg",
+    "--ix-fg",
+    "--ix-muted",
+    "--ix-danger",
+    "--ix-ok",
+    "--ix-radius",
+    "--ix-space",
+    "--ix-duration",
+    "--ix-ease"
+  ]
+}

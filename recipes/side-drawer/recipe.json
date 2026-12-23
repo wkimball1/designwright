@@ -1,0 +1,35 @@
+{
+  "id": "side-drawer",
+  "title": "Side drawer",
+  "offline": true,
+  "entry": "index.html",
+  "level": "L1",
+  "invariants": [
+    "overlay-dismissal",
+    "focus-return",
+    "keyboard-navigation"
+  ],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "demoStates": [
+    "ready",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "prefersReducedMotion": true,
+  "cssVars": [
+    "--ix-accent",
+    "--ix-bg",
+    "--ix-fg",
+    "--ix-muted",
+    "--ix-danger",
+    "--ix-ok",
+    "--ix-radius",
+    "--ix-space",
+    "--ix-duration",
+    "--ix-ease"
+  ]
+}

@@ -1,6 +1,12 @@
 # DESIGN.md — Direction & Anti-Default Contract
 
-Copy this template into a project as a proposed `DESIGN.md` only after the direction is approved. Fill it from project evidence; nothing here is a default identity.
+Profile: `<marketing-site | internal-b2b-tool | consumer-mobile-app | operational-workbench>`
+Theme Mode & Kit/Custom Name: `<Base Kit | Kit Remix | Creative Theme> / <kit-id or custom name>`
+Core Tokens: `<surface, ink, accent, type roles, density>`
+Active Patterns: `<pattern ids from patterns/patterns.json>`
+Invariants Status: `<pass | fail + failing invariant ids>`
+
+Copy this template into a project as a proposed `DESIGN.md` only after the theme mode is chosen. Fill it from project evidence; nothing here is a default identity.
 
 ## 1. Point of View (Pick One)
 - Archetype: `<e.g., Technical Instrument | Editorial Broadsheet | Tactile Studio | High-Density Ops>`
@@ -11,6 +17,7 @@ Copy this template into a project as a proposed `DESIGN.md` only after the direc
 - No default purple-to-blue gradients or uniform rounded-card bento grids.
 - No decorative SaaS marketing headers on utilities or converters.
 - No raw shadows without elevation rules or uncalibrated contrast.
+- No text-button theme toggle; use a sun/moon icon or a settings control.
 
 ## 3. Token Roles (Owning Layer: CSS / Theme)
 Role names match `templates/design-tokens.template.json`. Values come from the project, never from this template.

@@ -1,0 +1,23 @@
+{
+  "id": "internal-b2b-tool",
+  "name": "Internal B2B tool",
+  "surfaceMode": "Operate",
+  "layoutDensity": "dense",
+  "motionBudget": "minimal",
+  "typography": {
+    "display": "compact sans, one title per workspace",
+    "body": "13-14px labels and controls",
+    "data": "tabular numerals and slashed-zero mono identifiers"
+  },
+  "defaultBaseKit": "crisp-utility",
+  "alternateBaseKits": ["dark-technical"],
+  "themeToggle": "icon",
+  "wideDesktop": {
+    "viewport": "2560x1440",
+    "contentMaxWidth": "1600px",
+    "proseMaxCh": 75,
+    "allowFullWidthSplit": false,
+    "notes": "Dashboards and converters cap content at 1280-1600px and center it on a 2560px monitor."
+  },
+  "notes": "Dashboards, converters, admin tools, and analytics consoles. Offline coded recipes are required when screenshot or network access is blocked. Use dark-technical when the job is a developer, SEO, or analytics console. Use operational-workbench when a person must approve evidence."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "side-by-side-evidence",
+  "title": "Side-by-side evidence",
+  "offline": true,
+  "entry": "index.html",
+  "level": "L2",
+  "invariants": [
+    "visual-hierarchy",
+    "keyboard-navigation"
+  ],
+  "states": [
+    "ready",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "demoStates": [
+    "ready",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "prefersReducedMotion": true,
+  "cssVars": [
+    "--ix-accent",
+    "--ix-bg",
+    "--ix-fg",
+    "--ix-muted",
+    "--ix-danger",
+    "--ix-ok",
+    "--ix-radius",
+    "--ix-space",
+    "--ix-duration",
+    "--ix-ease"
+  ]
+}

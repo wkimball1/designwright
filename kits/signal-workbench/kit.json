@@ -1,0 +1,149 @@
+{
+  "id": "signal-workbench",
+  "name": "Signal Workbench",
+  "summary": "High-stakes operational workbench. One orange signal means a person is needed. Cool near-greys, dark-first tonal layers, no green-for-done.",
+  "themeMode": "base-kit",
+  "profileFit": [
+    "operational-workbench"
+  ],
+  "themeToggle": "icon",
+  "surfaceFamily": "cool-near-black",
+  "signalRule": "accent means a person is needed here; done is plain words, never green",
+  "color": {
+    "light": {
+      "surface": "#ffffff",
+      "surface-raised": "#f2f3f6",
+      "surface-sunken": "#e5e7ec",
+      "line": "#6c717e",
+      "ink": "#0c0d10",
+      "ink-secondary": "#434751",
+      "ink-tertiary": "#5a5f6b",
+      "accent": "#f05a14",
+      "accent-ink": "#160800",
+      "accent_fill": "#f05a14",
+      "accent_text": "#b23a00",
+      "accent_wash": "#ffeadf",
+      "on_accent": "#160800",
+      "success": "#5a5f6b",
+      "warning": "#b23a00",
+      "danger": "#b23a00",
+      "info": "#434751"
+    },
+    "dark": {
+      "surface": "#0a0b0e",
+      "surface-raised": "#1e2129",
+      "surface-sunken": "#14161b",
+      "line": "#7e8493",
+      "ink": "#f3f4f6",
+      "ink-secondary": "#bcc1cc",
+      "ink-tertiary": "#979dab",
+      "accent": "#ff6f33",
+      "accent-ink": "#160800",
+      "accent_fill": "#ff6f33",
+      "accent_text": "#ff8450",
+      "accent_wash": "#2b1509",
+      "on_accent": "#160800",
+      "success": "#979dab",
+      "warning": "#ff8450",
+      "danger": "#ff8450",
+      "info": "#bcc1cc"
+    }
+  },
+  "type": {
+    "roles": {
+      "display": {
+        "stack": "'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif",
+        "weight": 700,
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "stack": "'Hanken Grotesk', system-ui, sans-serif",
+        "weight": 450,
+        "license": "OFL-1.1"
+      },
+      "data": {
+        "stack": "'Google Sans Code', 'IBM Plex Mono', ui-monospace, monospace",
+        "weight": 500,
+        "license": "OFL-1.1",
+        "slashedZero": true
+      }
+    },
+    "scale": [
+      12,
+      13,
+      15,
+      16,
+      28,
+      40
+    ]
+  },
+  "spacing": {
+    "density": "dense",
+    "scale": [
+      6,
+      8,
+      10,
+      12,
+      14,
+      24,
+      40
+    ]
+  },
+  "radius": {
+    "control": 10,
+    "card": 12,
+    "pill": 999
+  },
+  "motion": {
+    "durationMs": [
+      80,
+      120,
+      160
+    ],
+    "easing": "ease-out"
+  },
+  "components": {
+    "button": {
+      "height": 44,
+      "paddingX": 14
+    },
+    "input": {
+      "height": 44
+    },
+    "tableRow": {
+      "height": 36
+    }
+  },
+  "states": {
+    "loading": "plain progress words, no spinner-only wait",
+    "empty": "nothing waiting, said in words",
+    "error": "named failure with the raw evidence still visible",
+    "success": "plain confirmation; done is never green"
+  },
+  "carbon_index_tokens": {
+    "light": {
+      "accent": "#f05a14",
+      "bg": "#ffffff",
+      "fg": "#0c0d10",
+      "muted": "#434751",
+      "danger": "#b23a00",
+      "success": "#5a5f6b",
+      "radius": "10px",
+      "space": "10px",
+      "duration": "120ms",
+      "ease": "ease-out"
+    },
+    "dark": {
+      "accent": "#ff6f33",
+      "bg": "#0a0b0e",
+      "fg": "#f3f4f6",
+      "muted": "#bcc1cc",
+      "danger": "#ff8450",
+      "success": "#979dab",
+      "radius": "10px",
+      "space": "10px",
+      "duration": "120ms",
+      "ease": "ease-out"
+    }
+  }
+}

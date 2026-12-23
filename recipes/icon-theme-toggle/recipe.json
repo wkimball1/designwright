@@ -1,0 +1,36 @@
+{
+  "id": "icon-theme-toggle",
+  "title": "Icon theme toggle",
+  "offline": true,
+  "entry": "index.html",
+  "level": "L1",
+  "invariants": [
+    "theme-toggle",
+    "named-controls",
+    "wcag-aa-contrast"
+  ],
+  "states": [
+    "light",
+    "dark"
+  ],
+  "demoStates": [
+    "ready",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "prefersReducedMotion": true,
+  "cssVars": [
+    "--ix-accent",
+    "--ix-bg",
+    "--ix-fg",
+    "--ix-muted",
+    "--ix-danger",
+    "--ix-ok",
+    "--ix-radius",
+    "--ix-space",
+    "--ix-duration",
+    "--ix-ease"
+  ],
+  "component": "component.tsx"
+}
