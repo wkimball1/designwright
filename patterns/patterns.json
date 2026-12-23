@@ -28,8 +28,8 @@
     {
       "id": "empty-state",
       "name": "Empty state",
-      "when_to_use": "A collection has no rows yet, or a filter returned nothing.",
-      "avoid_when": "Data is still loading; show a skeleton instead."
+      "when_to_use": "A collection has no rows yet and the next step is to create or import the first record.",
+      "avoid_when": "Data is still loading, or filters hid every row; use skeleton loading or filter-chips recovery instead."
     },
     {
       "id": "skeleton-loading",
@@ -62,9 +62,9 @@
       "avoid_when": "Operators switch themes often during a work session; use the header icon."
     },
     {
-      "id": "data-table",
-      "name": "Data table",
-      "when_to_use": "Operators scan, sort, and act on many comparable records.",
+      "id": "data-table-workbench",
+      "name": "Operational data table",
+      "when_to_use": "Operators scan, sort, and act on many comparable records, including sticky headers, pinned identity, and numeric columns.",
       "avoid_when": "There are fewer than five items, or each item is a media card."
     },
     {
@@ -74,15 +74,15 @@
       "avoid_when": "The surface is a dense desktop tool or a marketing page."
     },
     {
-      "id": "filter-chips",
-      "name": "Filter chips",
-      "when_to_use": "A small set of reversible filters that should stay visible.",
-      "avoid_when": "Filters are numerous or hierarchical; use a filter panel."
+      "id": "filter-chips-recovery",
+      "name": "Active filter chips and zero-results recovery",
+      "when_to_use": "A small set of reversible filters should stay visible, with a live match count and a one-click clear when nothing matches.",
+      "avoid_when": "Filters are numerous or hierarchical; use a filter panel. Do not reuse the true empty state for a filtered miss."
     },
     {
       "id": "destructive-confirm",
-      "name": "Destructive confirmation",
-      "when_to_use": "An action deletes, overwrites, or cannot be undone.",
+      "name": "Blast-radius destructive confirmation",
+      "when_to_use": "An action deletes, overwrites, or cannot be undone. Name the exact target and blast radius, and keep Cancel as the safe default.",
       "avoid_when": "The action is reversible with undo; confirm only if undo is impossible."
     },
     {
@@ -90,6 +90,54 @@
       "name": "Side-by-side evidence",
       "when_to_use": "A wide operational workbench where a person must compare raw source with parsed output, or previous with current.",
       "avoid_when": "The viewport is phone-width, or the task is a single form with no evidence to compare."
+    },
+    {
+      "id": "bulk-action-bar",
+      "name": "Contextual bulk-action bar",
+      "when_to_use": "A list or table supports multi-select and the next actions apply to the current selection.",
+      "avoid_when": "Only one row can be acted on at a time, or the action is a single-record inspect."
+    },
+    {
+      "id": "undo-snackbar",
+      "name": "Reversible undo snackbar",
+      "when_to_use": "Archive, delete, or status changes can be reversed for a short window after an optimistic update.",
+      "avoid_when": "The action is truly irreversible; use blast-radius destructive confirmation instead."
+    },
+    {
+      "id": "command-palette",
+      "name": "Command palette",
+      "when_to_use": "Operators jump and run frequent actions from the keyboard, with visible shortcut key-caps.",
+      "avoid_when": "The surface has only a handful of actions that already sit in the main chrome."
+    },
+    {
+      "id": "mobile-bottom-sheet",
+      "name": "Mobile bottom sheet",
+      "when_to_use": "A phone-width picker or short action list belongs in the thumb zone.",
+      "avoid_when": "The task is a long editor, or the desktop already uses a side drawer for the same job."
+    },
+    {
+      "id": "onboarding-checklist",
+      "name": "Progressive onboarding checklist",
+      "when_to_use": "A new workspace needs a quiet, dismissible path to first value across three to five steps.",
+      "avoid_when": "The product would otherwise interrupt with a modal tour or pop-up walkthrough."
+    },
+    {
+      "id": "inline-edit-autosave",
+      "name": "Inline edit and quiet auto-save",
+      "when_to_use": "A field or row can be corrected in place, with Saving, Saved, or Retry shown next to the value.",
+      "avoid_when": "The edit needs a multi-field form or a blocking review before it is stored."
+    },
+    {
+      "id": "record-file-compare",
+      "name": "Profile, file, and record compare",
+      "when_to_use": "A person must compare two profiles, fixed-length records, or files, with field-level differences and a review flag.",
+      "avoid_when": "The task is a source-code patch review; use the code diff viewer instead."
+    },
+    {
+      "id": "code-diff-viewer",
+      "name": "Code comparison diff viewer",
+      "when_to_use": "A reviewer needs split or unified code comparison with line numbers, gutters, and collapsed unchanged context.",
+      "avoid_when": "The records are business fields rather than source lines; use profile and record compare instead."
     }
   ]
 }

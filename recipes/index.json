@@ -65,6 +65,72 @@
       "title": "Side-by-side evidence",
       "path": "recipes/side-by-side-evidence/",
       "level": "L2"
+    },
+    {
+      "id": "bulk-action-bar",
+      "title": "Contextual bulk-action bar",
+      "path": "recipes/bulk-action-bar/",
+      "level": "L1"
+    },
+    {
+      "id": "undo-snackbar",
+      "title": "Reversible undo snackbar",
+      "path": "recipes/undo-snackbar/",
+      "level": "L1"
+    },
+    {
+      "id": "command-palette",
+      "title": "Command palette",
+      "path": "recipes/command-palette/",
+      "level": "L1"
+    },
+    {
+      "id": "mobile-bottom-sheet",
+      "title": "Mobile bottom sheet",
+      "path": "recipes/mobile-bottom-sheet/",
+      "level": "L1"
+    },
+    {
+      "id": "onboarding-checklist",
+      "title": "Progressive onboarding checklist",
+      "path": "recipes/onboarding-checklist/",
+      "level": "L1"
+    },
+    {
+      "id": "filter-chips-recovery",
+      "title": "Active filter chips and zero-results recovery",
+      "path": "recipes/filter-chips-recovery/",
+      "level": "L1"
+    },
+    {
+      "id": "destructive-confirm",
+      "title": "Blast-radius destructive confirm",
+      "path": "recipes/destructive-confirm/",
+      "level": "L1"
+    },
+    {
+      "id": "inline-edit-autosave",
+      "title": "Inline edit and quiet auto-save",
+      "path": "recipes/inline-edit-autosave/",
+      "level": "L1"
+    },
+    {
+      "id": "data-table-workbench",
+      "title": "Operational data table",
+      "path": "recipes/data-table-workbench/",
+      "level": "L2"
+    },
+    {
+      "id": "record-file-compare",
+      "title": "Profile, file, and record compare",
+      "path": "recipes/record-file-compare/",
+      "level": "L2"
+    },
+    {
+      "id": "code-diff-viewer",
+      "title": "Code comparison diff viewer",
+      "path": "recipes/code-diff-viewer/",
+      "level": "L2"
     }
   ]
 }

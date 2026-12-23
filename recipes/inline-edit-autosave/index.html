@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inline edit and quiet auto-save recipe</title>
+  <style>
+    :root, [data-theme="light"] {
+      --surface: #f3f5f7; --surface-raised: #ffffff; --surface-sunken: #e6ebf0;
+      --ink: #12161c; --ink-secondary: #3a4554; --ink-tertiary: #546070;
+      --accent: #0b57d0; --accent-ink: #ffffff; --accent-wash: #e7f0ff;
+      --line: #7d8b9a; --danger: #b42318; --success: #0b6b38; --warning: #8a4b00;
+      --ix-accent: #0b57d0; --ix-bg: #f3f5f7; --ix-fg: #12161c; --ix-muted: #3a4554;
+      --ix-danger: #b42318; --ix-ok: #0b6b38; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
+    }
+    [data-theme="dark"] {
+      --surface: #10151c; --surface-raised: #1a212b; --surface-sunken: #0b0e13;
+      --ink: #e8eef6; --ink-secondary: #b7c2d0; --ink-tertiary: #93a0b0;
+      --accent: #7eb0ff; --accent-ink: #071018; --accent-wash: #152033;
+      --line: #6b7c90; --danger: #ff8a80; --success: #5dcea0; --warning: #f0c14d;
+      --ix-accent: #7eb0ff; --ix-bg: #10151c; --ix-fg: #e8eef6; --ix-muted: #b7c2d0;
+      --ix-danger: #ff8a80; --ix-ok: #5dcea0; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
+    }
+    * { box-sizing: border-box; }
+    html[data-theme="light"] { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+    html, body { margin: 0; }
+    body {
+      font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+      background: var(--ix-bg); color: var(--ix-fg);
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 96px; }
+    main.wide { max-width: 1200px; }
+    h1 { font-size: 20px; margin: 0; }
+    h2 { font-size: 16px; margin: 0 0 8px; }
+    p { max-width: 75ch; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .muted { color: var(--ink-secondary); }
+    .error { color: var(--danger); }
+    .ok { color: var(--success); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, input, select { min-height: 44px; }
+    button {
+      padding: 0 12px; border: 1px solid var(--line); background: var(--surface-raised);
+      color: var(--ink); border-radius: var(--ix-radius); cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    [data-theme="dark"] button.danger { color: #1a0a0a; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+    [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .icon-btn { width: 44px; min-width: 44px; padding: 0; display: inline-grid; place-items: center; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .card { background: var(--surface-raised); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+    .backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); z-index: 20; }
+    .kbd {
+      display: inline-block; min-width: 1.6em; padding: 1px 6px; border: 1px solid var(--line);
+      border-bottom-width: 2px; border-radius: 4px; font: 12px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+      background: var(--surface-sunken); color: var(--ink);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    th { font-size: 12px; letter-spacing: 0.02em; color: var(--ink-secondary); }
+    .num { text-align: right; font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
+    label.hit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    
+    .edit-row { display: grid; grid-template-columns: 140px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .edit-row button.value { text-align: left; width: 100%; }
+    .edit-row input { width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+    @media (max-width: 600px) { .edit-row { grid-template-columns: 1fr; } }
+    
+  </style>
+</head>
+<body>
+  <main class="">
+    <div class="top">
+      <h1>Inline edit and quiet auto-save</h1>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to dark theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 10 4.8 4.8 0 0 1 10.5 2.2z" fill="currentColor"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" hidden><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13" stroke="currentColor"/></svg>
+      </button>
+    </div>
+    
+    <p class="muted">Click a value to edit. Enter commits, Escape reverts. Save status stays quiet: Saving…, Saved, or Error — Retry.</p>
+    <div class="card">
+      <div class="edit-row" data-field="vendor">
+        <span>Vendor alias</span>
+        <button class="value" type="button" data-edit>Northwind Traders</button>
+        <span class="muted" data-status></span>
+      </div>
+      <div class="edit-row" data-field="tax">
+        <span>Tax code</span>
+        <button class="value" type="button" data-edit>TX-STD</button>
+        <span class="muted" data-status></span>
+      </div>
+    </div>
+    <button type="button" id="force-error">Next save fails</button>
+    
+  </main>
+  <script>
+    const root = document.documentElement;
+    function setTheme(next) {
+      root.dataset.theme = next;
+      const btn = document.querySelector("[data-theme-toggle]");
+      if (!btn) return;
+      btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      btn.querySelector(".icon-moon").hidden = next === "dark";
+      btn.querySelector(".icon-sun").hidden = next !== "dark";
+    }
+    document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    });
+    
+    let failNext = false;
+    document.getElementById("force-error").addEventListener("click", () => { failNext = true; });
+    document.querySelectorAll("[data-edit]").forEach((btn) => {
+      btn.addEventListener("click", () => startEdit(btn));
+    });
+    function startEdit(btn) {
+      const row = btn.closest(".edit-row");
+      const status = row.querySelector("[data-status]");
+      const original = btn.textContent;
+      const input = document.createElement("input");
+      input.value = original;
+      input.setAttribute("aria-label", row.querySelector("span").textContent);
+      btn.replaceWith(input);
+      input.focus();
+      input.select();
+      function restore(text) {
+        const next = document.createElement("button");
+        next.className = "value";
+        next.type = "button";
+        next.setAttribute("data-edit", "");
+        next.textContent = text;
+        next.addEventListener("click", () => startEdit(next));
+        input.replaceWith(next);
+        next.focus();
+        return next;
+      }
+      function commit() {
+        const value = input.value.trim() || original;
+        const next = restore(value);
+        status.textContent = "Saving…";
+        status.className = "muted";
+        setTimeout(() => {
+          if (failNext) {
+            failNext = false;
+            status.innerHTML = "";
+            status.className = "error";
+            const retry = document.createElement("button");
+            retry.type = "button";
+            retry.textContent = "Error — Retry";
+            retry.addEventListener("click", () => {
+              status.textContent = "Saving…";
+              status.className = "muted";
+              setTimeout(() => { status.textContent = "Saved"; status.className = "ok"; }, 280);
+            });
+            status.appendChild(retry);
+            next.textContent = original;
+          } else {
+            status.textContent = "Saved";
+            status.className = "ok";
+          }
+        }, 280);
+      }
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") { event.preventDefault(); commit(); }
+        if (event.key === "Escape") { event.preventDefault(); restore(original); status.textContent = ""; }
+      });
+      input.addEventListener("blur", () => { if (document.body.contains(input)) commit(); });
+    }
+    
+  </script>
+</body>
+</html>
