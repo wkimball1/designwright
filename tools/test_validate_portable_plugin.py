@@ -305,6 +305,10 @@ class V05AdditionsTests(unittest.TestCase):
                     "ink-tertiary": "#777777",
                     "accent": "#777777",
                     "accent-ink": "#888888",
+                    "accent_fill": "#777777",
+                    "accent_text": "#777777",
+                    "accent_wash": "#f4f4f4",
+                    "on_accent": "#888888",
                     "success": "#777777",
                     "warning": "#777777",
                     "danger": "#777777",
@@ -320,6 +324,10 @@ class V05AdditionsTests(unittest.TestCase):
                     "ink-tertiary": "#aaaaaa",
                     "accent": "#7eb0ff",
                     "accent-ink": "#071018",
+                    "accent_fill": "#7eb0ff",
+                    "accent_text": "#7eb0ff",
+                    "accent_wash": "#152033",
+                    "on_accent": "#071018",
                     "success": "#5dcea0",
                     "warning": "#f0c14d",
                     "danger": "#ff8a80",
@@ -370,6 +378,17 @@ class V05AdditionsTests(unittest.TestCase):
         self.assertIn("Creative Theme", loop)
         direction = (ROOT / "skills" / "designwright-direction" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("Do not pause to ask the owner to pick from two or three visual directions", direction)
+        self.assertIn("references/carbon-index-hook.md", direction)
+        hook = (ROOT / "skills" / "designwright-direction" / "references" / "carbon-index-hook.md").read_text(encoding="utf-8")
+        self.assertIn("DESIGN_LIBRARY_URL", hook)
+        self.assertIn("AGENT_API_TOKEN", hook)
+        self.assertIn("fall back to local `kits/` and `recipes/`", hook)
+        page_checks = (ROOT / "skills" / "designwright-verify-visual" / "scripts" / "page-checks.js").read_text(encoding="utf-8")
+        self.assertIn("prose wider than 90ch", page_checks)
+        signal = __import__("json").loads((ROOT / "kits" / "signal-workbench" / "kit.json").read_text(encoding="utf-8"))
+        self.assertEqual(signal["color"]["dark"]["surface"], "#0a0b0e")
+        self.assertTrue(signal["type"]["roles"]["data"]["slashedZero"])
+        self.assertIn("carbon_index_tokens", signal)
 
     def test_no_github_workflow_was_added(self) -> None:
         self.assertFalse((ROOT / ".github" / "workflows").exists())

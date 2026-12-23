@@ -35,6 +35,7 @@ REQUIRED_PROFILES = [
     "profiles/marketing-site.json",
     "profiles/internal-b2b-tool.json",
     "profiles/consumer-mobile-app.json",
+    "profiles/operational-workbench.json",
 ]
 REQUIRED_KITS = [
     "crisp-utility",
@@ -42,6 +43,7 @@ REQUIRED_KITS = [
     "warm-editorial",
     "bold-marketing",
     "playful-consumer",
+    "signal-workbench",
 ]
 REQUIRED_RECIPES = [
     "overlay-dialog",
@@ -54,6 +56,7 @@ REQUIRED_RECIPES = [
     "skeleton-loading",
     "error-retry",
     "settings-theme",
+    "side-by-side-evidence",
 ]
 STACK_STATUSES = {"Allowed", "Conditional", "Blocked"}
 UX_REQUIRED_STATES = ["Empty", "Loading", "Warning", "Error", "Undo"]
@@ -70,6 +73,11 @@ INVARIANT_MARKERS = [
     "Visual hierarchy",
     "Anti-AI-slop",
     "Named controls",
+    "No pre-selected decision",
+    "Enter does not approve",
+    "Raw evidence stays visible",
+    "Key-caps on buttons",
+    "One signal color",
 ]
 DESIGN_HEADER = [
     "Profile:",
@@ -161,8 +169,8 @@ def _check_ledger(text: str, errors: list[str]) -> None:
 
 def _check_invariants(text: str, errors: list[str]) -> None:
     numbered = re.findall(r"^\d+\.\s+\*\*", text, re.MULTILINE)
-    if len(numbered) != 10:
-        errors.append(f"rules/invariants.md must list exactly 10 invariants; found {len(numbered)}")
+    if len(numbered) != 15:
+        errors.append(f"rules/invariants.md must list 10 universal invariants plus 5 operational-workbench invariants; found {len(numbered)}")
     for marker in INVARIANT_MARKERS:
         if marker not in text:
             errors.append(f"rules/invariants.md is missing invariant: {marker}")
@@ -180,11 +188,16 @@ def _check_profiles(root: Path, errors: list[str]) -> None:
         except json.JSONDecodeError as exc:
             errors.append(f"{rel} is not valid JSON: {exc}")
             continue
-        for key in ("id", "layoutDensity", "motionBudget", "typography", "defaultBaseKit", "themeToggle"):
+        for key in ("id", "layoutDensity", "motionBudget", "typography", "defaultBaseKit", "themeToggle", "wideDesktop"):
             if key not in profile:
                 errors.append(f"{rel} is missing {key}")
+        wide = profile.get("wideDesktop") or {}
+        if wide.get("viewport") != "2560x1440":
+            errors.append(f"{rel} wideDesktop.viewport must be 2560x1440")
+        if "contentMaxWidth" not in wide or "proseMaxCh" not in wide:
+            errors.append(f"{rel} wideDesktop must set contentMaxWidth and proseMaxCh")
         if profile.get("defaultBaseKit") not in kits:
-            errors.append(f"{rel} defaultBaseKit must be one of the five base kits")
+            errors.append(f"{rel} defaultBaseKit must be one of the six base kits")
         if profile.get("themeToggle") not in {"icon", "settings"}:
             errors.append(f"{rel} themeToggle must be icon or settings")
 
@@ -206,7 +219,7 @@ def _check_kits(root: Path, errors: list[str]) -> None:
             continue
         if kit.get("id") != kit_id:
             errors.append(f"kits/{kit_id}/kit.json id must be {kit_id}")
-        for key in ("type", "spacing", "radius", "components", "states"):
+        for key in ("type", "spacing", "radius", "components", "states", "carbon_index_tokens"):
             if key not in kit:
                 errors.append(f"kits/{kit_id}/kit.json is missing {key}")
 
@@ -255,10 +268,28 @@ def _check_recipes(root: Path, errors: list[str]) -> None:
         recipe_html = root / "recipes" / slug / "index.html"
         if not recipe_json.is_file():
             errors.append(f"Missing required file: recipes/{slug}/recipe.json")
+        else:
+            try:
+                recipe = json.loads(recipe_json.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                errors.append(f"recipes/{slug}/recipe.json is not valid JSON: {exc}")
+                recipe = {}
+            if recipe.get("level") not in {"L1", "L2"}:
+                errors.append(f"recipes/{slug}/recipe.json level must be L1 or L2")
+            demo_states = recipe.get("demoStates") or []
+            for state in ("ready", "loading", "empty", "error"):
+                if state not in demo_states:
+                    errors.append(f"recipes/{slug}/recipe.json demoStates is missing {state}")
+            if recipe.get("prefersReducedMotion") is not True:
+                errors.append(f"recipes/{slug}/recipe.json must set prefersReducedMotion true")
         if not recipe_html.is_file():
             errors.append(f"Missing required file: recipes/{slug}/index.html")
-        elif "https://" in recipe_html.read_text(encoding="utf-8"):
-            errors.append(f"recipes/{slug}/index.html must stay offline and contain no remote URL")
+        else:
+            html = recipe_html.read_text(encoding="utf-8")
+            if "https://" in html:
+                errors.append(f"recipes/{slug}/index.html must stay offline and contain no remote URL")
+            if "--ix-accent" not in html or "prefers-reduced-motion" not in html:
+                errors.append(f"recipes/{slug}/index.html must use --ix-* tokens and a prefers-reduced-motion branch")
 
 
 def _check_rubric(text: str, errors: list[str]) -> None:
@@ -272,6 +303,10 @@ def _check_page_checks(text: str, errors: list[str]) -> None:
         errors.append("page-checks.js must export window.designwrightPageChecks")
     if "low contrast" not in text:
         errors.append("page-checks.js must check low contrast")
+    if "prose wider than 90ch" not in text:
+        errors.append("page-checks.js must flag unrestrained prose wider than 90ch on wide desktop")
+    if "W >= 2000" not in text:
+        errors.append("page-checks.js must check wide desktop viewports such as 2560x1440")
 
 
 def check(root: Path) -> list[str]:

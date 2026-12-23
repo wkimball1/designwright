@@ -37,7 +37,10 @@ still report visual verification as blocked.
    interaction completed (e.g., row sorted, filter applied, dialog open),
    and the empty state. Include the error state where one exists.
 3. **Capture the viewport matrix.** 390px (mobile), 768px (tablet), 1440px
-   (desktop) — each in light and dark mode where the product supports themes.
+   (desktop), and 2560px (4K at 150% scaling) — each in light and dark mode
+   where the product supports themes. On 2560px, forms, prose, and dashboards
+   stay within the profile's content max-width; operational workbenches may
+   use a full-width side-by-side evidence layout with capped text columns.
 4. **Run default script checks.** Load
    [`scripts/page-checks.js`](scripts/page-checks.js) and follow
    [`references/optional-tests.md`](references/optional-tests.md). Script

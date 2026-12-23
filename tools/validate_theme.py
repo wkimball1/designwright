@@ -26,11 +26,23 @@ REQUIRED_COLOR_ROLES = (
     "ink-tertiary",
     "accent",
     "accent-ink",
+    "accent_fill",
+    "accent_text",
+    "accent_wash",
+    "on_accent",
     "success",
     "warning",
     "danger",
     "info",
 )
+ACCENT_TEXT_SURFACES = ("surface", "surface-raised", "surface-sunken")
+CARBON_KEYS = ("accent", "bg", "fg", "muted", "danger", "success", "radius", "space", "duration", "ease")
+CARBON_HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+CARBON_PX = re.compile(r"^(?:0|[1-9][0-9]?)px$")
+CARBON_MS = re.compile(r"^(?:0|[1-9][0-9]{0,3})ms$")
+CARBON_EASE = {"linear", "ease", "ease-in", "ease-out", "ease-in-out"}
+SLASHED_ZERO_KITS = {"signal-workbench", "crisp-utility", "dark-technical"}
+DATA_FONT_HINTS = ("google sans code", "ibm plex mono", "jetbrains mono")
 TEXT_PAIRS = (
     ("ink", "surface"),
     ("ink", "surface-raised"),
@@ -46,7 +58,7 @@ TEXT_PAIRS = (
     ("danger", "surface"),
     ("info", "surface"),
 )
-UI_PAIRS = (("accent", "surface"), ("line", "surface"))
+UI_PAIRS = (("line", "surface"),)
 SERIF_HINTS = ("georgia", "garamond", "palatino", "times", "serif", "playfair", "merriweather", "libre baskerville")
 PURPLE_HINTS = ("purple", "violet", "indigo", "#7c3aed", "#8b5cf6", "#6366f1", "#a855f7")
 THEME_TOGGLE_OK = {"icon", "settings"}
@@ -156,6 +168,22 @@ def check_theme(theme: dict[str, Any], source: str = "theme") -> list[str]:
                 errors.append(
                     f"{source}: {mode} {foreground} on {background} is {ratio:.2f}:1; UI contrast needs 3:1"
                 )
+        for background in ACCENT_TEXT_SURFACES:
+            ratio = contrast_ratio(palette["accent_text"], palette[background])
+            if ratio < 4.5:
+                errors.append(
+                    f"{source}: {mode} accent_text on {background} is {ratio:.2f}:1; WCAG AA needs 4.5:1"
+                )
+        on_accent = contrast_ratio(palette["on_accent"], palette["accent_fill"])
+        if on_accent < 4.5:
+            errors.append(
+                f"{source}: {mode} on_accent on accent_fill is {on_accent:.2f}:1; WCAG AA needs 4.5:1"
+            )
+        wash_ink = contrast_ratio(palette["ink"], palette["accent_wash"])
+        if wash_ink < 4.5:
+            errors.append(
+                f"{source}: {mode} ink on accent_wash is {wash_ink:.2f}:1; WCAG AA needs 4.5:1"
+            )
 
     light = color.get("light") if isinstance(color.get("light"), dict) else {}
     dark = color.get("dark") if isinstance(color.get("dark"), dict) else {}
@@ -187,6 +215,37 @@ def check_theme(theme: dict[str, Any], source: str = "theme") -> list[str]:
     for role in ("display", "body", "data"):
         if role not in type_roles:
             errors.append(f"{source}: missing type role {role}")
+        else:
+            stack = str((type_roles.get(role) or {}).get("stack") or "")
+            if "system-ui" == stack.strip() or stack.strip() in {"system-ui, sans-serif", "ui-monospace, monospace"}:
+                errors.append(f"{source}: type role {role} needs an intentional open-licensed pairing, not a bare system default")
+    data_stack = str((type_roles.get("data") or {}).get("stack") or "").lower()
+    kit_id = str(theme.get("id") or "")
+    if kit_id in SLASHED_ZERO_KITS or theme.get("requiresSlashedZero"):
+        if not any(hint in data_stack for hint in DATA_FONT_HINTS) and not (type_roles.get("data") or {}).get("slashedZero"):
+            errors.append(f"{source}: data type must use a slashed-zero monospace so 0 and O cannot be confused")
+    carbon = theme.get("carbon_index_tokens")
+    if not isinstance(carbon, dict):
+        errors.append(f"{source}: missing carbon_index_tokens")
+    else:
+        for mode in ("light", "dark"):
+            block = carbon.get(mode)
+            if not isinstance(block, dict):
+                errors.append(f"{source}: carbon_index_tokens.{mode} is missing")
+                continue
+            for key in CARBON_KEYS:
+                value = block.get(key)
+                if not isinstance(value, str):
+                    errors.append(f"{source}: carbon_index_tokens.{mode}.{key} must be a string")
+                    continue
+                if key in {"accent", "bg", "fg", "muted", "danger", "success"} and not CARBON_HEX.fullmatch(value):
+                    errors.append(f"{source}: carbon_index_tokens.{mode}.{key} must be #rrggbb")
+                elif key in {"radius", "space"} and not CARBON_PX.fullmatch(value):
+                    errors.append(f"{source}: carbon_index_tokens.{mode}.{key} must be 0-99px")
+                elif key == "duration" and not CARBON_MS.fullmatch(value):
+                    errors.append(f"{source}: carbon_index_tokens.{mode}.{key} must be 0-9999ms")
+                elif key == "ease" and value not in CARBON_EASE:
+                    errors.append(f"{source}: carbon_index_tokens.{mode}.ease must be a Carbon Index easing keyword")
     spacing = (theme.get("spacing") or {}).get("scale")
     if not isinstance(spacing, list) or len(spacing) < 5:
         errors.append(f"{source}: spacing.scale must list at least five steps")

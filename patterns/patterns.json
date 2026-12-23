@@ -84,6 +84,12 @@
       "name": "Destructive confirmation",
       "when_to_use": "An action deletes, overwrites, or cannot be undone.",
       "avoid_when": "The action is reversible with undo; confirm only if undo is impossible."
+    },
+    {
+      "id": "side-by-side-evidence",
+      "name": "Side-by-side evidence",
+      "when_to_use": "A wide operational workbench where a person must compare raw source with parsed output, or previous with current.",
+      "avoid_when": "The viewport is phone-width, or the task is a single form with no evidence to compare."
     }
   ]
 }

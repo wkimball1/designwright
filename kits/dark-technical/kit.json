@@ -22,7 +22,11 @@
       "success": "#0f6b3c",
       "warning": "#8a4b00",
       "danger": "#b42318",
-      "info": "#0b4f8a"
+      "info": "#0b4f8a",
+      "accent_fill": "#0e7490",
+      "accent_text": "#0b5f75",
+      "accent_wash": "#e6f6f8",
+      "on_accent": "#ffffff"
     },
     "dark": {
       "surface": "#0b1016",
@@ -37,22 +41,30 @@
       "success": "#4ade80",
       "warning": "#fbbf24",
       "danger": "#fb7185",
-      "info": "#38bdf8"
+      "info": "#38bdf8",
+      "accent_fill": "#2dd4bf",
+      "accent_text": "#2dd4bf",
+      "accent_wash": "#0d2422",
+      "on_accent": "#04211c"
     }
   },
   "type": {
     "roles": {
       "display": {
-        "stack": "system-ui, -apple-system, 'Segoe UI', sans-serif",
-        "weight": 620
+        "stack": "'IBM Plex Sans', system-ui, sans-serif",
+        "weight": 620,
+        "license": "OFL-1.1"
       },
       "body": {
-        "stack": "system-ui, -apple-system, 'Segoe UI', sans-serif",
-        "weight": 450
+        "stack": "'IBM Plex Sans', system-ui, sans-serif",
+        "weight": 450,
+        "license": "OFL-1.1"
       },
       "data": {
-        "stack": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
-        "weight": 500
+        "stack": "'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace",
+        "weight": 500,
+        "license": "OFL-1.1",
+        "slashedZero": true
       }
     },
     "scale": [
@@ -106,5 +118,31 @@
     "empty": "no series yet, with the query that would fill it",
     "error": "collector or query failure with retry",
     "success": "saved query confirmation in the toolbar"
+  },
+  "carbon_index_tokens": {
+    "light": {
+      "accent": "#0e7490",
+      "bg": "#eef2f5",
+      "fg": "#0f1720",
+      "muted": "#334155",
+      "danger": "#b42318",
+      "success": "#0f6b3c",
+      "radius": "4px",
+      "space": "12px",
+      "duration": "110ms",
+      "ease": "ease-out"
+    },
+    "dark": {
+      "accent": "#2dd4bf",
+      "bg": "#0b1016",
+      "fg": "#e6eef6",
+      "muted": "#b4c3d1",
+      "danger": "#fb7185",
+      "success": "#4ade80",
+      "radius": "4px",
+      "space": "12px",
+      "duration": "110ms",
+      "ease": "ease-out"
+    }
   }
 }

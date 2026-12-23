@@ -3,6 +3,7 @@
   "title": "Inline validation",
   "offline": true,
   "entry": "index.html",
+  "level": "L1",
   "invariants": [
     "action-feedback",
     "keyboard-navigation"
@@ -10,5 +11,24 @@
   "states": [
     "invalid",
     "valid"
+  ],
+  "demoStates": [
+    "ready",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "prefersReducedMotion": true,
+  "cssVars": [
+    "--ix-accent",
+    "--ix-bg",
+    "--ix-fg",
+    "--ix-muted",
+    "--ix-danger",
+    "--ix-ok",
+    "--ix-radius",
+    "--ix-space",
+    "--ix-duration",
+    "--ix-ease"
   ]
 }

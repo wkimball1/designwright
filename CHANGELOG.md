@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added the `operational-workbench` profile and `signal-workbench` kit: one orange signal color, dark-first tonal layers, human-in-the-loop invariants, and side-by-side evidence layouts.
+- Every base kit now has an intentional open-licensed font pairing, a 4-part accent set (`accent_fill`, `accent_text`, `accent_wash`, `on_accent`), and a `carbon_index_tokens` block that can be posted to Carbon Index with no translation. Data-heavy kits use a slashed-zero monospace.
+- Profiles and `page-checks.js` now cover the 2560x1440 CSS viewport used by 4K monitors at 150% scaling, including a 90ch prose cap.
+- Recipes carry Carbon Index metadata (`level`, demo states, `prefers-reduced-motion`, `--ix-*` tokens) and stay offline-ready. Direction may query Carbon Index when `DESIGN_LIBRARY_URL` and `AGENT_API_TOKEN` are set, and otherwise falls back to local kits and recipes.
 - Bumped the portable manifest to 0.5.0. Added `rules/invariants.md` (ten pass/fail UX and UI outcomes), three app profiles, five base kits with light and dark tokens, `patterns/patterns.json` with `when_to_use` and `avoid_when`, offline recipes, `rubrics/ux-rubric.md`, and a five-line `DESIGN.md` summary header.
 - Theme modes are Base Kit (auto-picked from the app profile), Kit Remix, and Creative Theme. Unbranded new projects no longer stall on a 2-3 direction picker. `tools/validate_theme.py` checks WCAG AA contrast, light/dark surface separation, and anti-slop rules before UI code is written. `tools/save_theme.py` stores a validated custom theme under `kits/`.
 - Incorporated draft PR #5's `page-checks.js` as the default UI measurement pass in the agent's own browser. Hands-on and side-by-side tests stay optional. No GitHub Actions workflow is added.

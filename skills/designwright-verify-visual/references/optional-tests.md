@@ -11,7 +11,7 @@ Script checks from `scripts/page-checks.js` are the default measurement pass for
 ## Script checks (default)
 
 1. Load [`../scripts/page-checks.js`](../scripts/page-checks.js) into the page without copying it into a tool call each time. If the project already has Playwright, use `page.addScriptTag({ path })`. Otherwise serve the `scripts` folder on localhost and add it as a `<script src>`. If the page's security policy blocks that, pass the file's contents to evaluate once. Load it again after a reload. Never ship it with the product.
-2. Call `() => window.designwrightPageChecks()` once for each width (390, 768, 1440), each theme, and each state that matters: loaded, after opening the main item, empty, and failed.
+2. Call `() => window.designwrightPageChecks()` once for each width (390, 768, 1440, 2560), each theme, and each state that matters: loaded, after opening the main item, empty, and failed. At 2560, the script also flags unrestrained prose wider than 90ch.
 3. Call it again with rough data: the longest name the product allows, a long note, a large amount, and a list three times as long. Use made-up data, never real client records.
 4. Look at the spot before fixing anything. A finding is a lead, not a verdict. `notMeasured` lists text over pictures or gradients, which needs a look by eye.
 5. Check by hand what a script cannot see: overlay dismissal, focus return, icon theme toggle, loading/empty/error/success feedback, and a visible focus ring. Use the offline recipes in `recipes/` when screenshot or network access is blocked.

@@ -1,0 +1,29 @@
+{
+  "id": "operational-workbench",
+  "name": "Operational workbench",
+  "surfaceMode": "Operate",
+  "layoutDensity": "dense",
+  "motionBudget": "minimal",
+  "typography": {
+    "display": "one heavy sentence at the top of the screen",
+    "body": "13-15px labels and decisions",
+    "data": "slashed-zero monospace for identifiers, columns, and raw evidence"
+  },
+  "defaultBaseKit": "signal-workbench",
+  "alternateBaseKits": ["dark-technical"],
+  "themeToggle": "icon",
+  "wideDesktop": {
+    "viewport": "2560x1440",
+    "contentMaxWidth": "full",
+    "proseMaxCh": 75,
+    "allowFullWidthSplit": true,
+    "notes": "Side-by-side evidence layouts may use the full 2560px width. Text columns stay capped at 75ch."
+  },
+  "humanInTheLoop": [
+    "never pre-select a decision or approval default",
+    "never let Enter approve before an explicit human choice",
+    "never hide raw source evidence behind a summary",
+    "show keyboard shortcut key-caps on the buttons they press"
+  ],
+  "notes": "High-stakes work tools where a person must decide. One orange signal means a person is needed. No green-for-done and no rainbow status pills."
+}

@@ -69,6 +69,13 @@ RECIPES = [
         "invariants": ["theme-toggle", "named-controls"],
         "states": ["light", "dark"],
     },
+    {
+        "slug": "side-by-side-evidence",
+        "title": "Side-by-side evidence",
+        "invariants": ["visual-hierarchy", "keyboard-navigation"],
+        "states": ["ready", "loading", "empty", "error"],
+        "level": "L2",
+    },
 ]
 
 SHELL = """<!DOCTYPE html>
@@ -81,14 +88,26 @@ SHELL = """<!DOCTYPE html>
     :root, [data-theme="light"] {{
       --surface: #f3f5f7; --surface-raised: #ffffff; --ink: #12161c; --ink-secondary: #3a4554;
       --accent: #0b57d0; --accent-ink: #ffffff; --line: #7d8b9a; --danger: #b42318; --success: #0b6b38;
+      --ix-accent: #0b57d0; --ix-bg: #f3f5f7; --ix-fg: #12161c; --ix-muted: #3a4554;
+      --ix-danger: #b42318; --ix-ok: #0b6b38; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
     }}
     [data-theme="dark"] {{
       --surface: #10151c; --surface-raised: #1a212b; --ink: #e8eef6; --ink-secondary: #b7c2d0;
       --accent: #7eb0ff; --accent-ink: #071018; --line: #6b7c90; --danger: #ff8a80; --success: #5dcea0;
+      --ix-accent: #7eb0ff; --ix-bg: #10151c; --ix-fg: #e8eef6; --ix-muted: #b7c2d0;
+      --ix-danger: #ff8a80; --ix-ok: #5dcea0; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
     }}
     * {{ box-sizing: border-box; }}
-    body {{ margin: 0; font: 14px/1.45 system-ui, sans-serif; background: var(--surface); color: var(--ink); }}
+    body {{ margin: 0; font: 14px/1.45 'IBM Plex Sans', system-ui, sans-serif; background: var(--ix-bg); color: var(--ix-fg); }}
     main {{ max-width: 720px; margin: 0 auto; padding: 24px; }}
+    main.split {{ max-width: none; }}
+    main.split > p, main.split > h1 {{ max-width: 75ch; }}
+    .split-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: var(--ix-space); }}
+    .split-grid p {{ max-width: 75ch; }}
+    @media (max-width: 800px) {{ .split-grid {{ grid-template-columns: 1fr; }} }}
+    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; transition: none !important; }} }}
     h1 {{ font-size: 20px; margin: 0 0 12px; }}
     button, input, select {{ font: inherit; }}
     button, input, select {{ min-height: 44px; }}
@@ -109,7 +128,7 @@ SHELL = """<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <main>
+  <main class="{main_class}">
     <h1>{title}</h1>
     {body}
   </main>
@@ -293,6 +312,22 @@ BODIES = {
     });
         """,
     ),
+    "side-by-side-evidence": (
+        """
+    <p class="muted">Wide screens keep raw source beside parsed output. Text columns stay capped.</p>
+    <div class="split-grid" data-layout="split" data-wide-evidence>
+      <section>
+        <h2>Raw source</h2>
+        <pre>ACCT  0001842  2026-12-23</pre>
+      </section>
+      <section>
+        <h2>Parsed output</h2>
+        <p>Account 1842, dated 23 Dec 2026. A person still has to confirm the tax code.</p>
+      </section>
+    </div>
+        """,
+        "",
+    ),
     "settings-theme": (
         """
     <p class="muted">On a marketing surface the theme control lives in settings, not as a header text button.</p>
@@ -336,7 +371,12 @@ def main() -> None:
         dest.mkdir(parents=True, exist_ok=True)
         body, script = BODIES[recipe["slug"]]
         (dest / "index.html").write_text(
-            SHELL.format(title=recipe["title"], body=body, script=script),
+            SHELL.format(
+                title=recipe["title"],
+                body=body,
+                script=script,
+                main_class="split" if recipe["slug"] == "side-by-side-evidence" else "",
+            ),
             encoding="utf-8",
         )
         record = {
@@ -344,14 +384,23 @@ def main() -> None:
             "title": recipe["title"],
             "offline": True,
             "entry": "index.html",
+            "level": recipe.get("level", "L1"),
             "invariants": recipe["invariants"],
             "states": recipe["states"],
+            "demoStates": ["ready", "loading", "empty", "error"],
+            "prefersReducedMotion": True,
+            "cssVars": ["--ix-accent", "--ix-bg", "--ix-fg", "--ix-muted", "--ix-danger", "--ix-ok", "--ix-radius", "--ix-space", "--ix-duration", "--ix-ease"],
         }
         if recipe["slug"] in TSX:
             (dest / "component.tsx").write_text(TSX[recipe["slug"]], encoding="utf-8")
             record["component"] = "component.tsx"
         (dest / "recipe.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-        index.append({"id": recipe["slug"], "title": recipe["title"], "path": f"recipes/{recipe['slug']}/"})
+        index.append({
+            "id": recipe["slug"],
+            "title": recipe["title"],
+            "path": f"recipes/{recipe['slug']}/",
+            "level": recipe.get("level", "L1"),
+        })
         print(f"wrote {dest}")
     (ROOT / "recipes" / "index.json").write_text(json.dumps({"recipes": index}, indent=2) + "\n", encoding="utf-8")
 

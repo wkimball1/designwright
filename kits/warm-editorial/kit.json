@@ -23,7 +23,11 @@
       "success": "#3f6212",
       "warning": "#854d0e",
       "danger": "#9f1239",
-      "info": "#1e4d6b"
+      "info": "#1e4d6b",
+      "accent_fill": "#9a3412",
+      "accent_text": "#9a3412",
+      "accent_wash": "#f3e6df",
+      "on_accent": "#fff7f2"
     },
     "dark": {
       "surface": "#161814",
@@ -38,22 +42,30 @@
       "success": "#a3e635",
       "warning": "#fbbf24",
       "danger": "#fb7185",
-      "info": "#7dd3fc"
+      "info": "#7dd3fc",
+      "accent_fill": "#fb923c",
+      "accent_text": "#fb923c",
+      "accent_wash": "#2a1c12",
+      "on_accent": "#2a1206"
     }
   },
   "type": {
     "roles": {
       "display": {
-        "stack": "system-ui, -apple-system, 'Segoe UI', sans-serif",
-        "weight": 640
+        "stack": "'Source Sans 3', system-ui, sans-serif",
+        "weight": 640,
+        "license": "OFL-1.1"
       },
       "body": {
-        "stack": "system-ui, -apple-system, 'Segoe UI', sans-serif",
-        "weight": 450
+        "stack": "'Source Sans 3', system-ui, sans-serif",
+        "weight": 450,
+        "license": "OFL-1.1"
       },
       "data": {
-        "stack": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
-        "weight": 500
+        "stack": "'IBM Plex Mono', ui-monospace, monospace",
+        "weight": 500,
+        "license": "OFL-1.1",
+        "slashedZero": true
       }
     },
     "scale": [
@@ -107,5 +119,31 @@
     "empty": "one sentence and a single next step",
     "error": "plain-language failure with retry",
     "success": "short confirmation near the action"
+  },
+  "carbon_index_tokens": {
+    "light": {
+      "accent": "#9a3412",
+      "bg": "#eef1ea",
+      "fg": "#1c2118",
+      "muted": "#3f4a38",
+      "danger": "#9f1239",
+      "success": "#3f6212",
+      "radius": "8px",
+      "space": "12px",
+      "duration": "180ms",
+      "ease": "ease-out"
+    },
+    "dark": {
+      "accent": "#fb923c",
+      "bg": "#161814",
+      "fg": "#eef1e8",
+      "muted": "#c5ccb8",
+      "danger": "#fb7185",
+      "success": "#a3e635",
+      "radius": "8px",
+      "space": "12px",
+      "duration": "180ms",
+      "ease": "ease-out"
+    }
   }
 }

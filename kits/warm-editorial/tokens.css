@@ -13,6 +13,10 @@
   --warning: #854d0e;
   --danger: #9f1239;
   --info: #1e4d6b;
+  --accent_fill: #9a3412;
+  --accent_text: #9a3412;
+  --accent_wash: #f3e6df;
+  --on_accent: #fff7f2;
 }
 [data-theme="dark"] {
   --surface: #161814;
@@ -28,13 +32,17 @@
   --warning: #fbbf24;
   --danger: #fb7185;
   --info: #7dd3fc;
+  --accent_fill: #fb923c;
+  --accent_text: #fb923c;
+  --accent_wash: #2a1c12;
+  --on_accent: #2a1206;
 }
 :root {
-  --font-display: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Source Sans 3', system-ui, sans-serif;
   --weight-display: 640;
-  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
   --weight-body: 450;
-  --font-data: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-data: 'IBM Plex Mono', ui-monospace, monospace;
   --weight-data: 500;
   --text-1: 13px;
   --text-2: 15px;

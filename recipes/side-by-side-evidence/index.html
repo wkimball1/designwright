@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side-by-side evidence recipe</title>
+  <style>
+    :root, [data-theme="light"] {
+      --surface: #f3f5f7; --surface-raised: #ffffff; --ink: #12161c; --ink-secondary: #3a4554;
+      --accent: #0b57d0; --accent-ink: #ffffff; --line: #7d8b9a; --danger: #b42318; --success: #0b6b38;
+      --ix-accent: #0b57d0; --ix-bg: #f3f5f7; --ix-fg: #12161c; --ix-muted: #3a4554;
+      --ix-danger: #b42318; --ix-ok: #0b6b38; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
+    }
+    [data-theme="dark"] {
+      --surface: #10151c; --surface-raised: #1a212b; --ink: #e8eef6; --ink-secondary: #b7c2d0;
+      --accent: #7eb0ff; --accent-ink: #071018; --line: #6b7c90; --danger: #ff8a80; --success: #5dcea0;
+      --ix-accent: #7eb0ff; --ix-bg: #10151c; --ix-fg: #e8eef6; --ix-muted: #b7c2d0;
+      --ix-danger: #ff8a80; --ix-ok: #5dcea0; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.45 'IBM Plex Sans', system-ui, sans-serif; background: var(--ix-bg); color: var(--ix-fg); }
+    main { max-width: 720px; margin: 0 auto; padding: 24px; }
+    main.split { max-width: none; }
+    main.split > p, main.split > h1 { max-width: 75ch; }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ix-space); }
+    .split-grid p { max-width: 75ch; }
+    @media (max-width: 800px) { .split-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    button, input, select { font: inherit; }
+    button, input, select { min-height: 44px; }
+    button { padding: 0 12px; border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); border-radius: 4px; }
+    button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .icon-btn { width: 44px; min-width: 44px; padding: 0; display: inline-grid; place-items: center; }
+    .muted { color: var(--ink-secondary); }
+    .error { color: var(--danger); }
+    .ok { color: var(--success); }
+    .backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); }
+    .dialog, .drawer { position: fixed; background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line); padding: 16px; }
+    .dialog { inset: 20% 16px auto; max-width: 420px; margin: auto; }
+    .drawer { top: 0; right: 0; bottom: 0; width: min(360px, 100%); }
+    .toast { position: fixed; right: 16px; bottom: 16px; background: var(--surface-raised); border: 1px solid var(--line); padding: 10px 12px; }
+    .skel { height: 12px; background: var(--line); opacity: 0.35; margin: 8px 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="split">
+    <h1>Side-by-side evidence</h1>
+    
+    <p class="muted">Wide screens keep raw source beside parsed output. Text columns stay capped.</p>
+    <div class="split-grid" data-layout="split" data-wide-evidence>
+      <section>
+        <h2>Raw source</h2>
+        <pre>ACCT  0001842  2026-12-23</pre>
+      </section>
+      <section>
+        <h2>Parsed output</h2>
+        <p>Account 1842, dated 23 Dec 2026. A person still has to confirm the tax code.</p>
+      </section>
+    </div>
+        
+  </main>
+  <script>
+    const root = document.documentElement;
+    function setTheme(next) {
+      root.dataset.theme = next;
+      const btn = document.querySelector("[data-theme-toggle]");
+      if (btn) btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
+    document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    });
+    
+  </script>
+</body>
+</html>

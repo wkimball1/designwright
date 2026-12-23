@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the five base kits. Run from the repo root when regenerating kits."""
+"""Write the six base kits. Run from the repo root when regenerating kits."""
 
 from __future__ import annotations
 
@@ -324,7 +324,169 @@ KITS = {
             "success": "toast plus the updated item",
         },
     },
+    "signal-workbench": {
+        "id": "signal-workbench",
+        "name": "Signal Workbench",
+        "summary": "High-stakes operational workbench. One orange signal means a person is needed. Cool near-greys, dark-first tonal layers, no green-for-done.",
+        "themeMode": "base-kit",
+        "profileFit": ["operational-workbench"],
+        "themeToggle": "icon",
+        "surfaceFamily": "cool-near-black",
+        "signalRule": "accent means a person is needed here; done is plain words, never green",
+        "color": {
+            "light": {
+                "surface": "#ffffff",
+                "surface-raised": "#f2f3f6",
+                "surface-sunken": "#e5e7ec",
+                "line": "#6c717e",
+                "ink": "#0c0d10",
+                "ink-secondary": "#434751",
+                "ink-tertiary": "#5a5f6b",
+                "accent": "#f05a14",
+                "accent-ink": "#160800",
+                "accent_fill": "#f05a14",
+                "accent_text": "#b23a00",
+                "accent_wash": "#ffeadf",
+                "on_accent": "#160800",
+                "success": "#5a5f6b",
+                "warning": "#b23a00",
+                "danger": "#b23a00",
+                "info": "#434751",
+            },
+            "dark": {
+                "surface": "#0a0b0e",
+                "surface-raised": "#1e2129",
+                "surface-sunken": "#14161b",
+                "line": "#7e8493",
+                "ink": "#f3f4f6",
+                "ink-secondary": "#bcc1cc",
+                "ink-tertiary": "#979dab",
+                "accent": "#ff6f33",
+                "accent-ink": "#160800",
+                "accent_fill": "#ff6f33",
+                "accent_text": "#ff8450",
+                "accent_wash": "#2b1509",
+                "on_accent": "#160800",
+                "success": "#979dab",
+                "warning": "#ff8450",
+                "danger": "#ff8450",
+                "info": "#bcc1cc",
+            },
+        },
+        "type": {
+            "roles": {
+                "display": {"stack": "'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif", "weight": 700, "license": "OFL-1.1"},
+                "body": {"stack": "'Hanken Grotesk', system-ui, sans-serif", "weight": 450, "license": "OFL-1.1"},
+                "data": {"stack": "'Google Sans Code', 'IBM Plex Mono', ui-monospace, monospace", "weight": 500, "license": "OFL-1.1", "slashedZero": True},
+            },
+            "scale": [12, 13, 15, 16, 28, 40],
+        },
+        "spacing": {"density": "dense", "scale": [6, 8, 10, 12, 14, 24, 40]},
+        "radius": {"control": 10, "card": 12, "pill": 999},
+        "motion": {"durationMs": [80, 120, 160], "easing": "ease-out"},
+        "components": {
+            "button": {"height": 44, "paddingX": 14},
+            "input": {"height": 44},
+            "tableRow": {"height": 36},
+        },
+        "states": {
+            "loading": "plain progress words, no spinner-only wait",
+            "empty": "nothing waiting, said in words",
+            "error": "named failure with the raw evidence still visible",
+            "success": "plain confirmation; done is never green",
+        },
+    },
 }
+
+FONTS = {
+    "crisp-utility": {
+        "display": {"stack": "'IBM Plex Sans', system-ui, sans-serif", "license": "OFL-1.1"},
+        "body": {"stack": "'IBM Plex Sans', system-ui, sans-serif", "license": "OFL-1.1"},
+        "data": {"stack": "'IBM Plex Mono', ui-monospace, monospace", "license": "OFL-1.1", "slashedZero": True},
+    },
+    "dark-technical": {
+        "display": {"stack": "'IBM Plex Sans', system-ui, sans-serif", "license": "OFL-1.1"},
+        "body": {"stack": "'IBM Plex Sans', system-ui, sans-serif", "license": "OFL-1.1"},
+        "data": {"stack": "'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace", "license": "OFL-1.1", "slashedZero": True},
+    },
+    "warm-editorial": {
+        "display": {"stack": "'Source Sans 3', system-ui, sans-serif", "license": "OFL-1.1"},
+        "body": {"stack": "'Source Sans 3', system-ui, sans-serif", "license": "OFL-1.1"},
+        "data": {"stack": "'IBM Plex Mono', ui-monospace, monospace", "license": "OFL-1.1", "slashedZero": True},
+    },
+    "bold-marketing": {
+        "display": {"stack": "Outfit, 'Source Sans 3', system-ui, sans-serif", "license": "OFL-1.1"},
+        "body": {"stack": "'Source Sans 3', system-ui, sans-serif", "license": "OFL-1.1"},
+        "data": {"stack": "'IBM Plex Mono', ui-monospace, monospace", "license": "OFL-1.1", "slashedZero": True},
+    },
+    "playful-consumer": {
+        "display": {"stack": "'Plus Jakarta Sans', system-ui, sans-serif", "license": "OFL-1.1"},
+        "body": {"stack": "'Plus Jakarta Sans', system-ui, sans-serif", "license": "OFL-1.1"},
+        "data": {"stack": "'IBM Plex Mono', ui-monospace, monospace", "license": "OFL-1.1", "slashedZero": True},
+    },
+}
+
+ACCENTS = {
+    "crisp-utility": {
+        "light": {"accent_fill": "#0b57d0", "accent_text": "#0b57d0", "accent_wash": "#e7f0ff", "on_accent": "#ffffff"},
+        "dark": {"accent_fill": "#7eb0ff", "accent_text": "#7eb0ff", "accent_wash": "#152033", "on_accent": "#071018"},
+    },
+    "dark-technical": {
+        "light": {"accent_fill": "#0e7490", "accent_text": "#0b5f75", "accent_wash": "#e6f6f8", "on_accent": "#ffffff"},
+        "dark": {"accent_fill": "#2dd4bf", "accent_text": "#2dd4bf", "accent_wash": "#0d2422", "on_accent": "#04211c"},
+    },
+    "warm-editorial": {
+        "light": {"accent_fill": "#9a3412", "accent_text": "#9a3412", "accent_wash": "#f3e6df", "on_accent": "#fff7f2"},
+        "dark": {"accent_fill": "#fb923c", "accent_text": "#fb923c", "accent_wash": "#2a1c12", "on_accent": "#2a1206"},
+    },
+    "bold-marketing": {
+        "light": {"accent_fill": "#c2410c", "accent_text": "#9a3412", "accent_wash": "#f8ebe4", "on_accent": "#ffffff"},
+        "dark": {"accent_fill": "#fb923c", "accent_text": "#fb923c", "accent_wash": "#2a1c12", "on_accent": "#2a1206"},
+    },
+    "playful-consumer": {
+        "light": {"accent_fill": "#0f766e", "accent_text": "#0f766e", "accent_wash": "#e6f4f2", "on_accent": "#ffffff"},
+        "dark": {"accent_fill": "#2dd4bf", "accent_text": "#2dd4bf", "accent_wash": "#0d2422", "on_accent": "#04211c"},
+    },
+}
+
+EASE_OK = {"linear", "ease", "ease-in", "ease-out", "ease-in-out"}
+
+
+def _carbon_tokens(kit: dict, mode: str) -> dict:
+    palette = kit["color"][mode]
+    radius = min(int(kit["radius"]["control"]), 99)
+    space = min(int(kit["spacing"]["scale"][2]), 99)
+    duration = min(int(kit["motion"]["durationMs"][1]), 9999)
+    ease = kit["motion"]["easing"] if kit["motion"]["easing"] in EASE_OK else "ease-out"
+    return {
+        "accent": palette.get("accent_fill") or palette["accent"],
+        "bg": palette["surface"],
+        "fg": palette["ink"],
+        "muted": palette["ink-secondary"],
+        "danger": palette["danger"],
+        "success": palette["success"],
+        "radius": f"{radius}px",
+        "space": f"{space}px",
+        "duration": f"{duration}ms",
+        "ease": ease,
+    }
+
+
+def enrich(kit: dict) -> dict:
+    kit_id = kit["id"]
+    if kit_id in FONTS:
+        for role, spec in FONTS[kit_id].items():
+            kit["type"]["roles"][role].update(spec)
+    if kit_id in ACCENTS:
+        for mode, tokens in ACCENTS[kit_id].items():
+            kit["color"][mode].update(tokens)
+            kit["color"][mode]["accent"] = tokens["accent_fill"]
+            kit["color"][mode]["accent-ink"] = tokens["on_accent"]
+    kit["carbon_index_tokens"] = {
+        "light": _carbon_tokens(kit, "light"),
+        "dark": _carbon_tokens(kit, "dark"),
+    }
+    return kit
 
 
 def css_for(kit: dict) -> str:
@@ -350,6 +512,7 @@ def css_for(kit: dict) -> str:
 
 def main() -> None:
     for kit_id, kit in KITS.items():
+        kit = enrich(kit)
         dest = ROOT / "kits" / kit_id
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "kit.json").write_text(json.dumps(kit, indent=2) + "\n", encoding="utf-8")

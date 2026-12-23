@@ -1,6 +1,6 @@
 # DESIGN.md — Direction & Anti-Default Contract
 
-Profile: `<marketing-site | internal-b2b-tool | consumer-mobile-app>`
+Profile: `<marketing-site | internal-b2b-tool | consumer-mobile-app | operational-workbench>`
 Theme Mode & Kit/Custom Name: `<Base Kit | Kit Remix | Creative Theme> / <kit-id or custom name>`
 Core Tokens: `<surface, ink, accent, type roles, density>`
 Active Patterns: `<pattern ids from patterns/patterns.json>`

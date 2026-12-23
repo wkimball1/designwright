@@ -8,14 +8,26 @@
     :root, [data-theme="light"] {
       --surface: #f3f5f7; --surface-raised: #ffffff; --ink: #12161c; --ink-secondary: #3a4554;
       --accent: #0b57d0; --accent-ink: #ffffff; --line: #7d8b9a; --danger: #b42318; --success: #0b6b38;
+      --ix-accent: #0b57d0; --ix-bg: #f3f5f7; --ix-fg: #12161c; --ix-muted: #3a4554;
+      --ix-danger: #b42318; --ix-ok: #0b6b38; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
     }
     [data-theme="dark"] {
       --surface: #10151c; --surface-raised: #1a212b; --ink: #e8eef6; --ink-secondary: #b7c2d0;
       --accent: #7eb0ff; --accent-ink: #071018; --line: #6b7c90; --danger: #ff8a80; --success: #5dcea0;
+      --ix-accent: #7eb0ff; --ix-bg: #10151c; --ix-fg: #e8eef6; --ix-muted: #b7c2d0;
+      --ix-danger: #ff8a80; --ix-ok: #5dcea0; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 14px/1.45 system-ui, sans-serif; background: var(--surface); color: var(--ink); }
+    body { margin: 0; font: 14px/1.45 'IBM Plex Sans', system-ui, sans-serif; background: var(--ix-bg); color: var(--ix-fg); }
     main { max-width: 720px; margin: 0 auto; padding: 24px; }
+    main.split { max-width: none; }
+    main.split > p, main.split > h1 { max-width: 75ch; }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ix-space); }
+    .split-grid p { max-width: 75ch; }
+    @media (max-width: 800px) { .split-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     h1 { font-size: 20px; margin: 0 0 12px; }
     button, input, select { font: inherit; }
     button, input, select { min-height: 44px; }
@@ -36,7 +48,7 @@
   </style>
 </head>
 <body>
-  <main>
+  <main class="">
     <h1>Theme in settings</h1>
     
     <p class="muted">On a marketing surface the theme control lives in settings, not as a header text button.</p>

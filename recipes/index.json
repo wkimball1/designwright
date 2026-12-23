@@ -3,52 +3,68 @@
     {
       "id": "overlay-dialog",
       "title": "Modal dialog",
-      "path": "recipes/overlay-dialog/"
+      "path": "recipes/overlay-dialog/",
+      "level": "L1"
     },
     {
       "id": "side-drawer",
       "title": "Side drawer",
-      "path": "recipes/side-drawer/"
+      "path": "recipes/side-drawer/",
+      "level": "L1"
     },
     {
       "id": "toast-feedback",
       "title": "Toast feedback",
-      "path": "recipes/toast-feedback/"
+      "path": "recipes/toast-feedback/",
+      "level": "L1"
     },
     {
       "id": "inline-validation",
       "title": "Inline validation",
-      "path": "recipes/inline-validation/"
+      "path": "recipes/inline-validation/",
+      "level": "L1"
     },
     {
       "id": "empty-state",
       "title": "Empty state",
-      "path": "recipes/empty-state/"
+      "path": "recipes/empty-state/",
+      "level": "L1"
     },
     {
       "id": "download-export",
       "title": "Download and export",
-      "path": "recipes/download-export/"
+      "path": "recipes/download-export/",
+      "level": "L1"
     },
     {
       "id": "icon-theme-toggle",
       "title": "Icon theme toggle",
-      "path": "recipes/icon-theme-toggle/"
+      "path": "recipes/icon-theme-toggle/",
+      "level": "L1"
     },
     {
       "id": "skeleton-loading",
       "title": "Skeleton loading",
-      "path": "recipes/skeleton-loading/"
+      "path": "recipes/skeleton-loading/",
+      "level": "L1"
     },
     {
       "id": "error-retry",
       "title": "Error with retry",
-      "path": "recipes/error-retry/"
+      "path": "recipes/error-retry/",
+      "level": "L1"
     },
     {
       "id": "settings-theme",
       "title": "Theme in settings",
-      "path": "recipes/settings-theme/"
+      "path": "recipes/settings-theme/",
+      "level": "L1"
+    },
+    {
+      "id": "side-by-side-evidence",
+      "title": "Side-by-side evidence",
+      "path": "recipes/side-by-side-evidence/",
+      "level": "L2"
     }
   ]
 }

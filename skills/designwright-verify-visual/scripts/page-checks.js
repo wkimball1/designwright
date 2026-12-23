@@ -163,6 +163,30 @@ window.designwrightPageChecks = () => {
 
   const broken = live.find((x) => /\b(NaN|undefined|Infinity)\b|\[object /.test(x.el.textContent));
   if (broken) add(failed, 'broken value on screen', { what: short(broken.el.textContent) });
+
+  // 7. Wide desktop (4K at 150% is 2560 CSS px): unrestrained prose wider than 90ch.
+  if (W >= 2000) {
+    const probe = doc.createElement('span');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;';
+    doc.body.appendChild(probe);
+    const prose = [...doc.querySelectorAll('p,li,blockquote,article,dd')].filter((e) => shownNow(e) && short(e.textContent).length > 40);
+    for (const e of prose) {
+      if (e.closest('[data-layout="split"],[data-wide-evidence]')) continue;
+      const s = css(e);
+      probe.style.font = s.font;
+      probe.textContent = '0'.repeat(90);
+      const max = probe.getBoundingClientRect().width;
+      const width = e.getBoundingClientRect().width;
+      const maxWidth = s.maxWidth;
+      const unrestrained = !maxWidth || maxWidth === 'none' || parseFloat(maxWidth) > W * 0.9;
+      if (unrestrained && width > max + 1) {
+        add(failed, 'prose wider than 90ch', { what: short(e.textContent), why: `${Math.round(width)}px on a ${W}px desktop` });
+      }
+    }
+    probe.remove();
+  }
+
   for (const l of [failed, notMeasured]) for (const k in l) l[k] = l[k].slice(0, 12);
   return { size: `${W} by ${H}`, checked: { textLines: live.length, controls: controls.length }, failed, notMeasured };
 }

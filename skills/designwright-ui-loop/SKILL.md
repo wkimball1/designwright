@@ -25,7 +25,7 @@ non-visual engineering.
    - **Persuade**: landing pages, marketing, pricing. The visitor decides.
    - **Read**: docs, changelogs, help. The visitor understands something.
    Then pick the app profile from `profiles/`: `marketing-site`,
-   `internal-b2b-tool`, or `consumer-mobile-app`.
+   `internal-b2b-tool`, `consumer-mobile-app`, or `operational-workbench`.
 2. **Establish the project record.** Run `designwright-init` if the project
    has no `.design/project.json`. For an unbranded new project, do not stall
    on a 2-3 direction picker. Run `designwright-direction` and choose one
@@ -101,8 +101,9 @@ follows the same rule.
 ## Default quality bar
 
 Unless the project record overrides them, these hold:
-- Zero external requests: no CDN, webfonts, or remote images. System font
-  stack, hand-drawn inline SVG.
+- Prefer the kit's open-licensed font pairing with system fallbacks. Self-host
+  those fonts when the project's `STACK.md` allows it. Never require a CDN at
+  work. Hand-drawn inline SVG. No remote images.
 - Every control works: sort, filter, search, toggles. A dead control is
   a defect.
 - Copy is domain-native: name real concepts from the project's domain,

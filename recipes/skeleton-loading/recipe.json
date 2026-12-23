@@ -3,11 +3,31 @@
   "title": "Skeleton loading",
   "offline": true,
   "entry": "index.html",
+  "level": "L1",
   "invariants": [
     "action-feedback"
   ],
   "states": [
     "loading",
     "loaded"
+  ],
+  "demoStates": [
+    "ready",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "prefersReducedMotion": true,
+  "cssVars": [
+    "--ix-accent",
+    "--ix-bg",
+    "--ix-fg",
+    "--ix-muted",
+    "--ix-danger",
+    "--ix-ok",
+    "--ix-radius",
+    "--ix-space",
+    "--ix-duration",
+    "--ix-ease"
   ]
 }

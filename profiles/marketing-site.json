@@ -12,5 +12,12 @@
   "defaultBaseKit": "bold-marketing",
   "alternateBaseKits": ["warm-editorial"],
   "themeToggle": "settings",
+  "wideDesktop": {
+    "viewport": "2560x1440",
+    "contentMaxWidth": "1280px",
+    "proseMaxCh": 75,
+    "allowFullWidthSplit": false,
+    "notes": "Center the launch layout. Never stretch prose or forms across 2560px."
+  },
   "notes": "Landing pages and product launches. Theme switching, if present, lives in settings or a footer icon, never a header text button."
 }
