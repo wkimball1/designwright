@@ -1,0 +1,110 @@
+{
+  "id": "playful-consumer",
+  "name": "Playful Consumer",
+  "summary": "Upbeat mobile-first consumer apps. Teal accent, rounded controls, generous tap targets, bottom navigation.",
+  "themeMode": "base-kit",
+  "profileFit": [
+    "consumer-mobile-app"
+  ],
+  "themeToggle": "icon",
+  "surfaceFamily": "cool-sky",
+  "color": {
+    "light": {
+      "surface": "#f4f7fb",
+      "surface-raised": "#ffffff",
+      "surface-sunken": "#e7eef6",
+      "line": "#7b8ea3",
+      "ink": "#142033",
+      "ink-secondary": "#334155",
+      "ink-tertiary": "#4b5d73",
+      "accent": "#0f766e",
+      "accent-ink": "#ffffff",
+      "success": "#157a3a",
+      "warning": "#9a4d00",
+      "danger": "#be123c",
+      "info": "#1d4ed8"
+    },
+    "dark": {
+      "surface": "#101826",
+      "surface-raised": "#1a2436",
+      "surface-sunken": "#0b111b",
+      "line": "#64748b",
+      "ink": "#eef4ff",
+      "ink-secondary": "#c0cde0",
+      "ink-tertiary": "#93a4bb",
+      "accent": "#2dd4bf",
+      "accent-ink": "#04211c",
+      "success": "#4ade80",
+      "warning": "#fbbf24",
+      "danger": "#fb7185",
+      "info": "#7dd3fc"
+    }
+  },
+  "type": {
+    "roles": {
+      "display": {
+        "stack": "system-ui, -apple-system, 'Segoe UI', sans-serif",
+        "weight": 700
+      },
+      "body": {
+        "stack": "system-ui, -apple-system, 'Segoe UI', sans-serif",
+        "weight": 450
+      },
+      "data": {
+        "stack": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+        "weight": 500
+      }
+    },
+    "scale": [
+      13,
+      15,
+      16,
+      20,
+      28,
+      36
+    ]
+  },
+  "spacing": {
+    "density": "comfortable",
+    "scale": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48
+    ]
+  },
+  "radius": {
+    "control": 12,
+    "card": 18,
+    "pill": 999
+  },
+  "motion": {
+    "durationMs": [
+      120,
+      180,
+      260
+    ],
+    "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  },
+  "components": {
+    "button": {
+      "height": 44,
+      "paddingX": 16
+    },
+    "input": {
+      "height": 44
+    },
+    "tableRow": {
+      "height": 48
+    }
+  },
+  "states": {
+    "loading": "skeleton cards matching the feed",
+    "empty": "friendly reason and one primary action",
+    "error": "recoverable message with retry",
+    "success": "toast plus the updated item"
+  }
+}

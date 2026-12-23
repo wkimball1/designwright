@@ -14,7 +14,9 @@ import unittest
 from pathlib import Path
 
 import validate_portable_plugin as validator
+import validate_theme as theme_validator
 import validate_v03_additions as v03
+import save_theme
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -253,6 +255,125 @@ class DivergentRedesignModeTests(unittest.TestCase):
             "## Kept record",
         ):
             self.assertIn(part, text)
+
+
+class V05AdditionsTests(unittest.TestCase):
+    def _copy(self) -> Path:
+        temp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, temp)
+        dest = Path(temp) / "plugin"
+        shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(".git"))
+        return dest
+
+    def test_repository_passes_v05_checks(self) -> None:
+        self.assertEqual(v03.check(ROOT), [])
+
+    def test_missing_invariants_fails(self) -> None:
+        root = self._copy()
+        (root / "rules" / "invariants.md").unlink()
+        self.assertIn("Missing required file: rules/invariants.md", v03.check(root))
+
+    def test_design_header_is_required(self) -> None:
+        root = self._copy()
+        path = root / "templates" / "DESIGN.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("Profile:", "Surface:", 1), encoding="utf-8")
+        self.assertIn("templates/DESIGN.md is missing summary header line: Profile:", v03.check(root))
+
+    def test_pattern_without_avoid_when_fails(self) -> None:
+        root = self._copy()
+        path = root / "patterns" / "patterns.json"
+        payload = path.read_text(encoding="utf-8").replace('"avoid_when"', '"skip_when"', 1)
+        path.write_text(payload, encoding="utf-8")
+        errors = v03.check(root)
+        self.assertTrue(any("missing avoid_when" in error for error in errors))
+
+    def test_base_kits_pass_theme_validator(self) -> None:
+        for kit_id in v03.REQUIRED_KITS:
+            self.assertEqual(theme_validator.check_path(ROOT / "kits" / kit_id / "kit.json"), [])
+
+    def test_low_contrast_theme_fails(self) -> None:
+        theme = {
+            "themeToggle": "icon",
+            "color": {
+                "light": {
+                    "surface": "#ffffff",
+                    "surface-raised": "#ffffff",
+                    "surface-sunken": "#f4f4f4",
+                    "line": "#777777",
+                    "ink": "#777777",
+                    "ink-secondary": "#777777",
+                    "ink-tertiary": "#777777",
+                    "accent": "#777777",
+                    "accent-ink": "#888888",
+                    "success": "#777777",
+                    "warning": "#777777",
+                    "danger": "#777777",
+                    "info": "#777777",
+                },
+                "dark": {
+                    "surface": "#111111",
+                    "surface-raised": "#1a1a1a",
+                    "surface-sunken": "#0a0a0a",
+                    "line": "#888888",
+                    "ink": "#eeeeee",
+                    "ink-secondary": "#cccccc",
+                    "ink-tertiary": "#aaaaaa",
+                    "accent": "#7eb0ff",
+                    "accent-ink": "#071018",
+                    "success": "#5dcea0",
+                    "warning": "#f0c14d",
+                    "danger": "#ff8a80",
+                    "info": "#7ec8ff",
+                },
+            },
+            "type": {"roles": {"display": {"stack": "system-ui"}, "body": {"stack": "system-ui"}, "data": {"stack": "monospace"}}},
+            "spacing": {"scale": [4, 8, 12, 16, 24]},
+            "radius": {"control": 4, "card": 8},
+        }
+        errors = theme_validator.check_theme(theme, source="low-contrast")
+        self.assertTrue(any("WCAG AA" in error for error in errors))
+
+    def test_cream_serif_theme_fails(self) -> None:
+        kit = (ROOT / "kits" / "warm-editorial" / "kit.json").read_text(encoding="utf-8")
+        theme = __import__("json").loads(kit)
+        theme["color"]["light"]["surface"] = "#f5f0e6"
+        theme["type"]["roles"]["display"]["stack"] = "Georgia, serif"
+        errors = theme_validator.check_theme(theme, source="cream-serif")
+        self.assertTrue(any("cream/beige" in error for error in errors))
+
+    def test_text_theme_toggle_fails(self) -> None:
+        kit = __import__("json").loads((ROOT / "kits" / "crisp-utility" / "kit.json").read_text(encoding="utf-8"))
+        kit["themeToggle"] = "text-button"
+        errors = theme_validator.check_theme(kit, source="text-toggle")
+        self.assertTrue(any("themeToggle" in error for error in errors))
+
+    def test_save_theme_writes_validated_kit(self) -> None:
+        root = self._copy()
+        source = root / "kits" / "crisp-utility" / "kit.json"
+        dest = save_theme.save_theme(source, "saved-utility", root / "kits")
+        self.assertTrue((dest / "kit.json").is_file())
+        self.assertTrue((dest / "tokens.css").is_file())
+        self.assertEqual(theme_validator.check_path(dest / "kit.json"), [])
+
+    def test_page_checks_are_default_and_optional_tests_remain(self) -> None:
+        verify = (ROOT / "skills" / "designwright-verify-visual" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Run default script checks", verify)
+        self.assertIn("Never run those two unasked", verify)
+        optional = (ROOT / "skills" / "designwright-verify-visual" / "references" / "optional-tests.md").read_text(encoding="utf-8")
+        self.assertIn("Script checks (default)", optional)
+        self.assertIn("Hands-on test", optional)
+        self.assertIn("Side by side", optional)
+        self.assertIn("None of these run as a GitHub Action", optional)
+        loop = (ROOT / "skills" / "designwright-ui-loop" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("do not stall", loop)
+        self.assertIn("Base Kit", loop)
+        self.assertIn("Creative Theme", loop)
+        direction = (ROOT / "skills" / "designwright-direction" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Do not pause to ask the owner to pick from two or three visual directions", direction)
+
+    def test_no_github_workflow_was_added(self) -> None:
+        self.assertFalse((ROOT / ".github" / "workflows").exists())
+        self.assertEqual(validator.validate(ROOT), [])
 
 
 if __name__ == "__main__":

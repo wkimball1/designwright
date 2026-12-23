@@ -1,0 +1,54 @@
+{
+  "recipes": [
+    {
+      "id": "overlay-dialog",
+      "title": "Modal dialog",
+      "path": "recipes/overlay-dialog/"
+    },
+    {
+      "id": "side-drawer",
+      "title": "Side drawer",
+      "path": "recipes/side-drawer/"
+    },
+    {
+      "id": "toast-feedback",
+      "title": "Toast feedback",
+      "path": "recipes/toast-feedback/"
+    },
+    {
+      "id": "inline-validation",
+      "title": "Inline validation",
+      "path": "recipes/inline-validation/"
+    },
+    {
+      "id": "empty-state",
+      "title": "Empty state",
+      "path": "recipes/empty-state/"
+    },
+    {
+      "id": "download-export",
+      "title": "Download and export",
+      "path": "recipes/download-export/"
+    },
+    {
+      "id": "icon-theme-toggle",
+      "title": "Icon theme toggle",
+      "path": "recipes/icon-theme-toggle/"
+    },
+    {
+      "id": "skeleton-loading",
+      "title": "Skeleton loading",
+      "path": "recipes/skeleton-loading/"
+    },
+    {
+      "id": "error-retry",
+      "title": "Error with retry",
+      "path": "recipes/error-retry/"
+    },
+    {
+      "id": "settings-theme",
+      "title": "Theme in settings",
+      "path": "recipes/settings-theme/"
+    }
+  ]
+}

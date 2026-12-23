@@ -1,0 +1,16 @@
+{
+  "id": "internal-b2b-tool",
+  "name": "Internal B2B tool",
+  "surfaceMode": "Operate",
+  "layoutDensity": "dense",
+  "motionBudget": "minimal",
+  "typography": {
+    "display": "compact sans, one title per workspace",
+    "body": "13-14px labels and controls",
+    "data": "tabular numerals and mono identifiers"
+  },
+  "defaultBaseKit": "crisp-utility",
+  "alternateBaseKits": ["dark-technical"],
+  "themeToggle": "icon",
+  "notes": "Dashboards, converters, admin tools, and analytics consoles. Offline coded recipes are required when screenshot or network access is blocked. Use dark-technical when the job is a developer, SEO, or analytics console."
+}

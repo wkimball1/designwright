@@ -24,7 +24,9 @@ MCP or equivalent). For a non-browser surface (desktop utility or native
 desktop, per the project's `STACK.md`), it must expose desktop capture or
 automation and follow the non-browser profile below. If neither is
 available, stop and report that visual verification is blocked — do not
-claim the UI is verified.
+claim the UI is verified. When screenshot or network access is blocked,
+use the offline recipes in `recipes/` as the implementation reference and
+still report visual verification as blocked.
 
 ## Procedure
 
@@ -36,16 +38,29 @@ claim the UI is verified.
    and the empty state. Include the error state where one exists.
 3. **Capture the viewport matrix.** 390px (mobile), 768px (tablet), 1440px
    (desktop) — each in light and dark mode where the product supports themes.
-4. **Inspect the evidence.** Read every screenshot and hunt these defect
+4. **Run default script checks.** Load
+   [`scripts/page-checks.js`](scripts/page-checks.js) and follow
+   [`references/optional-tests.md`](references/optional-tests.md). Script
+   checks are the default measurement pass for a UI change. They run in the
+   agent's own browser, not as a GitHub Action.
+5. **Inspect the evidence.** Read every screenshot and hunt these defect
    classes: overflow and clipped text, misaligned baselines, inconsistent
    spacing rhythm, low-contrast text, broken dark-mode surfaces, charts that
    render flat or fail to repaint on theme toggle, dead or misaligned
-   controls, and mobile layouts that squeeze instead of re-patterning.
-5. **Fix and re-shoot.** Batch all findings into one fix pass, then
+   controls, text-button theme toggles, and mobile layouts that squeeze
+   instead of re-patterning. Check every invariant in `rules/invariants.md`.
+6. **Score the UX rubric.** After invariants pass, score
+   `rubrics/ux-rubric.md`. A rubric score never offsets an invariant fail.
+7. **Fix and re-shoot.** Batch all findings into one fix pass, then
    re-capture the affected states and viewports. Repeat until a full matrix
    capture is clean. Cap at three cycles; if defects persist, escalate to
    the user with the evidence attached.
-6. **Hand off the evidence.** Keep the final clean captures with the
+8. **Offer the optional tests when they fit.** For a dense work tool, or two
+   versions that are close, offer the hands-on test or side by side from
+   [`references/optional-tests.md`](references/optional-tests.md) in one
+   question with its cost and gain. Never run those two unasked, and do not
+   raise them for a small change.
+9. **Hand off the evidence.** Keep the final clean captures with the
    deliverable. Note anything that could not be captured and why.
 
 ## Non-browser / desktop profile
@@ -66,7 +81,8 @@ the procedure unchanged:
 ## Acceptance contract
 
 A UI passes when: every required state is captured at every matrix viewport
-or non-browser profile check,
-no defect from the hunt list is visible, interactions photographed actually
-work (the screenshot proves the state, the control proves the behavior),
-and the verifier role is separate from the implementer role.
+or non-browser profile check, default script checks have been run or
+explicitly blocked, no defect from the hunt list is visible, every
+invariant in `rules/invariants.md` passes, interactions photographed
+actually work (the screenshot proves the state, the control proves the
+behavior), and the verifier role is separate from the implementer role.

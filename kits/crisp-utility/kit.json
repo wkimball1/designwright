@@ -1,0 +1,110 @@
+{
+  "id": "crisp-utility",
+  "name": "Crisp Utility",
+  "summary": "Dense work tools, dashboards, and data converters. Cool gray surfaces, compact type, quiet chrome.",
+  "themeMode": "base-kit",
+  "profileFit": [
+    "internal-b2b-tool"
+  ],
+  "themeToggle": "icon",
+  "surfaceFamily": "cool-neutral",
+  "color": {
+    "light": {
+      "surface": "#f3f5f7",
+      "surface-raised": "#ffffff",
+      "surface-sunken": "#e6ebf0",
+      "line": "#7d8b9a",
+      "ink": "#12161c",
+      "ink-secondary": "#3a4554",
+      "ink-tertiary": "#546070",
+      "accent": "#0b57d0",
+      "accent-ink": "#ffffff",
+      "success": "#0b6b38",
+      "warning": "#8a4b00",
+      "danger": "#b42318",
+      "info": "#0b4f8a"
+    },
+    "dark": {
+      "surface": "#10151c",
+      "surface-raised": "#1a212b",
+      "surface-sunken": "#0b0e13",
+      "line": "#6b7c90",
+      "ink": "#e8eef6",
+      "ink-secondary": "#b7c2d0",
+      "ink-tertiary": "#93a0b0",
+      "accent": "#7eb0ff",
+      "accent-ink": "#071018",
+      "success": "#5dcea0",
+      "warning": "#f0c14d",
+      "danger": "#ff8a80",
+      "info": "#7ec8ff"
+    }
+  },
+  "type": {
+    "roles": {
+      "display": {
+        "stack": "system-ui, -apple-system, 'Segoe UI', sans-serif",
+        "weight": 650
+      },
+      "body": {
+        "stack": "system-ui, -apple-system, 'Segoe UI', sans-serif",
+        "weight": 450
+      },
+      "data": {
+        "stack": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+        "weight": 500
+      }
+    },
+    "scale": [
+      12,
+      13,
+      14,
+      16,
+      20,
+      28
+    ]
+  },
+  "spacing": {
+    "density": "dense",
+    "scale": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40
+    ]
+  },
+  "radius": {
+    "control": 4,
+    "card": 6,
+    "pill": 999
+  },
+  "motion": {
+    "durationMs": [
+      80,
+      120,
+      160
+    ],
+    "easing": "ease-out"
+  },
+  "components": {
+    "button": {
+      "height": 32,
+      "paddingX": 10
+    },
+    "input": {
+      "height": 32
+    },
+    "tableRow": {
+      "height": 32
+    }
+  },
+  "states": {
+    "loading": "skeleton rows matching the table",
+    "empty": "reason plus the next operator action",
+    "error": "named failure, preserved filters, retry",
+    "success": "inline confirmation on the changed row"
+  }
+}

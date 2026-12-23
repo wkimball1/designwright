@@ -1,0 +1,14 @@
+{
+  "id": "toast-feedback",
+  "title": "Toast feedback",
+  "offline": true,
+  "entry": "index.html",
+  "invariants": [
+    "action-feedback",
+    "named-controls"
+  ],
+  "states": [
+    "success",
+    "error"
+  ]
+}

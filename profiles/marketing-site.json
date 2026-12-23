@@ -1,0 +1,16 @@
+{
+  "id": "marketing-site",
+  "name": "Marketing site",
+  "surfaceMode": "Persuade",
+  "layoutDensity": "sparse",
+  "motionBudget": "expressive",
+  "typography": {
+    "display": "one large sans heading per viewport",
+    "body": "comfortable measure, 16-18px",
+    "data": "rare; prices and proof figures use tabular numerals"
+  },
+  "defaultBaseKit": "bold-marketing",
+  "alternateBaseKits": ["warm-editorial"],
+  "themeToggle": "settings",
+  "notes": "Landing pages and product launches. Theme switching, if present, lives in settings or a footer icon, never a header text button."
+}

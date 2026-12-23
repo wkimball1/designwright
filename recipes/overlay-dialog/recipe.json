@@ -1,0 +1,17 @@
+{
+  "id": "overlay-dialog",
+  "title": "Modal dialog",
+  "offline": true,
+  "entry": "index.html",
+  "invariants": [
+    "overlay-dismissal",
+    "focus-return",
+    "keyboard-navigation",
+    "named-controls"
+  ],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "component": "component.tsx"
+}

@@ -50,6 +50,8 @@ an existing screen.
 - Information density matches the operator's job; density is a feature
   for ops tools, a bug for onboarding.
 - All data interactions are keyboard accessible with visible focus.
+- Theme switching, if present, is a sun/moon icon or a settings control, never a text button.
+- When screenshot access is blocked, implement tables and states from the offline recipes in `recipes/`.
 
 ## Review contract
 

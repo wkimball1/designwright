@@ -15,7 +15,7 @@ Do not offer it for a bug fix, a single component, a token-aligned change, a cop
 
 Ask in one question that names the cost and the gain, for example: "Big redesign: run the optional divergent mode? Cost: about six extra agent sessions and a longer wait. Gain: two independent directions, cross-critiqued, with a blind pick."
 
-**On a yes,** run the procedure below. **On a no,** or no answer, run the normal Direction procedure (two or three directions for a material decision), record the answer in `.design/decisions.md`, and continue.
+**On a yes,** run the procedure below. **On a no,** or no answer, run the normal Direction procedure (auto-pick a Base Kit for an unbranded project; do not stall on a 2-3 visual picker), record the answer in `.design/decisions.md`, and continue.
 
 **Evidence so far:** this mode has been run on one project (a data-dense utility used on desktop and phone). The owner accepted its result, but one run is not proof. Treat every step as a practice to test, record what helped in the project's redesign record, and propose an entry for the Designwright source repository's `docs/taste-ledger.md`.
 

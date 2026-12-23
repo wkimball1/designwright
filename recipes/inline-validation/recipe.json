@@ -1,0 +1,14 @@
+{
+  "id": "inline-validation",
+  "title": "Inline validation",
+  "offline": true,
+  "entry": "index.html",
+  "invariants": [
+    "action-feedback",
+    "keyboard-navigation"
+  ],
+  "states": [
+    "invalid",
+    "valid"
+  ]
+}

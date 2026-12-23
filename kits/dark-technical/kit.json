@@ -1,0 +1,110 @@
+{
+  "id": "dark-technical",
+  "name": "Dark Technical",
+  "summary": "Dev, SEO, and analytics consoles. Dark-first surfaces with a designed light theme, cyan accent, mono figures.",
+  "themeMode": "base-kit",
+  "profileFit": [
+    "internal-b2b-tool"
+  ],
+  "themeToggle": "icon",
+  "surfaceFamily": "ink-console",
+  "color": {
+    "light": {
+      "surface": "#eef2f5",
+      "surface-raised": "#f7fafc",
+      "surface-sunken": "#e1e7ed",
+      "line": "#738394",
+      "ink": "#0f1720",
+      "ink-secondary": "#334155",
+      "ink-tertiary": "#4b5b6b",
+      "accent": "#0e7490",
+      "accent-ink": "#ffffff",
+      "success": "#0f6b3c",
+      "warning": "#8a4b00",
+      "danger": "#b42318",
+      "info": "#0b4f8a"
+    },
+    "dark": {
+      "surface": "#0b1016",
+      "surface-raised": "#141c25",
+      "surface-sunken": "#070a0e",
+      "line": "#5b6d80",
+      "ink": "#e6eef6",
+      "ink-secondary": "#b4c3d1",
+      "ink-tertiary": "#8fa0b0",
+      "accent": "#2dd4bf",
+      "accent-ink": "#04211c",
+      "success": "#4ade80",
+      "warning": "#fbbf24",
+      "danger": "#fb7185",
+      "info": "#38bdf8"
+    }
+  },
+  "type": {
+    "roles": {
+      "display": {
+        "stack": "system-ui, -apple-system, 'Segoe UI', sans-serif",
+        "weight": 620
+      },
+      "body": {
+        "stack": "system-ui, -apple-system, 'Segoe UI', sans-serif",
+        "weight": 450
+      },
+      "data": {
+        "stack": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+        "weight": 500
+      }
+    },
+    "scale": [
+      12,
+      13,
+      14,
+      16,
+      22,
+      30
+    ]
+  },
+  "spacing": {
+    "density": "dense",
+    "scale": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48
+    ]
+  },
+  "radius": {
+    "control": 4,
+    "card": 8,
+    "pill": 999
+  },
+  "motion": {
+    "durationMs": [
+      70,
+      110,
+      150
+    ],
+    "easing": "ease-out"
+  },
+  "components": {
+    "button": {
+      "height": 32,
+      "paddingX": 10
+    },
+    "input": {
+      "height": 32
+    },
+    "tableRow": {
+      "height": 30
+    }
+  },
+  "states": {
+    "loading": "pulse on the metric that is refreshing",
+    "empty": "no series yet, with the query that would fill it",
+    "error": "collector or query failure with retry",
+    "success": "saved query confirmation in the toolbar"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "icon-theme-toggle",
+  "title": "Icon theme toggle",
+  "offline": true,
+  "entry": "index.html",
+  "invariants": [
+    "theme-toggle",
+    "named-controls",
+    "wcag-aa-contrast"
+  ],
+  "states": [
+    "light",
+    "dark"
+  ],
+  "component": "component.tsx"
+}

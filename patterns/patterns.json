@@ -1,0 +1,89 @@
+{
+  "version": "0.5.0",
+  "patterns": [
+    {
+      "id": "overlay-dialog",
+      "name": "Modal dialog",
+      "when_to_use": "A short, blocking decision or form that must finish before the workspace continues.",
+      "avoid_when": "The user needs to keep seeing the underlying list, or the task is a multi-step editor."
+    },
+    {
+      "id": "side-drawer",
+      "name": "Side drawer",
+      "when_to_use": "Inspecting or editing one record while the list stays visible.",
+      "avoid_when": "The task needs the full viewport, or the screen is already a phone-width stack."
+    },
+    {
+      "id": "toast-feedback",
+      "name": "Toast feedback",
+      "when_to_use": "A completed action whose result is already visible in the workspace.",
+      "avoid_when": "The user must correct a field, or the failure blocks the critical path."
+    },
+    {
+      "id": "inline-validation",
+      "name": "Inline validation",
+      "when_to_use": "A form field can be judged as the user leaves it.",
+      "avoid_when": "The check needs a server round-trip that would interrupt typing."
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "when_to_use": "A collection has no rows yet, or a filter returned nothing.",
+      "avoid_when": "Data is still loading; show a skeleton instead."
+    },
+    {
+      "id": "skeleton-loading",
+      "name": "Skeleton loading",
+      "when_to_use": "The layout of the result is known before the data arrives.",
+      "avoid_when": "The wait is a single button action under 300ms."
+    },
+    {
+      "id": "error-retry",
+      "name": "Error with retry",
+      "when_to_use": "A fetch, save, or export failed and the user can try again.",
+      "avoid_when": "The failure is a validation error that belongs next to a field."
+    },
+    {
+      "id": "download-export",
+      "name": "Download and export",
+      "when_to_use": "The user needs a file of the current result set.",
+      "avoid_when": "The payload is a live view that should stay in the app."
+    },
+    {
+      "id": "icon-theme-toggle",
+      "name": "Icon theme toggle",
+      "when_to_use": "The product supports light and dark and the control must stay small.",
+      "avoid_when": "Theme is a rare preference; put it in settings instead. Never use a text button."
+    },
+    {
+      "id": "settings-theme",
+      "name": "Theme in settings",
+      "when_to_use": "Marketing or content surfaces where chrome must stay quiet.",
+      "avoid_when": "Operators switch themes often during a work session; use the header icon."
+    },
+    {
+      "id": "data-table",
+      "name": "Data table",
+      "when_to_use": "Operators scan, sort, and act on many comparable records.",
+      "avoid_when": "There are fewer than five items, or each item is a media card."
+    },
+    {
+      "id": "bottom-tab-nav",
+      "name": "Bottom tab navigation",
+      "when_to_use": "A consumer mobile app with three to five top-level destinations.",
+      "avoid_when": "The surface is a dense desktop tool or a marketing page."
+    },
+    {
+      "id": "filter-chips",
+      "name": "Filter chips",
+      "when_to_use": "A small set of reversible filters that should stay visible.",
+      "avoid_when": "Filters are numerous or hierarchical; use a filter panel."
+    },
+    {
+      "id": "destructive-confirm",
+      "name": "Destructive confirmation",
+      "when_to_use": "An action deletes, overwrites, or cannot be undone.",
+      "avoid_when": "The action is reversible with undo; confirm only if undo is impossible."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "skeleton-loading",
+  "title": "Skeleton loading",
+  "offline": true,
+  "entry": "index.html",
+  "invariants": [
+    "action-feedback"
+  ],
+  "states": [
+    "loading",
+    "loaded"
+  ]
+}

@@ -1,0 +1,55 @@
+/* Warm Editorial tokens. Light and dark are designed separately. */
+:root, [data-theme="light"] {
+  --surface: #eef1ea;
+  --surface-raised: #f7f8f4;
+  --surface-sunken: #e2e6dc;
+  --line: #7d8874;
+  --ink: #1c2118;
+  --ink-secondary: #3f4a38;
+  --ink-tertiary: #55604d;
+  --accent: #9a3412;
+  --accent-ink: #fff7f2;
+  --success: #3f6212;
+  --warning: #854d0e;
+  --danger: #9f1239;
+  --info: #1e4d6b;
+}
+[data-theme="dark"] {
+  --surface: #161814;
+  --surface-raised: #21241e;
+  --surface-sunken: #10120e;
+  --line: #6d7666;
+  --ink: #eef1e8;
+  --ink-secondary: #c5ccb8;
+  --ink-tertiary: #9aa38e;
+  --accent: #fb923c;
+  --accent-ink: #2a1206;
+  --success: #a3e635;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --info: #7dd3fc;
+}
+:root {
+  --font-display: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --weight-display: 640;
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --weight-body: 450;
+  --font-data: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --weight-data: 500;
+  --text-1: 13px;
+  --text-2: 15px;
+  --text-3: 16px;
+  --text-4: 20px;
+  --text-5: 28px;
+  --text-6: 40px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+}

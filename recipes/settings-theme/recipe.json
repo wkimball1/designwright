@@ -1,0 +1,14 @@
+{
+  "id": "settings-theme",
+  "title": "Theme in settings",
+  "offline": true,
+  "entry": "index.html",
+  "invariants": [
+    "theme-toggle",
+    "named-controls"
+  ],
+  "states": [
+    "light",
+    "dark"
+  ]
+}

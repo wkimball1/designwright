@@ -1,0 +1,16 @@
+{
+  "id": "consumer-mobile-app",
+  "name": "Consumer mobile app",
+  "surfaceMode": "Operate",
+  "layoutDensity": "comfortable",
+  "motionBudget": "moderate",
+  "typography": {
+    "display": "friendly sans, short titles",
+    "body": "16px minimum for reading",
+    "data": "tabular numerals on counts and prices"
+  },
+  "defaultBaseKit": "playful-consumer",
+  "alternateBaseKits": ["warm-editorial"],
+  "themeToggle": "icon",
+  "notes": "Mobile-first consumer apps. Bottom navigation, 44px tap targets, and an icon theme toggle in the header or settings."
+}

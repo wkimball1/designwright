@@ -1,0 +1,16 @@
+{
+  "id": "download-export",
+  "title": "Download and export",
+  "offline": true,
+  "entry": "index.html",
+  "invariants": [
+    "action-feedback",
+    "named-controls"
+  ],
+  "states": [
+    "idle",
+    "loading",
+    "success",
+    "error"
+  ]
+}

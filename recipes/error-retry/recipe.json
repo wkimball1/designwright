@@ -1,0 +1,15 @@
+{
+  "id": "error-retry",
+  "title": "Error with retry",
+  "offline": true,
+  "entry": "index.html",
+  "invariants": [
+    "action-feedback",
+    "keyboard-navigation"
+  ],
+  "states": [
+    "error",
+    "retrying",
+    "recovered"
+  ]
+}

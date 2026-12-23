@@ -1,0 +1,14 @@
+{
+  "id": "empty-state",
+  "title": "Empty state",
+  "offline": true,
+  "entry": "index.html",
+  "invariants": [
+    "action-feedback",
+    "visual-hierarchy"
+  ],
+  "states": [
+    "empty",
+    "filtered-empty"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "side-drawer",
+  "title": "Side drawer",
+  "offline": true,
+  "entry": "index.html",
+  "invariants": [
+    "overlay-dismissal",
+    "focus-return",
+    "keyboard-navigation"
+  ],
+  "states": [
+    "open",
+    "closed"
+  ]
+}

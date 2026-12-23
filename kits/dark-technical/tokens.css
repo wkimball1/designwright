@@ -1,0 +1,55 @@
+/* Dark Technical tokens. Light and dark are designed separately. */
+:root, [data-theme="light"] {
+  --surface: #eef2f5;
+  --surface-raised: #f7fafc;
+  --surface-sunken: #e1e7ed;
+  --line: #738394;
+  --ink: #0f1720;
+  --ink-secondary: #334155;
+  --ink-tertiary: #4b5b6b;
+  --accent: #0e7490;
+  --accent-ink: #ffffff;
+  --success: #0f6b3c;
+  --warning: #8a4b00;
+  --danger: #b42318;
+  --info: #0b4f8a;
+}
+[data-theme="dark"] {
+  --surface: #0b1016;
+  --surface-raised: #141c25;
+  --surface-sunken: #070a0e;
+  --line: #5b6d80;
+  --ink: #e6eef6;
+  --ink-secondary: #b4c3d1;
+  --ink-tertiary: #8fa0b0;
+  --accent: #2dd4bf;
+  --accent-ink: #04211c;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --info: #38bdf8;
+}
+:root {
+  --font-display: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --weight-display: 620;
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --weight-body: 450;
+  --font-data: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --weight-data: 500;
+  --text-1: 12px;
+  --text-2: 13px;
+  --text-3: 14px;
+  --text-4: 16px;
+  --text-5: 22px;
+  --text-6: 30px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-control: 4px;
+  --radius-card: 8px;
+  --radius-pill: 999px;
+}

@@ -18,7 +18,7 @@ The order is a boundary, not a soft preference. A qualified earlier-tier candida
 
 ## Procedure
 
-1. Normalize the need before searching. Describe behavior, states, semantic role, keyboard and accessibility requirements, responsive behavior, framework constraints, token slots, dependency limits, and visual constraints. Do not begin with a catalog component name.
+1. Normalize the need before searching. Describe behavior, states, semantic role, keyboard and accessibility requirements, responsive behavior, framework constraints, token slots, dependency limits, and visual constraints. Check `patterns/patterns.json` for a matching `when_to_use` and skip any pattern whose `avoid_when` fits. Do not begin with a catalog component name.
 2. Search project-local sources. Inspect component directories, imports, usage sites, stories or previews, styles, tokens, tests, and known states. Record every plausible candidate and why it qualifies or fails.
 3. Search approved private sources only if no qualified local candidate remains. Use read-only list, search, view, dependency, license, and pin information. A private source is not approved merely because it is reachable.
 4. Search approved curated external sources only if earlier tiers have no qualified candidate. Inspect source, provenance, license and permitted use, dependency graph, update policy, behavior, tests, and exact version or commit before proposing use. Never treat catalog size or novelty as evidence of fit.

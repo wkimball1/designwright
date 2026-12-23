@@ -15,10 +15,10 @@ Treat Designwright as a versioned governance and taste system with three rhythms
 ## 3. Quarterly Upgrade (Architecture & Ecosystem)
 - Re-evaluate stack eligibility guidance (.NET, Python, UI frameworks, desktop shells) against current credential/security policies and OS/browser support.
 - Audit the v0.3 gates in `skills/designwright-direction`, `designwright-ui-loop`, `designwright-verify-visual`, and `designwright-independent-critique` against `templates/` to prevent overlap or contradictions.
-- Release on an immutable commit: run `python -m pip install -r tools/requirements.txt`, then `python tools/validate_portable_plugin.py`, `python tools/test_validate_portable_plugin.py`, and `python tools/validate_v03_additions.py`, then adopt via pinned ref + disabled read-back.
+- Release on an immutable commit: run `python -m pip install -r tools/requirements.txt`, then `python tools/validate_portable_plugin.py`, `python tools/test_validate_portable_plugin.py`, `python tools/validate_v03_additions.py`, and `python tools/validate_theme.py kits/crisp-utility`, then adopt via pinned ref + disabled read-back. Keep these checks local; do not add a GitHub Actions workflow.
 
 ## 4. Intake Filter for New Knowledge & Resources
 1. Does it change a decision or catch a real bug? (Skip pure hype.)
-2. Where does it live? (`templates/` for contracts, `docs/taste-ledger.md` for evidence, `skills/` for gates, `tools/` for checks.)
+2. Where does it live? (`templates/` for contracts, `docs/taste-ledger.md` for evidence, `skills/` for gates, `tools/` for checks, `kits/` for validated themes, `recipes/` for offline coded references, `rules/` and `rubrics/` for pass/fail outcomes.)
 3. Is it runtime-agnostic or policy-gated?
 4. Can a validator or critique rubric enforce it?
