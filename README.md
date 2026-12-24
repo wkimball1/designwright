@@ -2,14 +2,14 @@
 
 Designwright is a skills-first design package for people and AI agents. It helps an agent map a project, choose a design direction, build UI from validated theme kits and offline recipes, then verify the result with screenshots, script checks, and an independent critique. Video direction and video critique use the same evidence-first loop.
 
-Current version: **0.5.0** (`plugin.json`). The package uses the portable Agent Plugins v1 format. It does not select a renderer, change a product repository, or claim public name, trademark, domain, or package-name clearance.
+Current version: **0.5.0** (`plugin.json`). The package uses the portable Agent Plugins v1 format and ships Agent Skills that Claude Code, GitHub Copilot, Codex, Cursor, and other Agent Skills clients can load. It does not select a renderer, change a product repository, or claim public name, trademark, domain, or package-name clearance.
 
 **Start here**
 
 - [What's included](#whats-included)
 - [Install](#install)
 - [How to use](#how-to-use)
-- [Copy into your repo: CLAUDE.md, AGENTS.md, Cursor rules & hooks](docs/agent-setup.md)
+- [Copy into your repo: CLAUDE.md, Copilot instructions, AGENTS.md, Cursor rules & hooks](docs/agent-setup.md)
 - [Update and uninstall](#update-and-uninstall)
 - [Repository layout and local validation](#repository-layout-and-local-validation)
 
@@ -41,49 +41,116 @@ Skills are discovered from the immediate child directories of `skills/`. Each sk
 
 ## Install
 
-Review an immutable Git commit before you install. Installation, read-back, and enabling stay separate decisions.
+Review an immutable Git commit before you install. Clone [https://github.com/wkimball1/designwright](https://github.com/wkimball1/designwright), pin that commit, then copy the ten `skills/designwright-*` folders into the client's skills directory. Copy each whole skill folder, not only `SKILL.md`. Keep the checkout available so the agent can read `kits/`, `recipes/`, `profiles/`, `rules/`, `templates/`, and `tools/`.
 
-### Hermes (Portable Agent Plugins v1)
+```bash
+git clone https://github.com/wkimball1/designwright.git
+cd designwright
+git checkout <reviewed-commit>
+```
 
-Install a reviewed commit as a disabled portable plugin, read the package back with Plugin Doctor, then enable it:
+`<reviewed-commit>` is the full 40-character SHA you reviewed. The examples below assume this checkout sits beside the product repository as `../designwright`. Adjust the path if you cloned it elsewhere.
 
-```text
-hermes plugins install <repository-url> --ref <reviewed-commit> --no-enable
+| Client | Project skills | User skills | Project instructions |
+| :--- | :--- | :--- | :--- |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` | `CLAUDE.md` |
+| GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` | `.github/copilot-instructions.md` |
+| Codex | `.agents/skills/` | `~/.codex/skills/` or `~/.agents/skills/` | `AGENTS.md` |
+| Cursor | `.cursor/skills/` | `~/.cursor/skills/` | `.cursor/rules/designwright.mdc` |
+
+Then paste the matching snippet from [`docs/agent-setup.md`](docs/agent-setup.md).
+
+### Claude Code
+
+Project install, run from the product repository:
+
+```bash
+mkdir -p .claude/skills
+cp -R ../designwright/skills/designwright-* .claude/skills/
+```
+
+User install, available in every local project:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R ../designwright/skills/designwright-* ~/.claude/skills/
+```
+
+Add the Designwright section from [`docs/agent-setup.md`](docs/agent-setup.md) to the project's `CLAUDE.md`. An optional `PostToolUse` hook in that file can re-run `validate_theme.py` when `kit.json` or `theme.json` changes.
+
+### GitHub Copilot
+
+Project install, run from the product repository:
+
+```bash
+mkdir -p .github/skills
+cp -R ../designwright/skills/designwright-* .github/skills/
+```
+
+User install for Copilot CLI and local agent sessions:
+
+```bash
+mkdir -p ~/.copilot/skills
+cp -R ../designwright/skills/designwright-* ~/.copilot/skills/
+```
+
+Copilot also discovers project skills in `.claude/skills/` and `.agents/skills/`. Add the Designwright section from [`docs/agent-setup.md`](docs/agent-setup.md) to `.github/copilot-instructions.md`. Optional path-specific rules belong in `.github/instructions/designwright.instructions.md`.
+
+### Codex
+
+Project install, run from the product repository:
+
+```bash
+mkdir -p .agents/skills
+cp -R ../designwright/skills/designwright-* .agents/skills/
+```
+
+User install:
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R ../designwright/skills/designwright-* ~/.codex/skills/
+```
+
+Current Codex releases also load user skills from `~/.agents/skills/`. Add the Designwright section from [`docs/agent-setup.md`](docs/agent-setup.md) to the project's `AGENTS.md`.
+
+### Cursor
+
+Project install, run from the product repository:
+
+```bash
+mkdir -p .cursor/skills .cursor/rules
+cp -R ../designwright/skills/designwright-* .cursor/skills/
+```
+
+User install:
+
+```bash
+mkdir -p ~/.cursor/skills
+cp -R ../designwright/skills/designwright-* ~/.cursor/skills/
+```
+
+Save the Cursor rule from [`docs/agent-setup.md`](docs/agent-setup.md) as `.cursor/rules/designwright.mdc`. Cursor also discovers project skills in `.agents/skills/`.
+
+### Offline 22-recipe showcase
+
+Open [`recipes/preview.html`](recipes/preview.html) directly in any browser. There is no build step, and the page works offline. Switch kits and light/dark theme from the showcase chrome.
+
+### Optional: Hermes
+
+Hermes can install this repository as a portable Agent Plugins v1 package. Use this path only when you already run Hermes. Review an immutable commit first, install it disabled, read the package back with Plugin Doctor, then enable it:
+
+```bash
+hermes plugins install https://github.com/wkimball1/designwright.git --ref <reviewed-commit> --no-enable
 hermes plugins doctor --ci <installed-package-directory>
 hermes plugins enable designwright
 ```
 
 `--ref` takes the full 40-character commit SHA. `--no-enable` keeps the plugin disabled until you choose to turn it on. The package does not request tool overrides or any extra capability. The installed package usually lives under `~/.hermes/plugins/designwright`.
 
-### Cursor, Claude Code, Codex, and other Agent Skills clients
-
-1. Clone this repository at the reviewed commit.
-2. Copy each `skills/designwright-*` directory into the client's project or user skills folder. Copy the whole skill folder, not only `SKILL.md`.
-3. Keep the cloned package available so the agent can read `kits/`, `recipes/`, `profiles/`, `rules/`, `templates/`, and `tools/`.
-
-| Client | Project skills | User skills |
-| :--- | :--- | :--- |
-| Cursor | `.cursor/skills/` or `.agents/skills/` | `~/.cursor/skills/` or `~/.agents/skills/` |
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| Codex | `.agents/skills/` | `~/.agents/skills/` |
-| Other Agent Skills clients | that client's documented skills directory | that client's documented user skills directory |
-
-Example for a project-local Cursor install, run from the product repository after cloning Designwright beside it or into a tools folder:
-
-```text
-mkdir -p .cursor/skills
-cp -R <designwright-checkout>/skills/designwright-* .cursor/skills/
-```
-
-Then drop the matching snippet from [`docs/agent-setup.md`](docs/agent-setup.md) into `CLAUDE.md`, `AGENTS.md`, or `.cursor/rules/designwright.mdc`.
-
-### View the 22-recipe preview locally
-
-Open [`recipes/preview.html`](recipes/preview.html) directly in any browser. There is no build step, and the page works offline. Switch kits and light/dark theme from the showcase chrome.
-
 ## How to use
 
-Copy the project snippets from **[docs/agent-setup.md](docs/agent-setup.md)** into your repo: `CLAUDE.md`, `AGENTS.md`, Cursor rules, and optional hooks.
+Copy the project snippets from **[docs/agent-setup.md](docs/agent-setup.md)** into your repo: `CLAUDE.md`, `.github/copilot-instructions.md`, `AGENTS.md`, Cursor rules, and optional hooks.
 
 ### Workflow
 
@@ -123,30 +190,82 @@ Project identity, canonical design memory, local components, tokens, constraints
 
 ### Update to a newer reviewed commit
 
-Updating is another reviewed installation decision. Do not use a generic updater, and do not assume marketplace or client refresh behavior.
+Updating is another reviewed installation decision. Fetch the new reviewed commit in the Designwright checkout, then copy the ten `skills/designwright-*` directories over the installed copies. Replace the whole skill folders so `references/` and `scripts/` stay in sync. Refresh any Designwright snippet in `CLAUDE.md`, `.github/copilot-instructions.md`, `AGENTS.md`, or `.cursor/rules/designwright.mdc` if the setup doc changed.
 
-**Hermes.** Pinned installs stay on the reviewed SHA. Review the new commit, then reinstall it disabled, doctor it, and enable it:
+```bash
+git -C ../designwright fetch https://github.com/wkimball1/designwright.git
+git -C ../designwright checkout <new-reviewed-commit>
+```
 
-```text
-hermes plugins install <repository-url> --force --ref <new-reviewed-commit> --no-enable
+Then repeat the copy command for the client you installed:
+
+```bash
+cp -R ../designwright/skills/designwright-* .claude/skills/
+cp -R ../designwright/skills/designwright-* .github/skills/
+cp -R ../designwright/skills/designwright-* .agents/skills/
+cp -R ../designwright/skills/designwright-* .cursor/skills/
+```
+
+Use the destination that matches the original install, including a user skills folder such as `~/.claude/skills/`, `~/.copilot/skills/`, `~/.codex/skills/`, or `~/.cursor/skills/`.
+
+### Uninstall / Removal
+
+Delete the ten copied `designwright-*` skill folders from the project or user skills directory you used. Remove any Designwright snippet you added to `CLAUDE.md`, `.github/copilot-instructions.md`, `.github/instructions/designwright.instructions.md`, `AGENTS.md`, or `.cursor/rules/designwright.mdc`. Project-owned files such as `DESIGN.md`, `STACK.md`, and `UX_SPEC.md` stay untouched unless you choose to delete them.
+
+**Claude Code**
+
+```bash
+rm -rf .claude/skills/designwright-*
+rm -rf ~/.claude/skills/designwright-*
+```
+
+Then delete the Designwright section from `CLAUDE.md`, and remove the optional theme-validation hook from `.claude/settings.json` if you added one.
+
+**GitHub Copilot**
+
+```bash
+rm -rf .github/skills/designwright-*
+rm -rf ~/.copilot/skills/designwright-*
+```
+
+Then delete the Designwright section from `.github/copilot-instructions.md` and remove `.github/instructions/designwright.instructions.md` if you added it.
+
+**Codex**
+
+```bash
+rm -rf .agents/skills/designwright-*
+rm -rf ~/.codex/skills/designwright-*
+rm -rf ~/.agents/skills/designwright-*
+```
+
+Then delete the Designwright section from `AGENTS.md`.
+
+**Cursor**
+
+```bash
+rm -rf .cursor/skills/designwright-*
+rm -rf ~/.cursor/skills/designwright-*
+rm -f .cursor/rules/designwright.mdc
+```
+
+### Optional: Hermes
+
+Pinned Hermes installs stay on the reviewed SHA. To update, review the new commit, then reinstall it disabled, doctor it, and enable it:
+
+```bash
+hermes plugins install https://github.com/wkimball1/designwright.git --force --ref <new-reviewed-commit> --no-enable
 hermes plugins doctor --ci <installed-package-directory>
 hermes plugins enable designwright
 ```
 
-**Cursor, Claude Code, Codex, and manual installs.** Fetch the new reviewed commit in the Designwright checkout, then copy the ten `skills/designwright-*` directories over the installed copies. Replace the whole skill folders so `references/` and `scripts/` stay in sync.
+To turn the plugin off or remove it:
 
-### Uninstall
-
-**Hermes**
-
-```text
+```bash
 hermes plugins disable designwright
 hermes plugins remove designwright
 ```
 
 `disable` turns the plugin off and leaves the files in place. `remove` (also `uninstall`) deletes the installed plugin. You can also delete the installed package directory, usually `~/.hermes/plugins/designwright`, after disabling it.
-
-**Cursor, Claude Code, Codex, and manual installs.** Delete the ten `skills/designwright-*` directories from the project or user skills folder you used. Remove any Designwright snippet you added to `CLAUDE.md`, `AGENTS.md`, or `.cursor/rules/`. Project-owned files such as `DESIGN.md`, `STACK.md`, and `UX_SPEC.md` stay untouched unless you choose to delete them.
 
 ## Repository layout and local validation
 
@@ -166,7 +285,9 @@ docs/                       agent setup, maintenance, taste ledger, Video Studio
 
 Run these commands from the repository root before sharing or installing the package:
 
-```text
+```bash
+git clone https://github.com/wkimball1/designwright.git
+cd designwright
 python -m pip install -r tools/requirements.txt
 python tools/validate_portable_plugin.py
 python tools/test_validate_portable_plugin.py
@@ -181,15 +302,13 @@ python tools/validate_theme.py kits/signal-workbench
 
 `page-checks.js` is not a Python command. Load `skills/designwright-verify-visual/scripts/page-checks.js` in the agent's browser and call `window.designwrightPageChecks()` at 390px, 768px, 1440px, and 2560px. See `skills/designwright-verify-visual/references/optional-tests.md`.
 
-Optional, when a Hermes runtime is installed: `hermes plugins doctor --ci .`
-
 The portable validator checks the manifest, the exact ten skills, YAML frontmatter, portable skill rules, resolving skill links, and the absence of MCP, native-plugin, and workflow files. `validate_v03_additions.py` checks the contract templates, profiles, kits, patterns, recipes, preview, invariants, UX rubric, and `page-checks.js`. `validate_theme.py` checks WCAG AA contrast, light/dark surface separation, and anti-slop rules. All of these checks run locally. This repository adds no GitHub Actions workflow, and UI script checks run in the agent's browser rather than in GitHub Actions.
 
 See [`docs/maintenance-and-growth-plan.md`](docs/maintenance-and-growth-plan.md) for per-project, monthly, and quarterly maintenance.
 
 ## Package boundary
 
-The package contains no MCP server, native Hermes `plugin.yaml`, Python tool handler, remote service, credential, telemetry, or client-specific extension. The only portable component type shipped is Agent Skills.
+The package is a portable Agent Skills toolkit. It contains no MCP server, native Hermes `plugin.yaml`, Python tool handler, remote service, credential, telemetry, or client-specific extension. The only portable component type shipped is Agent Skills.
 
 Component discovery always follows:
 
