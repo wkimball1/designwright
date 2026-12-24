@@ -46,6 +46,42 @@ SKILL_DESCRIPTION_MAX = 1024
 SKILL_COMPATIBILITY_MAX = 500
 SKILL_FRONTMATTER_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 MARKDOWN_LINK_PATTERN = re.compile(r"\]\(([^)\s]+)\)")
+ROOT_PLUGIN_SOURCES = {".", "./"}
+CLIENT_PLUGIN_MANIFESTS = (
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    ".cursor-plugin/plugin.json",
+)
+STRING_SOURCE_MARKETPLACES = (
+    ".claude-plugin/marketplace.json",
+    ".github/plugin/marketplace.json",
+    ".cursor-plugin/marketplace.json",
+)
+CODEX_MARKETPLACE = ".agents/plugins/marketplace.json"
+CURSOR_MARKETPLACE_ENTRY_KEYS = {"name", "source", "description", "minClientVersions"}
+CURSOR_PLUGIN_KEYS = {
+    "name",
+    "displayName",
+    "description",
+    "version",
+    "minClientVersions",
+    "author",
+    "publisher",
+    "homepage",
+    "repository",
+    "license",
+    "logo",
+    "keywords",
+    "category",
+    "tags",
+    "commands",
+    "agents",
+    "skills",
+    "rules",
+    "hooks",
+    "variables",
+    "mcpServers",
+}
 
 
 class DuplicateKeyError(ValueError):
@@ -61,20 +97,24 @@ def _unique_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
-def _read_manifest(root: Path, errors: list[str]) -> dict[str, Any] | None:
-    path = root / "plugin.json"
+def _read_json_object(root: Path, relative: str, errors: list[str]) -> dict[str, Any] | None:
+    path = root / relative
     if not path.is_file():
-        errors.append("plugin.json is missing")
+        errors.append(f"{relative} is missing")
         return None
     try:
         value = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_pairs)
     except (OSError, UnicodeError, json.JSONDecodeError, DuplicateKeyError) as exc:
-        errors.append(f"plugin.json is not valid JSON: {exc}")
+        errors.append(f"{relative} is not valid JSON: {exc}")
         return None
     if not isinstance(value, dict):
-        errors.append("plugin.json must contain a JSON object")
+        errors.append(f"{relative} must contain a JSON object")
         return None
     return value
+
+
+def _read_manifest(root: Path, errors: list[str]) -> dict[str, Any] | None:
+    return _read_json_object(root, "plugin.json", errors)
 
 
 def _check_manifest(manifest: dict[str, Any], errors: list[str]) -> None:
@@ -267,6 +307,142 @@ def _check_forbidden_content(root: Path, errors: list[str]) -> None:
         errors.append("unexpected .github/workflows/ content")
 
 
+def _identity_fields(manifest: dict[str, Any]) -> tuple[str, str, str]:
+    return (
+        str(manifest.get("name", "")),
+        str(manifest.get("version", "")),
+        str(manifest.get("description", "")),
+    )
+
+
+def _check_identity(relative: str, payload: dict[str, Any], errors: list[str]) -> None:
+    expected_name, expected_version, expected_description = _identity_fields(EXPECTED_MANIFEST)
+    if payload.get("name") != expected_name:
+        errors.append(f"{relative} name {payload.get('name')!r} does not match plugin.json")
+    if payload.get("version") != expected_version:
+        errors.append(f"{relative} version {payload.get('version')!r} does not match plugin.json")
+    if payload.get("description") != expected_description:
+        errors.append(f"{relative} description does not match plugin.json")
+
+
+def _resolve_root_source(root: Path, relative: str, source: object, errors: list[str]) -> None:
+    if not isinstance(source, str) or source not in ROOT_PLUGIN_SOURCES:
+        errors.append(f"{relative} source {source!r} must be '.' or './'")
+        return
+    resolved = (root / source).resolve()
+    if resolved != root.resolve():
+        errors.append(f"{relative} source {source!r} does not resolve to the repository root")
+        return
+    if ".." in Path(source).parts:
+        errors.append(f"{relative} source {source!r} must not traverse parent directories")
+
+
+def _marketplace_plugin_entry(relative: str, marketplace: dict[str, Any], errors: list[str]) -> dict[str, Any] | None:
+    plugins = marketplace.get("plugins")
+    if not isinstance(plugins, list) or len(plugins) != 1 or not isinstance(plugins[0], dict):
+        errors.append(f"{relative} must list exactly one designwright plugin")
+        return None
+    entry = plugins[0]
+    if entry.get("name") != EXPECTED_MANIFEST["name"]:
+        errors.append(f"{relative} plugin name {entry.get('name')!r} does not match plugin.json")
+    return entry
+
+
+def _check_client_plugin_manifests(root: Path, errors: list[str]) -> None:
+    for relative in CLIENT_PLUGIN_MANIFESTS:
+        payload = _read_json_object(root, relative, errors)
+        if payload is None:
+            continue
+        _check_identity(relative, payload, errors)
+        if relative == ".cursor-plugin/plugin.json":
+            unexpected = sorted(set(payload) - CURSOR_PLUGIN_KEYS)
+            if unexpected:
+                errors.append(f"{relative} has unexpected fields: {', '.join(unexpected)}")
+            author = payload.get("author")
+            if not isinstance(author, dict) or author.get("name") != EXPECTED_MANIFEST["author"]["name"]:
+                errors.append(f"{relative} author.name must match plugin.json")
+        if relative == ".codex-plugin/plugin.json":
+            skills = payload.get("skills")
+            if skills != "./skills/":
+                errors.append(f"{relative} skills path must be './skills/'")
+            elif not (root / "skills").is_dir():
+                errors.append(f"{relative} skills path './skills/' does not resolve")
+
+
+def _check_string_source_marketplace(root: Path, relative: str, errors: list[str]) -> None:
+    marketplace = _read_json_object(root, relative, errors)
+    if marketplace is None:
+        return
+    if marketplace.get("name") != EXPECTED_MANIFEST["name"]:
+        errors.append(f"{relative} marketplace name {marketplace.get('name')!r} does not match plugin.json")
+    owner = marketplace.get("owner")
+    if not isinstance(owner, dict) or owner.get("name") != EXPECTED_MANIFEST["author"]["name"]:
+        errors.append(f"{relative} owner.name must be {EXPECTED_MANIFEST['author']['name']!r}")
+    if relative in {".github/plugin/marketplace.json", ".cursor-plugin/marketplace.json"}:
+        metadata = marketplace.get("metadata")
+        if not isinstance(metadata, dict):
+            errors.append(f"{relative} metadata is missing")
+        else:
+            if metadata.get("description") != EXPECTED_MANIFEST["description"]:
+                errors.append(f"{relative} metadata.description does not match plugin.json")
+            if metadata.get("version") != EXPECTED_MANIFEST["version"]:
+                errors.append(f"{relative} metadata.version does not match plugin.json")
+    if relative == ".claude-plugin/marketplace.json":
+        if marketplace.get("description") != EXPECTED_MANIFEST["description"]:
+            errors.append(f"{relative} description does not match plugin.json")
+        if marketplace.get("version") != EXPECTED_MANIFEST["version"]:
+            errors.append(f"{relative} version does not match plugin.json")
+    entry = _marketplace_plugin_entry(relative, marketplace, errors)
+    if entry is None:
+        return
+    if relative == ".cursor-plugin/marketplace.json":
+        unexpected = sorted(set(entry) - CURSOR_MARKETPLACE_ENTRY_KEYS)
+        if unexpected:
+            errors.append(f"{relative} plugin entry has unexpected fields: {', '.join(unexpected)}")
+    if "description" in entry and entry.get("description") != EXPECTED_MANIFEST["description"]:
+        errors.append(f"{relative} plugin description does not match plugin.json")
+    if "version" in entry and entry.get("version") != EXPECTED_MANIFEST["version"]:
+        errors.append(f"{relative} plugin version does not match plugin.json")
+    _resolve_root_source(root, relative, entry.get("source"), errors)
+
+
+def _check_codex_marketplace(root: Path, errors: list[str]) -> None:
+    relative = CODEX_MARKETPLACE
+    marketplace = _read_json_object(root, relative, errors)
+    if marketplace is None:
+        return
+    if marketplace.get("name") != EXPECTED_MANIFEST["name"]:
+        errors.append(f"{relative} marketplace name {marketplace.get('name')!r} does not match plugin.json")
+    interface = marketplace.get("interface")
+    if not isinstance(interface, dict) or interface.get("displayName") != "Designwright":
+        errors.append(f"{relative} interface.displayName must be 'Designwright'")
+    entry = _marketplace_plugin_entry(relative, marketplace, errors)
+    if entry is None:
+        return
+    source = entry.get("source")
+    if not isinstance(source, dict) or source.get("source") != "local":
+        errors.append(f"{relative} plugin source must be a local path object")
+        return
+    _resolve_root_source(root, relative, source.get("path"), errors)
+    policy = entry.get("policy")
+    if not isinstance(policy, dict):
+        errors.append(f"{relative} plugin policy is missing")
+    else:
+        if policy.get("installation") != "AVAILABLE":
+            errors.append(f"{relative} policy.installation must be 'AVAILABLE'")
+        if policy.get("authentication") != "ON_INSTALL":
+            errors.append(f"{relative} policy.authentication must be 'ON_INSTALL'")
+    if not isinstance(entry.get("category"), str) or not str(entry.get("category")).strip():
+        errors.append(f"{relative} plugin category is missing")
+
+
+def _check_client_manifests(root: Path, errors: list[str]) -> None:
+    _check_client_plugin_manifests(root, errors)
+    for relative in STRING_SOURCE_MARKETPLACES:
+        _check_string_source_marketplace(root, relative, errors)
+    _check_codex_marketplace(root, errors)
+
+
 def validate(root: Path) -> list[str]:
     errors: list[str] = []
     manifest = _read_manifest(root, errors)
@@ -276,6 +452,7 @@ def validate(root: Path) -> list[str]:
     _check_skill_links(root, errors)
     _check_no_symlinks(root, errors)
     _check_forbidden_content(root, errors)
+    _check_client_manifests(root, errors)
     return errors
 
 
@@ -292,6 +469,7 @@ def main() -> int:
     print("PASS: ten required Agent Skills have YAML frontmatter and matching names")
     print("PASS: skill frontmatter keys, name format, and length limits are portable; skill links resolve; no symlinks")
     print("PASS: no MCP, native Hermes, or GitHub workflow content is present")
+    print("PASS: Claude, Copilot, Codex, and Cursor plugin and marketplace manifests match plugin.json")
     print("Portable plugin validation passed.")
     return 0
 

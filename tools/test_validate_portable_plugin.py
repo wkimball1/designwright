@@ -415,5 +415,80 @@ class V05AdditionsTests(unittest.TestCase):
         self.assertEqual(validator.validate(ROOT), [])
 
 
+class ClientMarketplaceManifestTests(unittest.TestCase):
+    def _copy(self) -> Path:
+        temp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, temp)
+        dest = Path(temp) / "plugin"
+        shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(".git"))
+        return dest
+
+    def _write_json(self, root: Path, relative: str, payload: dict) -> None:
+        path = root / relative
+        path.write_text(__import__("json").dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+    def test_repository_client_manifests_pass(self) -> None:
+        self.assertEqual(validator.validate(ROOT), [])
+        for relative in (
+            ".claude-plugin/plugin.json",
+            ".claude-plugin/marketplace.json",
+            ".github/plugin/marketplace.json",
+            ".codex-plugin/plugin.json",
+            ".agents/plugins/marketplace.json",
+            ".cursor-plugin/plugin.json",
+            ".cursor-plugin/marketplace.json",
+        ):
+            self.assertTrue((ROOT / relative).is_file(), relative)
+
+    def test_missing_cursor_marketplace_fails(self) -> None:
+        root = self._copy()
+        (root / ".cursor-plugin" / "marketplace.json").unlink()
+        self.assertIn(".cursor-plugin/marketplace.json is missing", validator.validate(root))
+
+    def test_plugin_manifest_version_mismatch_fails(self) -> None:
+        root = self._copy()
+        path = root / ".claude-plugin" / "plugin.json"
+        payload = __import__("json").loads(path.read_text(encoding="utf-8"))
+        payload["version"] = "0.0.0"
+        self._write_json(root, ".claude-plugin/plugin.json", payload)
+        self.assertIn(
+            ".claude-plugin/plugin.json version '0.0.0' does not match plugin.json",
+            validator.validate(root),
+        )
+
+    def test_parent_traversal_marketplace_source_fails(self) -> None:
+        root = self._copy()
+        path = root / ".github" / "plugin" / "marketplace.json"
+        payload = __import__("json").loads(path.read_text(encoding="utf-8"))
+        payload["plugins"][0]["source"] = "../designwright"
+        self._write_json(root, ".github/plugin/marketplace.json", payload)
+        self.assertIn(
+            ".github/plugin/marketplace.json source '../designwright' must be '.' or './'",
+            validator.validate(root),
+        )
+
+    def test_codex_marketplace_root_path_dot_slash_is_accepted(self) -> None:
+        marketplace = __import__("json").loads((ROOT / ".agents/plugins/marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual(marketplace["plugins"][0]["source"], {"source": "local", "path": "./"})
+        self.assertEqual(validator.validate(ROOT), [])
+
+    def test_cursor_marketplace_rejects_plugin_entry_version(self) -> None:
+        root = self._copy()
+        path = root / ".cursor-plugin" / "marketplace.json"
+        payload = __import__("json").loads(path.read_text(encoding="utf-8"))
+        payload["plugins"][0]["version"] = "0.5.0"
+        self._write_json(root, ".cursor-plugin/marketplace.json", payload)
+        self.assertIn(
+            ".cursor-plugin/marketplace.json plugin entry has unexpected fields: version",
+            validator.validate(root),
+        )
+
+    def test_invalid_marketplace_json_fails(self) -> None:
+        root = self._copy()
+        (root / ".claude-plugin" / "marketplace.json").write_text("{", encoding="utf-8")
+        errors = validator.validate(root)
+        self.assertTrue(any(error.startswith(".claude-plugin/marketplace.json is not valid JSON:") for error in errors))
+
+
 if __name__ == "__main__":
     unittest.main()

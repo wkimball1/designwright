@@ -2,7 +2,9 @@
 
 Copy one or more of these snippets into a product repository after Designwright is installed. Point the agent at the Designwright checkout if the kits, recipes, and tools are not already in the project.
 
-Clone and pin a reviewed commit before you copy skills:
+Install from [https://github.com/wkimball1/designwright](https://github.com/wkimball1/designwright) with the client's marketplace commands, or with `npx skills add wkimball1/designwright`. `npx skills` installs the 10 `SKILL.md` folders under `skills/`. A full plugin or marketplace install, or a repo clone, also brings `kits/`, `recipes/`, `profiles/`, `rules/`, and `tools/` locally. See the [README](../README.md) for install, update, and uninstall steps.
+
+Manual clone fallback, if you copy skills yourself:
 
 ```bash
 git clone https://github.com/wkimball1/designwright.git
@@ -10,11 +12,9 @@ cd designwright
 git checkout <reviewed-commit>
 ```
 
-See the [README](../README.md) for install, update, and uninstall steps. Source: [https://github.com/wkimball1/designwright](https://github.com/wkimball1/designwright).
-
 ## Claude Code
 
-Copy the ten `designwright-*` skill folders into `.claude/skills/` or `~/.claude/skills/`. Paste this into the project's `CLAUDE.md`:
+Install with `claude plugin marketplace add wkimball1/designwright` and `claude plugin install designwright@designwright`, or copy the ten `designwright-*` skill folders into `.claude/skills/` or `~/.claude/skills/`. Paste this into the project's `CLAUDE.md`:
 
 ```markdown
 ## Designwright
@@ -63,7 +63,7 @@ Claude Code sends the edited path on stdin as `tool_input.file_path`. This hook 
 
 ## GitHub Copilot
 
-Copy the ten `designwright-*` skill folders into `.github/skills/` or `~/.copilot/skills/`. Paste this into `.github/copilot-instructions.md`:
+Install with `copilot plugin marketplace add wkimball1/designwright` and `copilot plugin install designwright@designwright`, or copy the ten `designwright-*` skill folders into `.github/skills/` or `~/.copilot/skills/`. Paste this into `.github/copilot-instructions.md`:
 
 ```markdown
 ## Designwright
@@ -110,7 +110,7 @@ Project DESIGN.md, STACK.md, and UX_SPEC.md outrank central guidance.
 
 ## Codex
 
-Copy the ten `designwright-*` skill folders into `.agents/skills/`, `~/.codex/skills/`, or `~/.agents/skills/`. Paste this into the project's `AGENTS.md`:
+Install with `codex plugin marketplace add wkimball1/designwright` and `codex plugin add designwright@designwright`, or with `npx skills add wkimball1/designwright`. You can also copy the ten `designwright-*` skill folders into `.agents/skills/`, `~/.codex/skills/`, or `~/.agents/skills/`. Paste this into the project's `AGENTS.md`:
 
 ```markdown
 ## Designwright
@@ -134,7 +134,7 @@ Project `DESIGN.md`, `STACK.md`, and `UX_SPEC.md` outrank central guidance.
 
 ## Cursor
 
-Copy the ten `designwright-*` skill folders into `.cursor/skills/` or `~/.cursor/skills/`. Save this as `.cursor/rules/designwright.mdc`:
+Install from [https://github.com/wkimball1/designwright](https://github.com/wkimball1/designwright) as a plugin or marketplace, or with `npx skills add wkimball1/designwright`. You can also copy the ten `designwright-*` skill folders into `.cursor/skills/` or `~/.cursor/skills/`. Save this as `.cursor/rules/designwright.mdc`:
 
 ```markdown
 ---

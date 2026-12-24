@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added Claude Code, GitHub Copilot, Codex, and Cursor plugin and marketplace manifests that point at the repository root, plus README and agent-setup install paths for those marketplaces and for `npx skills add wkimball1/designwright`. Root `plugin.json` remains the Agent Plugins 1.0.0 manifest. Local validation now checks that the new manifests parse, match `plugin.json` name and version, and use relative root sources.
 - Added 11 offline UX mechanic recipes: bulk-action bar, undo snackbar, command palette, mobile bottom sheet, onboarding checklist, filter-chip recovery, blast-radius destructive confirm, inline edit with auto-save, operational data table, record/file compare, and code diff viewer. `recipes/preview.html` is a self-contained showcase of all 22 recipes with kit switching and an icon theme toggle.
 - Polished the showcase and the 11 new recipes so navigation, tables, diffs, sheets, and review surfaces use tonal layers and hairlines instead of boxed wireframe borders.
 - Added `line-subtle` to all six kits and `tools/validate_theme.py`. `--line` stays at 3:1 for interactive control outlines; `--line-subtle` is the softer structural hairline. Documented the borderless-chrome versus action-button CSS convention and a mandatory screenshot visual-craft self-review before UI work is marked ready.

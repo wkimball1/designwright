@@ -1,0 +1,20 @@
+{
+  "name": "designwright",
+  "interface": {
+    "displayName": "Designwright"
+  },
+  "plugins": [
+    {
+      "name": "designwright",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}
