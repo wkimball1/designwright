@@ -60,5 +60,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "A keyboard command list opened with Ctrl+K or the equivalent, with live search and key-caps.",
+  "when_to_use": "Use it when operators jump and run frequent actions from the keyboard.",
+  "avoid_when": "Do not use it when the surface has only a handful of actions already in the main chrome."
 }

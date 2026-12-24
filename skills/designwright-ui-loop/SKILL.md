@@ -68,7 +68,13 @@ non-visual engineering.
    - dark mode is a designed second theme, not an inversion;
    - mobile is an intentional layout (bottom tab bar or equivalent native
      pattern), not a squeezed desktop;
-   - every invariant in `rules/invariants.md` passes.
+   - every invariant in `rules/invariants.md` passes;
+   - never apply a box border to a bare global `button` selector; action
+     buttons use `.btn`, `.btn-primary`, and `.btn-secondary`, while sidebar
+     links, sortable table headers, clickable cell IDs, and mobile sheet
+     rows stay borderless;
+   - structural dividers use `--line-subtle` or tonal layering; interactive
+     control outlines use `--line`.
    Fix every gate failure in one batch. One pass, then stop. If the
    `impeccable` skill is installed alongside designwright, its audit
    playbook may be used as the mechanical half of this gate; the checklist
@@ -81,7 +87,18 @@ non-visual engineering.
    states at the viewport matrix, run default `page-checks.js` script
    checks, inspect the evidence, fix, re-shoot. A screenshot alone is not
    proof — the verifier role stays separate. Hands-on and side-by-side
-   tests stay optional (see Optional modes).
+   tests stay optional (see Optional modes). Before opening a PR or marking
+   UI work ready, complete the visual-craft self-review on rendered desktop
+   and mobile screenshots:
+   - no border clutter or box-in-a-box chrome; structural dividers use
+     `--line-subtle` or tonal layering, not heavy `--line` boxes around nav
+     or table chrome;
+   - realistic sample data, including multi-hunk diffs and realistic
+     rows/records, never 3-line stubs that only pass DOM checks;
+   - native-feeling mobile touch ergonomics at 390px, with full-width touch
+     rows in sheets and no cramped side-by-side bordered buttons;
+   - purposeful accent restraint (Signal Workbench orange only where a
+     person must judge) and an icon or settings-only theme toggle.
 10. **Log decisions.** Append to the project's `.design/decisions.md`: date,
    decision, rationale, alternatives rejected, approver. Future sessions
    read it instead of re-litigating settled choices.

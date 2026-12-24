@@ -23,6 +23,7 @@ REQUIRED_FILES = [
     "rules/invariants.md",
     "patterns/patterns.json",
     "recipes/index.json",
+    "recipes/README.md",
     "recipes/microcopy.md",
     "recipes/preview.html",
     "rubrics/ux-rubric.md",
@@ -231,7 +232,7 @@ def _check_kits(root: Path, errors: list[str]) -> None:
             continue
         if kit.get("id") != kit_id:
             errors.append(f"kits/{kit_id}/kit.json id must be {kit_id}")
-        for key in ("type", "spacing", "radius", "components", "states", "carbon_index_tokens"):
+        for key in ("type", "spacing", "radius", "components", "states", "carbon_index_tokens", "description", "when_to_use", "avoid_when"):
             if key not in kit:
                 errors.append(f"kits/{kit_id}/kit.json is missing {key}")
 
@@ -294,6 +295,9 @@ def _check_recipes(root: Path, errors: list[str]) -> None:
                     errors.append(f"recipes/{slug}/recipe.json demoStates is missing {state}")
             if recipe.get("prefersReducedMotion") is not True:
                 errors.append(f"recipes/{slug}/recipe.json must set prefersReducedMotion true")
+            for key in ("description", "when_to_use", "avoid_when"):
+                if not str(recipe.get(key) or "").strip():
+                    errors.append(f"recipes/{slug}/recipe.json is missing {key}")
         if not recipe_html.is_file():
             errors.append(f"Missing required file: recipes/{slug}/index.html")
         else:

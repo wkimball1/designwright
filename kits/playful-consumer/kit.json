@@ -14,6 +14,7 @@
       "surface-raised": "#ffffff",
       "surface-sunken": "#e7eef6",
       "line": "#7b8ea3",
+      "line-subtle": "#c7d0da",
       "ink": "#142033",
       "ink-secondary": "#334155",
       "ink-tertiary": "#4b5d73",
@@ -33,6 +34,7 @@
       "surface-raised": "#1a2436",
       "surface-sunken": "#0b111b",
       "line": "#64748b",
+      "line-subtle": "#2c3647",
       "ink": "#eef4ff",
       "ink-secondary": "#c0cde0",
       "ink-tertiary": "#93a4bb",
@@ -144,5 +146,8 @@
       "duration": "180ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "Playful Consumer is a mobile-first kit with a teal accent, rounded controls, generous tap targets, and room for bottom navigation.",
+  "when_to_use": "Use it for consumer apps where the phone layout is the primary surface.",
+  "avoid_when": "Do not use it for dense admin tools or a marketing page that needs sparse launch typography."
 }

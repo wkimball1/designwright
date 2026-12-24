@@ -58,5 +58,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "Visible active filters, a live match count, and a clear action when nothing matches.",
+  "when_to_use": "Use it when a small set of reversible filters should stay on screen.",
+  "avoid_when": "Do not reuse the true empty state for a filtered miss."
 }

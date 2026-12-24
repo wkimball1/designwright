@@ -30,5 +30,8 @@
     "--ix-space",
     "--ix-duration",
     "--ix-ease"
-  ]
+  ],
+  "description": "A short confirmation or named failure after an action whose result is already visible.",
+  "when_to_use": "Use it for save, export, or copy outcomes that do not need a decision.",
+  "avoid_when": "Do not use it for field errors or failures that block the critical path."
 }

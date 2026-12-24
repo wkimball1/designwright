@@ -58,5 +58,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "A phone-width sheet in the thumb zone, with a drag handle and full-width touch rows.",
+  "when_to_use": "Use it for a short picker or action list at 390px.",
+  "avoid_when": "Do not use cramped side-by-side bordered buttons, and do not use it for a long editor."
 }

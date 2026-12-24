@@ -164,7 +164,7 @@ window.designwrightPageChecks = () => {
   const broken = live.find((x) => /\b(NaN|undefined|Infinity)\b|\[object /.test(x.el.textContent));
   if (broken) add(failed, 'broken value on screen', { what: short(broken.el.textContent) });
 
-  // 7. Wide desktop (4K at 150% is 2560 CSS px): unrestrained prose wider than 90ch.
+  // 7. Wide desktop (2560 CSS px): unrestrained prose wider than 90ch.
   if (W >= 2000) {
     const probe = doc.createElement('span');
     probe.setAttribute('aria-hidden', 'true');

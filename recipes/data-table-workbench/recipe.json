@@ -61,5 +61,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "An operational table with sticky headers, a pinned identity column, sortable headers, density toggle, and a phone card fallback.",
+  "when_to_use": "Use it when operators scan, sort, and act on many comparable records.",
+  "avoid_when": "Do not use it for fewer than five items or media cards."
 }

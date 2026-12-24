@@ -30,5 +30,8 @@
     "--ix-space",
     "--ix-duration",
     "--ix-ease"
-  ]
+  ],
+  "description": "A field-level error shown next to the control that failed.",
+  "when_to_use": "Use it when a value can be judged as the person leaves the field.",
+  "avoid_when": "Do not use it for a server failure that belongs in an error-with-retry state."
 }

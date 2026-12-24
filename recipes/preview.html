@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Designwright recipe showcase</title>
   <style>
-    html[data-kit="crisp-utility"][data-theme="light"] { --surface: #f3f5f7; --surface-raised: #ffffff; --surface-sunken: #e6ebf0; --line: #7d8b9a; --ink: #12161c; --ink-secondary: #3a4554; --ink-tertiary: #546070; --accent: #0b57d0; --accent-ink: #ffffff; --accent-wash: #e7f0ff; --success: #0b6b38; --warning: #8a4b00; --danger: #b42318; --ix-accent: #0b57d0; --ix-bg: #f3f5f7; --ix-fg: #12161c; --ix-muted: #3a4554; --ix-danger: #b42318; --ix-ok: #0b6b38; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 6px; }
-    html[data-kit="crisp-utility"][data-theme="dark"] { --surface: #10151c; --surface-raised: #1a212b; --surface-sunken: #0b0e13; --line: #6b7c90; --ink: #e8eef6; --ink-secondary: #b7c2d0; --ink-tertiary: #93a0b0; --accent: #7eb0ff; --accent-ink: #071018; --accent-wash: #152033; --success: #5dcea0; --warning: #f0c14d; --danger: #ff8a80; --ix-accent: #7eb0ff; --ix-bg: #10151c; --ix-fg: #e8eef6; --ix-muted: #b7c2d0; --ix-danger: #ff8a80; --ix-ok: #5dcea0; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 6px; }
-    html[data-kit="dark-technical"][data-theme="light"] { --surface: #eef2f5; --surface-raised: #f7fafc; --surface-sunken: #e1e7ed; --line: #738394; --ink: #0f1720; --ink-secondary: #334155; --ink-tertiary: #4b5b6b; --accent: #0e7490; --accent-ink: #ffffff; --accent-wash: #e6f6f8; --success: #0f6b3c; --warning: #8a4b00; --danger: #b42318; --ix-accent: #0e7490; --ix-bg: #eef2f5; --ix-fg: #0f1720; --ix-muted: #334155; --ix-danger: #b42318; --ix-ok: #0f6b3c; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 110ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 8px; }
-    html[data-kit="dark-technical"][data-theme="dark"] { --surface: #0b1016; --surface-raised: #141c25; --surface-sunken: #070a0e; --line: #5b6d80; --ink: #e6eef6; --ink-secondary: #b4c3d1; --ink-tertiary: #8fa0b0; --accent: #2dd4bf; --accent-ink: #04211c; --accent-wash: #0d2422; --success: #4ade80; --warning: #fbbf24; --danger: #fb7185; --ix-accent: #2dd4bf; --ix-bg: #0b1016; --ix-fg: #e6eef6; --ix-muted: #b4c3d1; --ix-danger: #fb7185; --ix-ok: #4ade80; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 110ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 8px; }
-    html[data-kit="warm-editorial"][data-theme="light"] { --surface: #eef1ea; --surface-raised: #f7f8f4; --surface-sunken: #e2e6dc; --line: #7d8874; --ink: #1c2118; --ink-secondary: #3f4a38; --ink-tertiary: #55604d; --accent: #9a3412; --accent-ink: #fff7f2; --accent-wash: #f3e6df; --success: #3f6212; --warning: #854d0e; --danger: #9f1239; --ix-accent: #9a3412; --ix-bg: #eef1ea; --ix-fg: #1c2118; --ix-muted: #3f4a38; --ix-danger: #9f1239; --ix-ok: #3f6212; --ix-radius: 8px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
-    html[data-kit="warm-editorial"][data-theme="dark"] { --surface: #161814; --surface-raised: #21241e; --surface-sunken: #10120e; --line: #6d7666; --ink: #eef1e8; --ink-secondary: #c5ccb8; --ink-tertiary: #9aa38e; --accent: #fb923c; --accent-ink: #2a1206; --accent-wash: #2a1c12; --success: #a3e635; --warning: #fbbf24; --danger: #fb7185; --ix-accent: #fb923c; --ix-bg: #161814; --ix-fg: #eef1e8; --ix-muted: #c5ccb8; --ix-danger: #fb7185; --ix-ok: #a3e635; --ix-radius: 8px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
-    html[data-kit="bold-marketing"][data-theme="light"] { --surface: #f7f7f5; --surface-raised: #ffffff; --surface-sunken: #ecece8; --line: #8a8a84; --ink: #111110; --ink-secondary: #3a3a36; --ink-tertiary: #555550; --accent: #c2410c; --accent-ink: #ffffff; --accent-wash: #f8ebe4; --success: #166534; --warning: #9a3412; --danger: #b91c1c; --ix-accent: #c2410c; --ix-bg: #f7f7f5; --ix-fg: #111110; --ix-muted: #3a3a36; --ix-danger: #b91c1c; --ix-ok: #166534; --ix-radius: 10px; --ix-space: 16px; --ix-duration: 200ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 16px; }
-    html[data-kit="bold-marketing"][data-theme="dark"] { --surface: #121211; --surface-raised: #1c1c1a; --surface-sunken: #0b0b0a; --line: #6f6f68; --ink: #f5f5f2; --ink-secondary: #c8c8c0; --ink-tertiary: #9c9c94; --accent: #fb923c; --accent-ink: #2a1206; --accent-wash: #2a1c12; --success: #4ade80; --warning: #fdba74; --danger: #f87171; --ix-accent: #fb923c; --ix-bg: #121211; --ix-fg: #f5f5f2; --ix-muted: #c8c8c0; --ix-danger: #f87171; --ix-ok: #4ade80; --ix-radius: 10px; --ix-space: 16px; --ix-duration: 200ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 16px; }
-    html[data-kit="playful-consumer"][data-theme="light"] { --surface: #f4f7fb; --surface-raised: #ffffff; --surface-sunken: #e7eef6; --line: #7b8ea3; --ink: #142033; --ink-secondary: #334155; --ink-tertiary: #4b5d73; --accent: #0f766e; --accent-ink: #ffffff; --accent-wash: #e6f4f2; --success: #157a3a; --warning: #9a4d00; --danger: #be123c; --ix-accent: #0f766e; --ix-bg: #f4f7fb; --ix-fg: #142033; --ix-muted: #334155; --ix-danger: #be123c; --ix-ok: #157a3a; --ix-radius: 12px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 18px; }
-    html[data-kit="playful-consumer"][data-theme="dark"] { --surface: #101826; --surface-raised: #1a2436; --surface-sunken: #0b111b; --line: #64748b; --ink: #eef4ff; --ink-secondary: #c0cde0; --ink-tertiary: #93a4bb; --accent: #2dd4bf; --accent-ink: #04211c; --accent-wash: #0d2422; --success: #4ade80; --warning: #fbbf24; --danger: #fb7185; --ix-accent: #2dd4bf; --ix-bg: #101826; --ix-fg: #eef4ff; --ix-muted: #c0cde0; --ix-danger: #fb7185; --ix-ok: #4ade80; --ix-radius: 12px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 18px; }
-    html[data-kit="signal-workbench"][data-theme="light"] { --surface: #ffffff; --surface-raised: #f2f3f6; --surface-sunken: #e5e7ec; --line: #6c717e; --ink: #0c0d10; --ink-secondary: #434751; --ink-tertiary: #5a5f6b; --accent: #f05a14; --accent-ink: #160800; --accent-wash: #ffeadf; --success: #5a5f6b; --warning: #b23a00; --danger: #b23a00; --ix-accent: #f05a14; --ix-bg: #ffffff; --ix-fg: #0c0d10; --ix-muted: #434751; --ix-danger: #b23a00; --ix-ok: #5a5f6b; --ix-radius: 10px; --ix-space: 10px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'Hanken Grotesk', system-ui, sans-serif; --font-data: 'Google Sans Code', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
-    html[data-kit="signal-workbench"][data-theme="dark"] { --surface: #0a0b0e; --surface-raised: #1e2129; --surface-sunken: #14161b; --line: #7e8493; --ink: #f3f4f6; --ink-secondary: #bcc1cc; --ink-tertiary: #979dab; --accent: #ff6f33; --accent-ink: #160800; --accent-wash: #2b1509; --success: #979dab; --warning: #ff8450; --danger: #ff8450; --ix-accent: #ff6f33; --ix-bg: #0a0b0e; --ix-fg: #f3f4f6; --ix-muted: #bcc1cc; --ix-danger: #ff8450; --ix-ok: #979dab; --ix-radius: 10px; --ix-space: 10px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'Hanken Grotesk', system-ui, sans-serif; --font-data: 'Google Sans Code', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
+    html[data-kit="crisp-utility"][data-theme="light"] { --surface: #f3f5f7; --surface-raised: #ffffff; --surface-sunken: #e6ebf0; --line: #7d8b9a; --line-subtle: #c7ced5; --ink: #12161c; --ink-secondary: #3a4554; --ink-tertiary: #546070; --accent: #0b57d0; --accent-ink: #ffffff; --accent-wash: #e7f0ff; --success: #0b6b38; --warning: #8a4b00; --danger: #b42318; --ix-accent: #0b57d0; --ix-bg: #f3f5f7; --ix-fg: #12161c; --ix-muted: #3a4554; --ix-danger: #b42318; --ix-ok: #0b6b38; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 6px; }
+    html[data-kit="crisp-utility"][data-theme="dark"] { --surface: #10151c; --surface-raised: #1a212b; --surface-sunken: #0b0e13; --line: #6b7c90; --line-subtle: #2b343f; --ink: #e8eef6; --ink-secondary: #b7c2d0; --ink-tertiary: #93a0b0; --accent: #7eb0ff; --accent-ink: #071018; --accent-wash: #152033; --success: #5dcea0; --warning: #f0c14d; --danger: #ff8a80; --ix-accent: #7eb0ff; --ix-bg: #10151c; --ix-fg: #e8eef6; --ix-muted: #b7c2d0; --ix-danger: #ff8a80; --ix-ok: #5dcea0; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 6px; }
+    html[data-kit="dark-technical"][data-theme="light"] { --surface: #eef2f5; --surface-raised: #f7fafc; --surface-sunken: #e1e7ed; --line: #738394; --line-subtle: #c3cbd3; --ink: #0f1720; --ink-secondary: #334155; --ink-tertiary: #4b5b6b; --accent: #0e7490; --accent-ink: #ffffff; --accent-wash: #e6f6f8; --success: #0f6b3c; --warning: #8a4b00; --danger: #b42318; --ix-accent: #0e7490; --ix-bg: #eef2f5; --ix-fg: #0f1720; --ix-muted: #334155; --ix-danger: #b42318; --ix-ok: #0f6b3c; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 110ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 8px; }
+    html[data-kit="dark-technical"][data-theme="dark"] { --surface: #0b1016; --surface-raised: #141c25; --surface-sunken: #070a0e; --line: #5b6d80; --line-subtle: #29323d; --ink: #e6eef6; --ink-secondary: #b4c3d1; --ink-tertiary: #8fa0b0; --accent: #2dd4bf; --accent-ink: #04211c; --accent-wash: #0d2422; --success: #4ade80; --warning: #fbbf24; --danger: #fb7185; --ix-accent: #2dd4bf; --ix-bg: #0b1016; --ix-fg: #e6eef6; --ix-muted: #b4c3d1; --ix-danger: #fb7185; --ix-ok: #4ade80; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 110ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 8px; }
+    html[data-kit="warm-editorial"][data-theme="light"] { --surface: #eef1ea; --surface-raised: #f7f8f4; --surface-sunken: #e2e6dc; --line: #7d8874; --line-subtle: #c5cbc0; --ink: #1c2118; --ink-secondary: #3f4a38; --ink-tertiary: #55604d; --accent: #9a3412; --accent-ink: #fff7f2; --accent-wash: #f3e6df; --success: #3f6212; --warning: #854d0e; --danger: #9f1239; --ix-accent: #9a3412; --ix-bg: #eef1ea; --ix-fg: #1c2118; --ix-muted: #3f4a38; --ix-danger: #9f1239; --ix-ok: #3f6212; --ix-radius: 8px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
+    html[data-kit="warm-editorial"][data-theme="dark"] { --surface: #161814; --surface-raised: #21241e; --surface-sunken: #10120e; --line: #6d7666; --line-subtle: #33372f; --ink: #eef1e8; --ink-secondary: #c5ccb8; --ink-tertiary: #9aa38e; --accent: #fb923c; --accent-ink: #2a1206; --accent-wash: #2a1c12; --success: #a3e635; --warning: #fbbf24; --danger: #fb7185; --ix-accent: #fb923c; --ix-bg: #161814; --ix-fg: #eef1e8; --ix-muted: #c5ccb8; --ix-danger: #fb7185; --ix-ok: #a3e635; --ix-radius: 8px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
+    html[data-kit="bold-marketing"][data-theme="light"] { --surface: #f7f7f5; --surface-raised: #ffffff; --surface-sunken: #ecece8; --line: #8a8a84; --line-subtle: #cfcfcb; --ink: #111110; --ink-secondary: #3a3a36; --ink-tertiary: #555550; --accent: #c2410c; --accent-ink: #ffffff; --accent-wash: #f8ebe4; --success: #166534; --warning: #9a3412; --danger: #b91c1c; --ix-accent: #c2410c; --ix-bg: #f7f7f5; --ix-fg: #111110; --ix-muted: #3a3a36; --ix-danger: #b91c1c; --ix-ok: #166534; --ix-radius: 10px; --ix-space: 16px; --ix-duration: 200ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 16px; }
+    html[data-kit="bold-marketing"][data-theme="dark"] { --surface: #121211; --surface-raised: #1c1c1a; --surface-sunken: #0b0b0a; --line: #6f6f68; --line-subtle: #32322f; --ink: #f5f5f2; --ink-secondary: #c8c8c0; --ink-tertiary: #9c9c94; --accent: #fb923c; --accent-ink: #2a1206; --accent-wash: #2a1c12; --success: #4ade80; --warning: #fdba74; --danger: #f87171; --ix-accent: #fb923c; --ix-bg: #121211; --ix-fg: #f5f5f2; --ix-muted: #c8c8c0; --ix-danger: #f87171; --ix-ok: #4ade80; --ix-radius: 10px; --ix-space: 16px; --ix-duration: 200ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 16px; }
+    html[data-kit="playful-consumer"][data-theme="light"] { --surface: #f4f7fb; --surface-raised: #ffffff; --surface-sunken: #e7eef6; --line: #7b8ea3; --line-subtle: #c7d0da; --ink: #142033; --ink-secondary: #334155; --ink-tertiary: #4b5d73; --accent: #0f766e; --accent-ink: #ffffff; --accent-wash: #e6f4f2; --success: #157a3a; --warning: #9a4d00; --danger: #be123c; --ix-accent: #0f766e; --ix-bg: #f4f7fb; --ix-fg: #142033; --ix-muted: #334155; --ix-danger: #be123c; --ix-ok: #157a3a; --ix-radius: 12px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 18px; }
+    html[data-kit="playful-consumer"][data-theme="dark"] { --surface: #101826; --surface-raised: #1a2436; --surface-sunken: #0b111b; --line: #64748b; --line-subtle: #2c3647; --ink: #eef4ff; --ink-secondary: #c0cde0; --ink-tertiary: #93a4bb; --accent: #2dd4bf; --accent-ink: #04211c; --accent-wash: #0d2422; --success: #4ade80; --warning: #fbbf24; --danger: #fb7185; --ix-accent: #2dd4bf; --ix-bg: #101826; --ix-fg: #eef4ff; --ix-muted: #c0cde0; --ix-danger: #fb7185; --ix-ok: #4ade80; --ix-radius: 12px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 18px; }
+    html[data-kit="signal-workbench"][data-theme="light"] { --surface: #ffffff; --surface-raised: #f2f3f6; --surface-sunken: #e5e7ec; --line: #6c717e; --line-subtle: #d4d6da; --ink: #0c0d10; --ink-secondary: #434751; --ink-tertiary: #5a5f6b; --accent: #f05a14; --accent-ink: #160800; --accent-wash: #ffeadf; --success: #5a5f6b; --warning: #b23a00; --danger: #b23a00; --ix-accent: #f05a14; --ix-bg: #ffffff; --ix-fg: #0c0d10; --ix-muted: #434751; --ix-danger: #b23a00; --ix-ok: #5a5f6b; --ix-radius: 10px; --ix-space: 10px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'Hanken Grotesk', system-ui, sans-serif; --font-data: 'Google Sans Code', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
+    html[data-kit="signal-workbench"][data-theme="dark"] { --surface: #0a0b0e; --surface-raised: #1e2129; --surface-sunken: #14161b; --line: #7e8493; --line-subtle: #2c2e35; --ink: #f3f4f6; --ink-secondary: #bcc1cc; --ink-tertiary: #979dab; --accent: #ff6f33; --accent-ink: #160800; --accent-wash: #2b1509; --success: #979dab; --warning: #ff8450; --danger: #ff8450; --ix-accent: #ff6f33; --ix-bg: #0a0b0e; --ix-fg: #f3f4f6; --ix-muted: #bcc1cc; --ix-danger: #ff8450; --ix-ok: #979dab; --ix-radius: 10px; --ix-space: 10px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'Hanken Grotesk', system-ui, sans-serif; --font-data: 'Google Sans Code', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     html[data-theme="light"] { color-scheme: light; }
     html[data-theme="dark"] { color-scheme: dark; }
-    :root { --hairline: color-mix(in srgb, var(--line) 38%, transparent); --elev: 0 10px 28px rgb(0 0 0 / 0.12); }
+    :root { --elev: 0 10px 28px rgb(0 0 0 / 0.12); }
     body {
       font: 14px/1.45 var(--font-body, "IBM Plex Sans", system-ui, sans-serif);
       background: var(--ix-bg); color: var(--ix-fg);
@@ -29,14 +29,15 @@
     button, input, select, textarea { font: inherit; color: var(--ink); }
     button, input, select { min-height: 44px; }
     input, select, textarea {
-      background: var(--surface-raised); border: 1px solid var(--hairline); border-radius: var(--ix-radius); padding: 0 10px;
+      background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--ix-radius); padding: 0 10px;
     }
     button {
-      padding: 0 12px; border: 1px solid transparent; background: var(--surface-sunken);
+      padding: 0 12px; border: 0; background: transparent;
       color: var(--ink); border-radius: var(--ix-radius); cursor: pointer;
     }
-    button.primary { background: var(--accent); color: var(--accent-ink); }
-    button.danger { background: var(--danger); color: #fff; }
+    .btn, .btn-secondary { background: var(--surface-sunken); }
+    .btn-primary, button.primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-danger, button.danger { background: var(--danger); color: #fff; }
     html[data-theme="dark"] button.danger { color: #1a0a0a; }
     button.quiet { background: transparent; }
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
@@ -47,7 +48,7 @@
     header.app-bar {
       display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between;
       padding: 10px 16px; background: var(--surface-raised); position: sticky; top: 0; z-index: 10;
-      box-shadow: 0 1px 0 var(--hairline);
+      box-shadow: 0 1px 0 var(--line-subtle);
     }
     .brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
     header h1 { font-size: 16px; margin: 0; letter-spacing: -0.01em; }
@@ -57,7 +58,7 @@
     .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 0; }
     nav.recipes {
       padding: 12px 10px 24px; overflow: auto; background: var(--surface);
-      box-shadow: inset -1px 0 0 var(--hairline);
+      box-shadow: inset -1px 0 0 var(--line-subtle);
     }
     nav.recipes .group { margin: 14px 8px 6px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-tertiary); }
     nav.recipes button {
@@ -77,8 +78,8 @@
     .error { color: var(--danger); }
     .ok { color: var(--success); }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .panel { background: var(--surface-raised); border-radius: var(--radius-card, 6px); padding: 14px 16px; box-shadow: 0 0 0 1px var(--hairline); }
-    .card { background: var(--surface-raised); border-radius: var(--radius-card, 6px); padding: 14px 16px; box-shadow: 0 0 0 1px var(--hairline); }
+    .panel { background: var(--surface-raised); border-radius: var(--radius-card, 6px); padding: 14px 16px; box-shadow: 0 0 0 1px var(--line-subtle); }
+    .card { background: var(--surface-raised); border-radius: var(--radius-card, 6px); padding: 14px 16px; box-shadow: 0 0 0 1px var(--line-subtle); }
     .backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); z-index: 20; }
     .dialog, .palette {
       position: fixed; inset: 16% 16px auto; max-width: 520px; margin: auto; z-index: 30;
@@ -86,7 +87,7 @@
     }
     .palette { padding: 0; overflow: hidden; max-width: 560px; }
     .palette h3 { padding: 12px 14px 0; }
-    .palette input { width: 100%; border: 0; border-bottom: 1px solid var(--hairline); border-radius: 0; background: transparent; padding: 0 14px; }
+    .palette input { width: 100%; border: 0; border-bottom: 1px solid var(--line-subtle); border-radius: 0; background: transparent; padding: 0 14px; }
     .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 100%); z-index: 30;
       background: var(--surface-raised); padding: 16px; box-shadow: var(--elev); }
     .sheet {
@@ -101,7 +102,7 @@
     .choice {
       width: 100%; min-height: 56px; display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center;
       padding: 8px 16px; border: 0; border-radius: 0; background: transparent; text-align: left;
-      box-shadow: inset 0 -1px 0 var(--hairline);
+      box-shadow: inset 0 -1px 0 var(--line-subtle);
     }
     .choice:hover { background: var(--surface-sunken); }
     .choice .mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-sunken); font: 12px/1 var(--font-data, ui-monospace, monospace); }
@@ -119,16 +120,16 @@
       background: var(--surface-sunken); color: var(--ink); white-space: nowrap; }
     .cmd span:last-child { white-space: nowrap; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line-subtle); }
     th { font-size: 12px; letter-spacing: 0.02em; color: var(--ink-secondary); font-weight: 650; }
     .num { text-align: right; font-family: var(--font-data, ui-monospace, monospace); font-variant-numeric: tabular-nums slashed-zero; }
     label.hit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
-    .table-wrap { overflow: auto; border-radius: 8px; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--hairline); }
+    .table-wrap { overflow: auto; border-radius: 8px; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle); }
     .bulk-bar {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; padding: 8px 10px;
       background: var(--surface-raised); border-radius: 10px; box-shadow: var(--elev);
     }
-    .bulk-bar .sep { width: 1px; height: 28px; background: var(--hairline); }
+    .bulk-bar .sep { width: 1px; height: 28px; background: var(--line-subtle); }
     tr.is-selected, .cmd[aria-selected="true"] { background: var(--accent-wash); }
     tbody tr:hover { background: var(--surface-sunken); }
     .chip { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 4px 0 12px;
@@ -137,7 +138,7 @@
     .cmd { width: 100%; display: flex; justify-content: space-between; border: 0; border-radius: 0; background: transparent; }
     .split-grid, .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .compare-grid[data-mode="unified"] { grid-template-columns: 1fr; }
-    .field { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px; padding: 10px 8px; border-bottom: 1px solid var(--hairline); font-family: var(--font-data, ui-monospace, monospace); font-variant-numeric: tabular-nums slashed-zero; }
+    .field { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px; padding: 10px 8px; border-bottom: 1px solid var(--line-subtle); font-family: var(--font-data, ui-monospace, monospace); font-variant-numeric: tabular-nums slashed-zero; }
     .field strong { font-family: var(--font-body, sans-serif); font-weight: 650; }
     .field.changed, .field.added, .field.removed { background: var(--surface-sunken); }
     .field.needs-review { background: var(--accent-wash); box-shadow: inset 3px 0 0 var(--accent); }
@@ -159,14 +160,14 @@
     .stat-pill .minus { color: var(--danger); }
     .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--surface-sunken); gap: 2px; }
     .seg button { min-height: 36px; background: transparent; }
-    .seg button[aria-pressed="true"] { background: var(--surface-raised); box-shadow: 0 0 0 1px var(--hairline); }
-    .diff { overflow: auto; border-radius: 8px; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--hairline);
+    .seg button[aria-pressed="true"] { background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle); }
+    .diff { overflow: auto; border-radius: 8px; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle);
       font: 13px/1.45 var(--font-data, ui-monospace, monospace); }
     .diff-row { display: grid; grid-template-columns: 40px 18px minmax(0, 1fr); min-height: 24px; }
     .diff-row span:last-child { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
     .split-line { display: grid; grid-template-columns: 1fr 1fr; }
     .split-line > div { min-width: 0; overflow: hidden; }
-    .split-line > div + div { box-shadow: inset 1px 0 0 var(--hairline); }
+    .split-line > div + div { box-shadow: inset 1px 0 0 var(--line-subtle); }
     .ln { text-align: right; padding: 0 8px; color: var(--ink-secondary); }
     .gutter { text-align: center; color: var(--ink-secondary); }
     .add { background: color-mix(in srgb, var(--success) 16%, var(--surface-raised)); }
@@ -177,12 +178,12 @@
     .bar > span { display: block; height: 100%; width: 25%; background: var(--accent); }
     .steps { display: grid; gap: 0; margin-top: 10px; }
     .step { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left;
-      border: 0; border-radius: 0; background: transparent; box-shadow: inset 0 -1px 0 var(--hairline); }
+      border: 0; border-radius: 0; background: transparent; box-shadow: inset 0 -1px 0 var(--line-subtle); }
     .step[aria-pressed="true"] { color: var(--ink-secondary); }
-    .edit-row { display: grid; grid-template-columns: 140px 1fr auto; gap: 8px; align-items: center; padding: 4px 0; box-shadow: inset 0 -1px 0 var(--hairline); }
+    .edit-row { display: grid; grid-template-columns: 140px 1fr auto; gap: 8px; align-items: center; padding: 4px 0; box-shadow: inset 0 -1px 0 var(--line-subtle); }
     .edit-row .value { text-align: left; width: 100%; background: transparent; }
     .edit-row .value:hover { background: var(--surface-sunken); }
-    .list-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 6px 0; box-shadow: inset 0 -1px 0 var(--hairline); }
+    .list-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 6px 0; box-shadow: inset 0 -1px 0 var(--line-subtle); }
     .counters { display: flex; flex-wrap: wrap; gap: 10px; color: var(--ink-secondary); font-variant-numeric: tabular-nums slashed-zero; }
     .skel { height: 12px; background: var(--line); opacity: 0.35; margin: 8px 0; }
     .recipe-pick { display: none; }
@@ -347,28 +348,28 @@
       "overlay-dialog": () => `
         <h2>Modal dialog</h2>
         <p class="lede muted">Escape, backdrop click, and Close dismiss the dialog and return focus.</p>
-        <button class="primary" id="open-dialog" type="button">Rename mapping</button>
+        <button class="btn btn-primary primary" id="open-dialog" type="button">Rename mapping</button>
         <div class="backdrop" id="dlg-back" hidden></div>
         <div class="dialog" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" hidden>
           <h3 id="dlg-title">Rename mapping</h3>
           <p>Give this column map a name operators will recognize.</p>
-          <button id="close-dialog" type="button" aria-label="Close">Close</button>
+          <button class="btn btn-secondary" id="close-dialog" type="button" aria-label="Close">Close</button>
         </div>`,
       "side-drawer": () => `
         <h2>Side drawer</h2>
         <p class="lede muted">The list stays visible. Escape, backdrop, and Close dismiss the drawer.</p>
-        <button class="primary" id="open-drawer" type="button">Inspect row 14</button>
+        <button class="btn btn-primary primary" id="open-drawer" type="button">Inspect row 14</button>
         <div class="backdrop" id="dr-back" hidden></div>
         <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden>
           <h3 id="dr-title">Row 14</h3>
           <p>Invoice 1842 is waiting on a tax code.</p>
-          <button id="close-drawer" type="button" aria-label="Close">Close</button>
+          <button class="btn btn-secondary" id="close-drawer" type="button" aria-label="Close">Close</button>
         </aside>`,
       "toast-feedback": () => `
         <h2>Toast feedback</h2>
         <p class="lede muted">A completed save confirms in a toast. A failed save names the reason.</p>
-        <div class="row"><button class="primary" id="save-ok" type="button">Save mapping</button>
-        <button id="save-fail" type="button">Save locked file</button></div>
+        <div class="row"><button class="btn btn-primary primary" id="save-ok" type="button">Save mapping</button>
+        <button class="btn btn-secondary" id="save-fail" type="button">Save locked file</button></div>
         <div class="toast" id="toast" role="status" hidden></div>`,
       "inline-validation": () => `
         <h2>Inline validation</h2>
@@ -376,32 +377,32 @@
           <label for="amount">Amount</label>
           <input id="amount" name="amount" inputmode="decimal" aria-describedby="amount-error">
           <p class="error" id="amount-error" hidden>Amount must be a number.</p>
-          <button class="primary" type="submit">Apply</button>
+          <button class="btn btn-primary primary" type="submit">Apply</button>
         </form>`,
       "empty-state": () => `
         <h2>Empty state</h2>
         <section class="card"><h3>No conversions yet</h3>
         <p class="muted">Drop a CSV to start. Sample files stay on this machine.</p>
-        <button class="primary" type="button">Choose a CSV</button></section>`,
+        <button class="btn btn-primary primary" type="button">Choose a CSV</button></section>`,
       "download-export": () => `
         <h2>Download and export</h2>
         <p class="lede muted">Export shows loading, success, and a named failure with retry.</p>
-        <div class="row"><button class="primary" id="export-ok" type="button">Export CSV</button>
-        <button id="export-fail" type="button">Export locked file</button></div>
+        <div class="row"><button class="btn btn-primary primary" id="export-ok" type="button">Export CSV</button>
+        <button class="btn btn-secondary" id="export-fail" type="button">Export locked file</button></div>
         <p id="export-status" role="status"></p>`,
       "icon-theme-toggle": () => `
         <h2>Icon theme toggle</h2>
         <p class="lede muted">Theme switching is a sun/moon icon with an accessible name, never a text button. Use the header icon.</p>`,
       "skeleton-loading": () => `
         <h2>Skeleton loading</h2>
-        <button class="primary" id="load" type="button">Load rows</button>
+        <button class="btn btn-primary primary" id="load" type="button">Load rows</button>
         <div id="skeleton" hidden><div class="skel"></div><div class="skel"></div><div class="skel"></div>
         <p class="muted">Checking 128 rows…</p></div>
         <ul id="rows" hidden><li>Invoice 1842 · waiting on tax code</li><li>Invoice 1843 · ready</li></ul>`,
       "error-retry": () => `
         <h2>Error with retry</h2>
         <p class="error" id="fail">Could not load invoices. The intranet share is offline.</p>
-        <button class="primary" id="retry" type="button">Retry</button>
+        <button class="btn btn-primary primary" id="retry" type="button">Retry</button>
         <p class="ok" id="ok" hidden>Loaded 2 invoices.</p>`,
       "settings-theme": () => `
         <h2>Theme in settings</h2>
@@ -426,26 +427,26 @@
         </tbody></table></div>
         <div class="bulk-bar" id="bulk-bar" hidden role="region" aria-label="Bulk actions">
           <strong id="bulk-count">0 selected</strong>
-          <button type="button" id="select-all">Select all</button>
-          <button type="button" id="deselect">Deselect</button>
-          <button type="button" id="archive">Archive</button>
-          <button type="button" id="export">Export</button>
+          <button class="btn btn-secondary" type="button" id="select-all">Select all</button>
+          <button class="btn btn-secondary" type="button" id="deselect">Deselect</button>
+          <button class="btn btn-secondary" type="button" id="archive">Archive</button>
+          <button class="btn btn-secondary" type="button" id="export">Export</button>
           <span class="sep" aria-hidden="true"></span>
-          <button type="button" class="danger" id="delete">Delete</button>
+          <button type="button" class="btn btn-danger danger" id="delete">Delete</button>
         </div>
         <p id="bulk-status" class="muted" role="status"></p>`,
       "undo-snackbar": () => `
         <h2>Reversible undo snackbar</h2>
         <p class="lede muted">Archive applies immediately. Undo restores the mapping. There is no confirmation modal.</p>
         <div class="panel" id="undo-list">
-          <div class="list-row" data-item="tax"><span>Tax code map · 12 columns</span><button type="button" data-archive="tax">Archive tax map</button></div>
-          <div class="list-row" data-item="vendor"><span>Vendor alias map · 8 columns</span><button type="button" data-archive="vendor">Archive vendor map</button></div>
+          <div class="list-row" data-item="tax"><span>Tax code map · 12 columns</span><button class="btn btn-secondary" type="button" data-archive="tax">Archive tax map</button></div>
+          <div class="list-row" data-item="vendor"><span>Vendor alias map · 8 columns</span><button class="btn btn-secondary" type="button" data-archive="vendor">Archive vendor map</button></div>
         </div>
-        <div class="snack" id="snack" hidden role="status"><span id="snack-text">Archived tax map.</span><button type="button" id="undo">Undo</button></div>`,
+        <div class="snack" id="snack" hidden role="status"><span id="snack-text">Archived tax map.</span><button class="btn btn-secondary" type="button" id="undo">Undo</button></div>`,
       "command-palette": () => `
         <h2>Command palette</h2>
         <p class="lede muted">Open with the button or Ctrl+K. Arrow keys move, Enter runs, Escape closes.</p>
-        <button class="primary" id="open-palette" type="button">Jump or run a command <span class="kbd">Ctrl K</span></button>
+        <button class="btn btn-primary primary" id="open-palette" type="button">Jump or run a command <span class="kbd">Ctrl K</span></button>
         <div class="backdrop" id="pal-back" hidden></div>
         <div class="palette" id="palette" role="dialog" aria-modal="true" aria-labelledby="pal-title" hidden>
           <h3 id="pal-title">Commands</h3>
@@ -456,7 +457,7 @@
       "mobile-bottom-sheet": () => `
         <h2>Mobile bottom sheet</h2>
         <p class="lede muted">Thumb-zone picker with a drag handle. Backdrop, Escape, and Close return focus.</p>
-        <button class="primary" id="open-sheet" type="button">Assign tax code</button>
+        <button class="btn btn-primary primary" id="open-sheet" type="button">Assign tax code</button>
         <div class="backdrop" id="sheet-back" hidden></div>
         <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
           <div class="handle" aria-hidden="true"></div>
@@ -465,7 +466,7 @@
           <button class="choice" type="button" data-code="TX-STD"><span class="mark">STD</span><span><strong>TX-STD</strong><small>Standard rated</small></span><span class="go" aria-hidden="true">›</span></button>
           <button class="choice" type="button" data-code="TX-ZERO"><span class="mark">0</span><span><strong>TX-ZERO</strong><small>Zero rated</small></span><span class="go" aria-hidden="true">›</span></button>
           <button class="choice" type="button" data-code="TX-EXEMPT"><span class="mark">EX</span><span><strong>TX-EXEMPT</strong><small>Exempt</small></span><span class="go" aria-hidden="true">›</span></button>
-          <div class="sheet-close"><button id="close-sheet" type="button" aria-label="Close">Close</button></div>
+          <div class="sheet-close"><button class="btn btn-secondary" id="close-sheet" type="button" aria-label="Close">Close</button></div>
         </div>
         <p id="sheet-status" class="muted" role="status"></p>`,
       "onboarding-checklist": () => `
@@ -496,23 +497,23 @@
         <div class="panel" id="zero" hidden>
           <h3>No invoices match these filters</h3>
           <p class="muted">Waiting + Nguyen is empty. Clear filters to see the invoices still in this workspace.</p>
-          <button class="primary" type="button" id="clear-filters">Clear all filters</button>
+          <button class="btn btn-primary primary" type="button" id="clear-filters">Clear all filters</button>
         </div>
-        <div class="row"><button type="button" id="filter-waiting">Filter waiting</button>
-        <button type="button" id="filter-none">Filter waiting + Nguyen</button></div>`,
+        <div class="row"><button class="btn btn-secondary" type="button" id="filter-waiting">Filter waiting</button>
+        <button class="btn btn-secondary" type="button" id="filter-none">Filter waiting + Nguyen</button></div>`,
       "destructive-confirm": () => `
         <h2>Blast-radius destructive confirm</h2>
         <p class="lede muted">Names the target and blast radius. Cancel is focused. Escape cancels.</p>
-        <div class="row"><button class="danger" id="open-delete" type="button">Delete 14 records</button>
-        <button id="open-typed" type="button">Purge workspace archive</button></div>
+        <div class="row"><button class="btn btn-danger danger" id="open-delete" type="button">Delete 14 records</button>
+        <button class="btn btn-secondary" id="open-typed" type="button">Purge workspace archive</button></div>
         <div class="backdrop" id="confirm-back" hidden></div>
         <div class="dialog" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
           <h3 id="confirm-title">Delete 14 records?</h3>
           <p id="confirm-copy">This permanently deletes 14 waiting invoices from Northwind March. Undo is not available.</p>
           <label id="typed-label" for="typed" hidden>Type DELETE 14 to confirm</label>
           <input id="typed" hidden autocomplete="off">
-          <div class="row"><button type="button" id="cancel-delete">Cancel</button>
-          <button class="danger" type="button" id="confirm-delete">Delete 14 records</button></div>
+          <div class="row"><button class="btn btn-secondary" type="button" id="cancel-delete">Cancel</button>
+          <button class="btn btn-danger danger" type="button" id="confirm-delete">Delete 14 records</button></div>
         </div>
         <p id="confirm-status" class="muted" role="status"></p>`,
       "inline-edit-autosave": () => `
@@ -551,7 +552,7 @@
             <button type="button" id="mode-unified" aria-pressed="false">Unified</button>
           </div>
           <label class="hit"><input type="checkbox" id="diffs-only"> Only show differences</label>
-          <button class="primary" type="button" id="flag-review">Flag tax code for review</button>
+          <button class="btn btn-primary primary" type="button" id="flag-review">Flag tax code for review</button>
         </div>
         <div class="counters" id="counters"></div>
         <div class="compare-grid" id="compare" data-mode="split" data-layout="split" data-wide-evidence></div>
@@ -568,7 +569,7 @@
               <button type="button" id="view-split" aria-pressed="true">Split</button>
               <button type="button" id="view-unified" aria-pressed="false">Unified</button>
             </div>
-            <button type="button" id="copy-diff">Copy diff</button>
+            <button class="btn btn-secondary" type="button" id="copy-diff">Copy diff</button>
           </div>
         </div>
         <div class="diff split" id="diff" data-layout="split" data-wide-evidence></div>
@@ -766,7 +767,7 @@
             restore(input.value.trim() || original);
             status.textContent = "Saving…";
             setTimeout(() => {
-              if (failNext) { failNext = false; status.innerHTML = ""; const retry = document.createElement("button"); retry.type = "button"; retry.textContent = "Error — Retry"; retry.onclick = () => { status.textContent = "Saved"; }; status.appendChild(retry); }
+              if (failNext) { failNext = false; status.innerHTML = ""; const retry = document.createElement("button"); retry.type = "button"; retry.className = "btn btn-secondary"; retry.textContent = "Error — Retry"; retry.onclick = () => { status.textContent = "Saved"; }; status.appendChild(retry); }
               else status.textContent = "Saved";
             }, 280);
           };
@@ -787,7 +788,7 @@
         const render = () => {
           const rows = [...ROWS].sort((a, b) => (a[sortKey] > b[sortKey] ? sortDir : a[sortKey] < b[sortKey] ? -sortDir : 0));
           document.getElementById("grid-body").innerHTML = rows.map((row) => `<tr class="${row.id === selected ? "is-selected" : ""}"><td class="pin"><button class="id-btn" type="button" data-select="${row.id}">${row.id}</button></td><td>${row.owner}</td><td><span class="pill-status">${row.status}</span></td><td class="num">${money(row.amount)}</td><td class="num">${row.age}</td></tr>`).join("");
-          document.getElementById("cards").innerHTML = rows.map((row) => `<article class="card"><h3>Invoice ${row.id}</h3><p>${row.owner} · ${row.status}</p><p class="num">${money(row.amount)}</p><button type="button" data-select="${row.id}">Select invoice ${row.id}</button></article>`).join("");
+          document.getElementById("cards").innerHTML = rows.map((row) => `<article class="card"><h3>Invoice ${row.id}</h3><p>${row.owner} · ${row.status}</p><p class="num">${money(row.amount)}</p><button class="btn btn-secondary" type="button" data-select="${row.id}">Select invoice ${row.id}</button></article>`).join("");
           document.querySelectorAll("[data-select]").forEach((btn) => btn.onclick = () => { selected = btn.dataset.select; render(); });
           document.querySelectorAll("[data-sort]").forEach((btn) => {
             const mark = btn.dataset.sort === sortKey ? (sortDir === 1 ? " ↑" : " ↓") : "";

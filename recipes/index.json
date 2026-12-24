@@ -4,133 +4,199 @@
       "id": "overlay-dialog",
       "title": "Modal dialog",
       "path": "recipes/overlay-dialog/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A blocking modal for a short decision or form.",
+      "when_to_use": "Use it when the workspace must pause until the person finishes or cancels.",
+      "avoid_when": "Do not use it when the list behind the dialog must stay usable; use a side drawer instead."
     },
     {
       "id": "side-drawer",
       "title": "Side drawer",
       "path": "recipes/side-drawer/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A side panel that inspects or edits one record while the list stays visible.",
+      "when_to_use": "Use it for row inspection on a desktop workspace.",
+      "avoid_when": "Do not use it for a phone-width stack or a task that needs the full viewport."
     },
     {
       "id": "toast-feedback",
       "title": "Toast feedback",
       "path": "recipes/toast-feedback/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A short confirmation or named failure after an action whose result is already visible.",
+      "when_to_use": "Use it for save, export, or copy outcomes that do not need a decision.",
+      "avoid_when": "Do not use it for field errors or failures that block the critical path."
     },
     {
       "id": "inline-validation",
       "title": "Inline validation",
       "path": "recipes/inline-validation/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A field-level error shown next to the control that failed.",
+      "when_to_use": "Use it when a value can be judged as the person leaves the field.",
+      "avoid_when": "Do not use it for a server failure that belongs in an error-with-retry state."
     },
     {
       "id": "empty-state",
       "title": "Empty state",
       "path": "recipes/empty-state/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A first-run empty collection with the next action named.",
+      "when_to_use": "Use it when there are no records yet.",
+      "avoid_when": "Do not use it when filters hid every row; use filter-chip recovery instead."
     },
     {
       "id": "download-export",
       "title": "Download and export",
       "path": "recipes/download-export/",
-      "level": "L1"
+      "level": "L1",
+      "description": "An export control with loading, success, and a named failure plus retry.",
+      "when_to_use": "Use it when the person needs a file of the current result set.",
+      "avoid_when": "Do not use it for a live view that should stay in the app."
     },
     {
       "id": "icon-theme-toggle",
       "title": "Icon theme toggle",
       "path": "recipes/icon-theme-toggle/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A small sun/moon icon that switches light and dark themes.",
+      "when_to_use": "Use it when theme switching must stay in the header chrome.",
+      "avoid_when": "Do not use a text button labeled Dark mode. If theme is rare, put it in settings."
     },
     {
       "id": "skeleton-loading",
       "title": "Skeleton loading",
       "path": "recipes/skeleton-loading/",
-      "level": "L1"
+      "level": "L1",
+      "description": "Placeholder rows that match the final layout while data loads.",
+      "when_to_use": "Use it when the result shape is known before the data arrives.",
+      "avoid_when": "Do not use it for a button action that finishes in under 300ms."
     },
     {
       "id": "error-retry",
       "title": "Error with retry",
       "path": "recipes/error-retry/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A named load or save failure with a retry control.",
+      "when_to_use": "Use it when a fetch, save, or export failed and the person can try again.",
+      "avoid_when": "Do not use it for a validation error that belongs next to a field."
     },
     {
       "id": "settings-theme",
       "title": "Theme in settings",
       "path": "recipes/settings-theme/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A theme choice inside settings rather than a header text button.",
+      "when_to_use": "Use it on marketing or content surfaces where chrome must stay quiet.",
+      "avoid_when": "Do not use it when operators switch themes often; use the header icon instead."
     },
     {
       "id": "side-by-side-evidence",
       "title": "Side-by-side evidence",
       "path": "recipes/side-by-side-evidence/",
-      "level": "L2"
+      "level": "L2",
+      "description": "A wide layout that keeps raw source beside parsed output.",
+      "when_to_use": "Use it on a wide operational workbench where a person must compare evidence.",
+      "avoid_when": "Do not use it on a phone-width screen or a single form with nothing to compare."
     },
     {
       "id": "bulk-action-bar",
       "title": "Contextual bulk-action bar",
       "path": "recipes/bulk-action-bar/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A contextual bar that appears only after rows are selected.",
+      "when_to_use": "Use it when archive, export, or delete apply to the current selection.",
+      "avoid_when": "Do not use it when only one row can be acted on at a time."
     },
     {
       "id": "undo-snackbar",
       "title": "Reversible undo snackbar",
       "path": "recipes/undo-snackbar/",
-      "level": "L1"
+      "level": "L1",
+      "description": "An optimistic update with a timed Undo snackbar and no upfront modal.",
+      "when_to_use": "Use it when archive or status changes can be reversed for a short window.",
+      "avoid_when": "Do not use it for an irreversible delete; use blast-radius confirmation instead."
     },
     {
       "id": "command-palette",
       "title": "Command palette",
       "path": "recipes/command-palette/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A keyboard command list opened with Ctrl+K or the equivalent, with live search and key-caps.",
+      "when_to_use": "Use it when operators jump and run frequent actions from the keyboard.",
+      "avoid_when": "Do not use it when the surface has only a handful of actions already in the main chrome."
     },
     {
       "id": "mobile-bottom-sheet",
       "title": "Mobile bottom sheet",
       "path": "recipes/mobile-bottom-sheet/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A phone-width sheet in the thumb zone, with a drag handle and full-width touch rows.",
+      "when_to_use": "Use it for a short picker or action list at 390px.",
+      "avoid_when": "Do not use cramped side-by-side bordered buttons, and do not use it for a long editor."
     },
     {
       "id": "onboarding-checklist",
       "title": "Progressive onboarding checklist",
       "path": "recipes/onboarding-checklist/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A quiet, dismissible checklist toward first value.",
+      "when_to_use": "Use it when a new workspace needs three to five guided steps.",
+      "avoid_when": "Do not use a modal tour or pop-up walkthrough in its place."
     },
     {
       "id": "filter-chips-recovery",
       "title": "Active filter chips and zero-results recovery",
       "path": "recipes/filter-chips-recovery/",
-      "level": "L1"
+      "level": "L1",
+      "description": "Visible active filters, a live match count, and a clear action when nothing matches.",
+      "when_to_use": "Use it when a small set of reversible filters should stay on screen.",
+      "avoid_when": "Do not reuse the true empty state for a filtered miss."
     },
     {
       "id": "destructive-confirm",
       "title": "Blast-radius destructive confirm",
       "path": "recipes/destructive-confirm/",
-      "level": "L1"
+      "level": "L1",
+      "description": "A confirmation that names the target and blast radius, with Cancel focused.",
+      "when_to_use": "Use it when delete or purge cannot be undone.",
+      "avoid_when": "Do not use it when undo is still available."
     },
     {
       "id": "inline-edit-autosave",
       "title": "Inline edit and quiet auto-save",
       "path": "recipes/inline-edit-autosave/",
-      "level": "L1"
+      "level": "L1",
+      "description": "Click-to-edit values with Enter to commit, Escape to revert, and quiet Saving, Saved, or Retry status.",
+      "when_to_use": "Use it when a field can be corrected in place.",
+      "avoid_when": "Do not use it for a multi-field form or a blocking review."
     },
     {
       "id": "data-table-workbench",
       "title": "Operational data table",
       "path": "recipes/data-table-workbench/",
-      "level": "L2"
+      "level": "L2",
+      "description": "An operational table with sticky headers, a pinned identity column, sortable headers, density toggle, and a phone card fallback.",
+      "when_to_use": "Use it when operators scan, sort, and act on many comparable records.",
+      "avoid_when": "Do not use it for fewer than five items or media cards."
     },
     {
       "id": "record-file-compare",
       "title": "Profile, file, and record compare",
       "path": "recipes/record-file-compare/",
-      "level": "L2"
+      "level": "L2",
+      "description": "A side-by-side or unified comparison of two profiles, records, or files, with field-level differences and a review flag.",
+      "when_to_use": "Use it when a person must judge mismatched business fields.",
+      "avoid_when": "Do not use it for a source-code patch review; use the code diff viewer instead."
     },
     {
       "id": "code-diff-viewer",
       "title": "Code comparison diff viewer",
       "path": "recipes/code-diff-viewer/",
-      "level": "L2"
+      "level": "L2",
+      "description": "A split or unified code comparison with line numbers, gutters, token highlights, and collapsible unchanged context.",
+      "when_to_use": "Use it when a reviewer needs a realistic multi-hunk source diff.",
+      "avoid_when": "Do not use it for business-field records; use profile and record compare instead."
     }
   ]
 }

@@ -61,5 +61,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "A confirmation that names the target and blast radius, with Cancel focused.",
+  "when_to_use": "Use it when delete or purge cannot be undone.",
+  "avoid_when": "Do not use it when undo is still available."
 }

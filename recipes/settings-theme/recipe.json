@@ -30,5 +30,8 @@
     "--ix-space",
     "--ix-duration",
     "--ix-ease"
-  ]
+  ],
+  "description": "A theme choice inside settings rather than a header text button.",
+  "when_to_use": "Use it on marketing or content surfaces where chrome must stay quiet.",
+  "avoid_when": "Do not use it when operators switch themes often; use the header icon instead."
 }

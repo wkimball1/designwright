@@ -59,5 +59,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "A quiet, dismissible checklist toward first value.",
+  "when_to_use": "Use it when a new workspace needs three to five guided steps.",
+  "avoid_when": "Do not use a modal tour or pop-up walkthrough in its place."
 }

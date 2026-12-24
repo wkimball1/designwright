@@ -60,5 +60,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "Click-to-edit values with Enter to commit, Escape to revert, and quiet Saving, Saved, or Retry status.",
+  "when_to_use": "Use it when a field can be corrected in place.",
+  "avoid_when": "Do not use it for a multi-field form or a blocking review."
 }

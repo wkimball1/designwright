@@ -14,6 +14,7 @@
       "surface-raised": "#ffffff",
       "surface-sunken": "#ecece8",
       "line": "#8a8a84",
+      "line-subtle": "#cfcfcb",
       "ink": "#111110",
       "ink-secondary": "#3a3a36",
       "ink-tertiary": "#555550",
@@ -33,6 +34,7 @@
       "surface-raised": "#1c1c1a",
       "surface-sunken": "#0b0b0a",
       "line": "#6f6f68",
+      "line-subtle": "#32322f",
       "ink": "#f5f5f2",
       "ink-secondary": "#c8c8c0",
       "ink-tertiary": "#9c9c94",
@@ -144,5 +146,8 @@
       "duration": "200ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "Bold Marketing is a launch kit: high-contrast ink, burnt-orange accent, large display type, and sparse layout. Theme switching lives in settings.",
+  "when_to_use": "Use it for landing pages, product launches, and other persuade surfaces.",
+  "avoid_when": "Do not use it for dashboards, data tables, or any operate surface that needs compact chrome."
 }

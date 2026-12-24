@@ -9,7 +9,7 @@ Ten pass/fail outcomes. A surface that fails any invariant is not done. Project 
 5. **WCAG AA contrast.** Body text is at least 4.5:1 against its background; large text and UI chrome are at least 3:1. Both light and dark themes are checked. `accent_text` is at least 4.5:1 on page, panel, and raised surfaces; `on_accent` is at least 4.5:1 on `accent_fill`.
 6. **Keyboard navigation.** Every interactive control is reachable and operable from the keyboard, with a visible focus ring. A pointer-only control fails.
 7. **No horizontal overflow.** At 390px, 1440px, and 2560px the page does not scroll sideways. Clipped or overlapping text at those widths fails. On a 2560px desktop, unrestrained prose wider than 90ch fails unless the surface is an intentional side-by-side evidence layout with capped text columns.
-8. **Visual hierarchy.** One primary action, one display heading, and a readable scan order. Competing headlines or equal-weight actions fail.
+8. **Visual hierarchy.** One primary action, one display heading, and a readable scan order. Competing headlines or equal-weight actions fail. Structural dividers use `--line-subtle` or tonal layering. Interactive control outlines use `--line`. A bare global `button` selector never carries a box border.
 9. **Anti-AI-slop.** No unprompted cream or beige paper background with a serif headline, and no generic purple-gradient SaaS blobs. A brief that demands either look must say so in the project record.
 10. **Named controls.** Every control has an accessible name. Icon-only buttons use `aria-label`. An unnamed icon fails.
 

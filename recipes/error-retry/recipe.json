@@ -31,5 +31,8 @@
     "--ix-space",
     "--ix-duration",
     "--ix-ease"
-  ]
+  ],
+  "description": "A named load or save failure with a retry control.",
+  "when_to_use": "Use it when a fetch, save, or export failed and the person can try again.",
+  "avoid_when": "Do not use it for a validation error that belongs next to a field."
 }

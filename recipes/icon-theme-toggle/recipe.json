@@ -32,5 +32,8 @@
     "--ix-duration",
     "--ix-ease"
   ],
-  "component": "component.tsx"
+  "component": "component.tsx",
+  "description": "A small sun/moon icon that switches light and dark themes.",
+  "when_to_use": "Use it when theme switching must stay in the header chrome.",
+  "avoid_when": "Do not use a text button labeled Dark mode. If theme is rare, put it in settings."
 }

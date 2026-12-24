@@ -30,5 +30,8 @@
     "--ix-space",
     "--ix-duration",
     "--ix-ease"
-  ]
+  ],
+  "description": "A first-run empty collection with the next action named.",
+  "when_to_use": "Use it when there are no records yet.",
+  "avoid_when": "Do not use it when filters hid every row; use filter-chip recovery instead."
 }

@@ -29,5 +29,8 @@
     "--ix-space",
     "--ix-duration",
     "--ix-ease"
-  ]
+  ],
+  "description": "Placeholder rows that match the final layout while data loads.",
+  "when_to_use": "Use it when the result shape is known before the data arrives.",
+  "avoid_when": "Do not use it for a button action that finishes in under 300ms."
 }

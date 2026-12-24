@@ -60,5 +60,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "A side-by-side or unified comparison of two profiles, records, or files, with field-level differences and a review flag.",
+  "when_to_use": "Use it when a person must judge mismatched business fields.",
+  "avoid_when": "Do not use it for a source-code patch review; use the code diff viewer instead."
 }

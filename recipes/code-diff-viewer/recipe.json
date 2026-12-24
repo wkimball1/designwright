@@ -60,5 +60,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "A split or unified code comparison with line numbers, gutters, token highlights, and collapsible unchanged context.",
+  "when_to_use": "Use it when a reviewer needs a realistic multi-hunk source diff.",
+  "avoid_when": "Do not use it for business-field records; use profile and record compare instead."
 }

@@ -59,5 +59,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "An optimistic update with a timed Undo snackbar and no upfront modal.",
+  "when_to_use": "Use it when archive or status changes can be reversed for a short window.",
+  "avoid_when": "Do not use it for an irreversible delete; use blast-radius confirmation instead."
 }

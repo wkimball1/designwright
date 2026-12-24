@@ -17,7 +17,7 @@
     "contentMaxWidth": "1600px",
     "proseMaxCh": 75,
     "allowFullWidthSplit": false,
-    "notes": "Dashboards and converters cap content at 1280-1600px and center it on a 2560px monitor."
+    "notes": "Dashboards and record-conversion tools cap content at 1280-1600px and center it on a wide 2560px desktop viewport."
   },
-  "notes": "Dashboards, converters, admin tools, and analytics consoles. Offline coded recipes are required when screenshot or network access is blocked. Use dark-technical when the job is a developer, SEO, or analytics console. Use operational-workbench when a person must approve evidence."
+  "notes": "Dashboards, record-conversion tools, admin tools, and analytics consoles. Offline coded recipes are required when screenshot or network access is blocked. Use dark-technical when the job is a developer, SEO, or analytics console. Use operational-workbench when a person must approve evidence."
 }

@@ -32,5 +32,8 @@
     "--ix-space",
     "--ix-duration",
     "--ix-ease"
-  ]
+  ],
+  "description": "An export control with loading, success, and a named failure plus retry.",
+  "when_to_use": "Use it when the person needs a file of the current result set.",
+  "avoid_when": "Do not use it for a live view that should stay in the app."
 }

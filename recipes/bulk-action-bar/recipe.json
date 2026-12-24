@@ -59,5 +59,8 @@
       "duration": "120ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "A contextual bar that appears only after rows are selected.",
+  "when_to_use": "Use it when archive, export, or delete apply to the current selection.",
+  "avoid_when": "Do not use it when only one row can be acted on at a time."
 }

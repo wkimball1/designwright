@@ -2,6 +2,13 @@
 
 Use domain-native words. Never ship lorem ipsum.
 
+## Chrome and controls
+
+- Never apply a box border to a bare global `button` selector.
+- Action buttons use `.btn`, `.btn-primary`, and `.btn-secondary`.
+- Sidebar links, sortable table headers, clickable cell IDs, inline edit values, and mobile sheet touch rows stay borderless.
+- Structural hairlines (cards, table rows, sidebar edges, section dividers, sheet rows) use `--line-subtle`. Interactive control outlines (inputs, selects, focusable control borders) use `--line`.
+
 - Empty: "No conversions yet. Drop a CSV to start." not "Nothing here."
 - Loading: "Checking 128 rows…" not a lone spinner.
 - Error: "Export failed because the file is locked. Retry." not "Something went wrong."

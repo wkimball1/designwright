@@ -33,5 +33,8 @@
     "--ix-duration",
     "--ix-ease"
   ],
-  "component": "component.tsx"
+  "component": "component.tsx",
+  "description": "A blocking modal for a short decision or form.",
+  "when_to_use": "Use it when the workspace must pause until the person finishes or cancels.",
+  "avoid_when": "Do not use it when the list behind the dialog must stay usable; use a side drawer instead."
 }
