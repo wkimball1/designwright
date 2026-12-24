@@ -46,7 +46,7 @@ The validator checks the manifest values, the exact ten skills, and the delibera
 Install a reviewed, immutable Git commit as a disabled portable plugin. Read the package back with Plugin Doctor before enabling it:
 
 ```text
-hermes plugins install wkimball1/designwright --ref <reviewed-commit> --no-enable
+hermes plugins install <repository-url> --ref <reviewed-commit> --no-enable
 hermes plugins doctor --ci <installed-package-directory>
 hermes plugins enable designwright
 ```
@@ -68,7 +68,7 @@ See `skills/designwright-direction/references/comparative-reference-intake.md` f
 
 ## Designwright and Design Studio are separate
 
-This repository is the reusable design-intelligence package. `wkimball1/Design-studio` is a separate product and future editable renderer/environment. Designwright does not control it, modify it, or ship its source, prompts, UI, or assets. Software Factory governance remains the authority for project orchestration, approvals, QA, merge, release, deployment, credentials, and spend.
+This repository is the reusable design-intelligence package. A separate product repository may later provide an editable renderer or environment. Designwright does not control it, modify it, or ship its source, prompts, UI, or assets. Software Factory governance remains the authority for project orchestration, approvals, QA, merge, release, deployment, credentials, and spend.
 
 ## Evidence-first operating model
 

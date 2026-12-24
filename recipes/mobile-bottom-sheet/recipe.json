@@ -1,0 +1,65 @@
+{
+  "id": "mobile-bottom-sheet",
+  "title": "Mobile bottom sheet",
+  "offline": true,
+  "entry": "index.html",
+  "level": "L1",
+  "invariants": [
+    "overlay-dismissal",
+    "focus-return",
+    "keyboard-navigation",
+    "named-controls"
+  ],
+  "states": [
+    "closed",
+    "open"
+  ],
+  "demoStates": [
+    "ready",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "prefersReducedMotion": true,
+  "cssVars": [
+    "--ix-accent",
+    "--ix-bg",
+    "--ix-fg",
+    "--ix-muted",
+    "--ix-danger",
+    "--ix-ok",
+    "--ix-radius",
+    "--ix-space",
+    "--ix-duration",
+    "--ix-ease"
+  ],
+  "carbon_index_tokens": {
+    "light": {
+      "accent": "#0b57d0",
+      "bg": "#f3f5f7",
+      "fg": "#12161c",
+      "muted": "#3a4554",
+      "danger": "#b42318",
+      "success": "#0b6b38",
+      "radius": "4px",
+      "space": "12px",
+      "duration": "120ms",
+      "ease": "ease-out"
+    },
+    "dark": {
+      "accent": "#7eb0ff",
+      "bg": "#10151c",
+      "fg": "#e8eef6",
+      "muted": "#b7c2d0",
+      "danger": "#ff8a80",
+      "success": "#5dcea0",
+      "radius": "4px",
+      "space": "12px",
+      "duration": "120ms",
+      "ease": "ease-out"
+    }
+  },
+  "description": "A phone-width sheet in the thumb zone, with a drag handle and full-width touch rows.",
+  "when_to_use": "Use it for a short picker or action list at 390px.",
+  "avoid_when": "Do not use cramped side-by-side bordered buttons, and do not use it for a long editor."
+}

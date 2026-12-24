@@ -1,0 +1,67 @@
+{
+  "id": "record-file-compare",
+  "title": "Profile, file, and record compare",
+  "offline": true,
+  "entry": "index.html",
+  "level": "L2",
+  "invariants": [
+    "visual-hierarchy",
+    "keyboard-navigation",
+    "raw-evidence",
+    "named-controls"
+  ],
+  "states": [
+    "split",
+    "unified",
+    "diffs-only",
+    "flagged"
+  ],
+  "demoStates": [
+    "ready",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "prefersReducedMotion": true,
+  "cssVars": [
+    "--ix-accent",
+    "--ix-bg",
+    "--ix-fg",
+    "--ix-muted",
+    "--ix-danger",
+    "--ix-ok",
+    "--ix-radius",
+    "--ix-space",
+    "--ix-duration",
+    "--ix-ease"
+  ],
+  "carbon_index_tokens": {
+    "light": {
+      "accent": "#f05a14",
+      "bg": "#ffffff",
+      "fg": "#0c0d10",
+      "muted": "#434751",
+      "danger": "#b23a00",
+      "success": "#5a5f6b",
+      "radius": "10px",
+      "space": "10px",
+      "duration": "120ms",
+      "ease": "ease-out"
+    },
+    "dark": {
+      "accent": "#ff6f33",
+      "bg": "#0a0b0e",
+      "fg": "#f3f4f6",
+      "muted": "#bcc1cc",
+      "danger": "#ff8450",
+      "success": "#979dab",
+      "radius": "10px",
+      "space": "10px",
+      "duration": "120ms",
+      "ease": "ease-out"
+    }
+  },
+  "description": "A side-by-side or unified comparison of two profiles, records, or files, with field-level differences and a review flag.",
+  "when_to_use": "Use it when a person must judge mismatched business fields.",
+  "avoid_when": "Do not use it for a source-code patch review; use the code diff viewer instead."
+}

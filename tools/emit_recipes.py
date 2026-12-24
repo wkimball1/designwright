@@ -76,6 +76,86 @@ RECIPES = [
         "states": ["ready", "loading", "empty", "error"],
         "level": "L2",
     },
+    {
+        "slug": "bulk-action-bar",
+        "title": "Contextual bulk-action bar",
+        "invariants": ["action-feedback", "keyboard-navigation", "named-controls", "visual-hierarchy"],
+        "states": ["idle", "selected", "all-selected"],
+        "handcrafted": True,
+    },
+    {
+        "slug": "undo-snackbar",
+        "title": "Reversible undo snackbar",
+        "invariants": ["action-feedback", "keyboard-navigation", "named-controls"],
+        "states": ["ready", "archived", "undone", "expired"],
+        "handcrafted": True,
+    },
+    {
+        "slug": "command-palette",
+        "title": "Command palette",
+        "invariants": ["keyboard-navigation", "named-controls", "focus-return", "overlay-dismissal"],
+        "states": ["closed", "open", "filtered", "empty"],
+        "handcrafted": True,
+    },
+    {
+        "slug": "mobile-bottom-sheet",
+        "title": "Mobile bottom sheet",
+        "invariants": ["overlay-dismissal", "focus-return", "keyboard-navigation", "named-controls"],
+        "states": ["closed", "open"],
+        "handcrafted": True,
+    },
+    {
+        "slug": "onboarding-checklist",
+        "title": "Progressive onboarding checklist",
+        "invariants": ["action-feedback", "keyboard-navigation", "named-controls", "visual-hierarchy"],
+        "states": ["in-progress", "complete", "dismissed"],
+        "handcrafted": True,
+    },
+    {
+        "slug": "filter-chips-recovery",
+        "title": "Active filter chips and zero-results recovery",
+        "invariants": ["action-feedback", "keyboard-navigation", "named-controls"],
+        "states": ["filtered", "zero-results", "cleared"],
+        "handcrafted": True,
+    },
+    {
+        "slug": "destructive-confirm",
+        "title": "Blast-radius destructive confirm",
+        "invariants": ["overlay-dismissal", "focus-return", "keyboard-navigation", "named-controls"],
+        "states": ["closed", "confirm", "typed-confirm", "cancelled"],
+        "handcrafted": True,
+    },
+    {
+        "slug": "inline-edit-autosave",
+        "title": "Inline edit and quiet auto-save",
+        "invariants": ["action-feedback", "keyboard-navigation", "named-controls"],
+        "states": ["read", "editing", "saving", "saved", "error"],
+        "handcrafted": True,
+    },
+    {
+        "slug": "data-table-workbench",
+        "title": "Operational data table",
+        "invariants": ["keyboard-navigation", "named-controls", "visual-hierarchy"],
+        "states": ["ready", "sorted", "selected", "compact", "comfortable"],
+        "level": "L2",
+        "handcrafted": True,
+    },
+    {
+        "slug": "record-file-compare",
+        "title": "Profile, file, and record compare",
+        "invariants": ["visual-hierarchy", "keyboard-navigation", "named-controls"],
+        "states": ["split", "unified", "diffs-only", "flagged"],
+        "level": "L2",
+        "handcrafted": True,
+    },
+    {
+        "slug": "code-diff-viewer",
+        "title": "Code comparison diff viewer",
+        "invariants": ["visual-hierarchy", "keyboard-navigation", "named-controls"],
+        "states": ["split", "unified", "collapsed", "expanded"],
+        "level": "L2",
+        "handcrafted": True,
+    },
 ]
 
 SHELL = """<!DOCTYPE html>
@@ -369,6 +449,15 @@ def main() -> None:
     for recipe in RECIPES:
         dest = ROOT / "recipes" / recipe["slug"]
         dest.mkdir(parents=True, exist_ok=True)
+        if recipe.get("handcrafted"):
+            index.append({
+                "id": recipe["slug"],
+                "title": recipe["title"],
+                "path": f"recipes/{recipe['slug']}/",
+                "level": recipe.get("level", "L1"),
+            })
+            print(f"kept {dest}")
+            continue
         body, script = BODIES[recipe["slug"]]
         (dest / "index.html").write_text(
             SHELL.format(

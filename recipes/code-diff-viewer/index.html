@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code comparison diff viewer recipe</title>
+  <style>
+    :root, [data-theme="light"] {
+      --surface: #f3f5f7; --surface-raised: #ffffff; --surface-sunken: #e6ebf0;
+      --ink: #12161c; --ink-secondary: #3a4554; --ink-tertiary: #546070;
+      --accent: #0b57d0; --accent-ink: #ffffff; --accent-wash: #e7f0ff;
+      --line: #7d8b9a;
+      --line-subtle: #c7ced5; --danger: #b42318; --success: #0b6b38; --warning: #8a4b00;
+      --ix-accent: #0b57d0; --ix-bg: #f3f5f7; --ix-fg: #12161c; --ix-muted: #3a4554;
+      --ix-danger: #b42318; --ix-ok: #0b6b38; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
+    }
+    [data-theme="dark"] {
+      --surface: #10151c; --surface-raised: #1a212b; --surface-sunken: #0b0e13;
+      --ink: #e8eef6; --ink-secondary: #b7c2d0; --ink-tertiary: #93a0b0;
+      --accent: #7eb0ff; --accent-ink: #071018; --accent-wash: #152033;
+      --line: #6b7c90;
+      --line-subtle: #2b343f; --danger: #ff8a80; --success: #5dcea0; --warning: #f0c14d;
+      --ix-accent: #7eb0ff; --ix-bg: #10151c; --ix-fg: #e8eef6; --ix-muted: #b7c2d0;
+      --ix-danger: #ff8a80; --ix-ok: #5dcea0; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
+    }
+    * { box-sizing: border-box; }
+    html[data-theme="light"] { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+    html, body { margin: 0; }
+    body {
+      font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+      background: var(--ix-bg); color: var(--ix-fg);
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 96px; }
+    main.wide { max-width: 1200px; }
+    h1 { font-size: 20px; margin: 0; }
+    h2 { font-size: 16px; margin: 0 0 8px; }
+    p { max-width: 75ch; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .muted { color: var(--ink-secondary); }
+    .error { color: var(--danger); }
+    .ok { color: var(--success); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, input, select { min-height: 44px; }
+    button {
+      padding: 0 12px; border: 0; background: transparent;
+      color: var(--ink); border-radius: var(--ix-radius); cursor: pointer;
+    }
+    .btn-primary, button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    [data-theme="dark"] button.danger { color: #1a0a0a; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+    [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .icon-btn { width: 44px; min-width: 44px; padding: 0; display: inline-grid; place-items: center; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .card { background: var(--surface-raised); border: 1px solid var(--line-subtle); border-radius: 6px; padding: 12px; }
+    .backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); z-index: 20; }
+    .kbd {
+      display: inline-block; min-width: 1.6em; padding: 1px 6px; border: 1px solid var(--line);
+      border-bottom-width: 2px; border-radius: 4px; font: 12px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+      background: var(--surface-sunken); color: var(--ink);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-subtle); }
+    th { font-size: 12px; letter-spacing: 0.02em; color: var(--ink-secondary); }
+    .num { text-align: right; font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
+    label.hit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    
+    
+    button { border: 0; background: transparent; }
+    .btn, .btn-secondary { background: var(--surface-sunken); }
+    .icon-btn { background: var(--surface-sunken); }
+    .filehead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .stat-pill { display: inline-flex; gap: 8px; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--surface-sunken); font: 12px/1.4 "IBM Plex Mono", ui-monospace, monospace; }
+    .stat-pill .plus { color: var(--success); }
+    .stat-pill .minus { color: var(--danger); }
+    .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--surface-sunken); gap: 2px; }
+    .seg button { min-height: 36px; background: transparent; }
+    .seg button[aria-pressed="true"] { background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle); }
+    .diff { overflow: auto; border-radius: 8px; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle); font: 13px/1.45 "IBM Plex Mono", ui-monospace, monospace; }
+    .diff-row { display: grid; grid-template-columns: 40px 18px minmax(0, 1fr); min-height: 24px; }
+    .diff-row span:last-child { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+    .split-line { display: grid; grid-template-columns: 1fr 1fr; }
+    .split-line > div { min-width: 0; overflow: hidden; }
+    .split-line > div + div { box-shadow: inset 1px 0 0 var(--line-subtle); }
+    .ln { text-align: right; padding: 0 8px; color: var(--ink-secondary); }
+    .gutter { text-align: center; color: var(--ink-secondary); }
+    .add { background: color-mix(in srgb, var(--success) 16%, var(--surface-raised)); }
+    .del { background: color-mix(in srgb, var(--danger) 16%, var(--surface-raised)); }
+    .tok { background: color-mix(in srgb, var(--accent) 28%, transparent); border-radius: 2px; }
+    .hunk { width: 100%; min-height: 44px; border: 0; border-radius: 0; background: var(--surface-sunken); text-align: left; padding: 0 12px; color: var(--ink-secondary); }
+    @media (max-width: 700px) { .seg button { min-height: 44px; } }
+    
+  </style>
+</head>
+<body>
+  <main class="wide">
+    <div class="top">
+      <h1>Code comparison diff viewer</h1>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to dark theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 10 4.8 4.8 0 0 1 10.5 2.2z" fill="currentColor"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" hidden><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13" stroke="currentColor"/></svg>
+      </button>
+    </div>
+    
+    <p class="muted">Split or unified view, old and new line numbers, addition and deletion gutters, and collapsed unchanged context.</p>
+    <div class="filehead">
+      <div class="row">
+        <strong>column-map.ts</strong>
+        <span class="stat-pill" id="diff-pill"><span class="plus">+5</span><span class="minus">−2</span></span>
+      </div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="Diff layout">
+          <button type="button" id="view-split" aria-pressed="true">Split</button>
+          <button type="button" id="view-unified" aria-pressed="false">Unified</button>
+        </div>
+        <button class="btn btn-secondary" type="button" id="copy-diff">Copy diff</button>
+      </div>
+    </div>
+    <div class="diff split" id="diff" data-layout="split" data-wide-evidence></div>
+    <p id="copy-status" class="muted" role="status"></p>
+    
+  </main>
+  <script>
+    const root = document.documentElement;
+    function setTheme(next) {
+      root.dataset.theme = next;
+      const btn = document.querySelector("[data-theme-toggle]");
+      if (!btn) return;
+      btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      btn.querySelector(".icon-moon").hidden = next === "dark";
+      btn.querySelector(".icon-sun").hidden = next !== "dark";
+    }
+    document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    });
+    
+    const HUNKS = [
+      { lines: [
+        { t: "ctx", o: 1, n: 1, text: "export function mapColumns(row) {" },
+        { t: "ctx", o: 2, n: 2, text: "  const vendor = String(row.vendor || \"\").trim();" },
+        { t: "del", o: 3, n: "", text: "  const tax = row.tax || \"TX-STD\";" },
+        { t: "add", o: "", n: 3, text: "  const tax = row.taxCode || \"TX-STD\";", tok: "taxCode" },
+        { t: "ctx", o: 4, n: 4, text: "  const amount = Number(row.amount);" },
+        { t: "ctx", o: 5, n: 5, text: "  if (!vendor) throw new Error(\"vendor\");" },
+        { t: "add", o: "", n: 6, text: "  if (!Number.isFinite(amount)) throw new Error(\"amount\");", tok: "isFinite" },
+        { t: "ctx", o: 6, n: 7, text: "  const warehouse = row.warehouse || \"DAL-2\";" },
+        { t: "ctx", o: 7, n: 8, text: "  const terms = row.terms || \"NET30\";" }
+      ]},
+      { skip: 18, lines: [
+        { t: "ctx", o: 8, n: 9, text: "  const region = row.region || \"SOUTH\";" },
+        { t: "ctx", o: 9, n: 10, text: "  const currency = row.currency || \"USD\";" },
+        { t: "ctx", o: 10, n: 11, text: "  const postedAt = row.postedAt || null;" },
+        { t: "ctx", o: 11, n: 12, text: "  if (amount < 0) throw new Error(\"amount\");" },
+        { t: "ctx", o: 12, n: 13, text: "  const owner = String(row.owner || \"\").trim();" },
+        { t: "ctx", o: 13, n: 14, text: "  const invoice = String(row.invoice || \"\").trim();" },
+        { t: "ctx", o: 14, n: 15, text: "  if (!invoice) throw new Error(\"invoice\");" },
+        { t: "ctx", o: 15, n: 16, text: "  const status = row.status || \"waiting\";" },
+        { t: "ctx", o: 16, n: 17, text: "  const age = Number(row.age || 0);" },
+        { t: "ctx", o: 17, n: 18, text: "  const note = String(row.note || \"\").trim();" },
+        { t: "ctx", o: 18, n: 19, text: "  const batch = row.batch || \"NW-MAR\";" },
+        { t: "ctx", o: 19, n: 20, text: "  const source = row.source || \"csv\";" },
+        { t: "ctx", o: 20, n: 21, text: "  const mapped = true;" },
+        { t: "ctx", o: 21, n: 22, text: "  const locked = Boolean(row.locked);" },
+        { t: "ctx", o: 22, n: 23, text: "  if (locked) throw new Error(\"locked\");" },
+        { t: "ctx", o: 23, n: 24, text: "  const hash = invoice + \":\" + vendor;" },
+        { t: "ctx", o: 24, n: 25, text: "  const ready = status === \"ready\";" },
+        { t: "ctx", o: 25, n: 26, text: "  void ready;" }
+      ]},
+      { lines: [
+        { t: "ctx", o: 26, n: 27, text: "  return {" },
+        { t: "ctx", o: 27, n: 28, text: "    vendor," },
+        { t: "ctx", o: 28, n: 29, text: "    tax," },
+        { t: "ctx", o: 29, n: 30, text: "    amount," },
+        { t: "del", o: 30, n: "", text: "    warehouse" },
+        { t: "add", o: "", n: 31, text: "    warehouse,", tok: "warehouse" },
+        { t: "add", o: "", n: 32, text: "    terms,", tok: "terms" },
+        { t: "add", o: "", n: 33, text: "    posted: true", tok: "posted" },
+        { t: "ctx", o: 31, n: 34, text: "  };" },
+        { t: "ctx", o: 32, n: 35, text: "}" }
+      ]}
+    ];
+    const diff = document.getElementById("diff");
+    let expanded = false;
+    let mode = window.matchMedia("(max-width: 700px)").matches ? "unified" : "split";
+    function paint(text, tok) {
+      const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      return tok ? safe.replace(tok, '<span class="tok">' + tok + "</span>") : safe;
+    }
+    function cell(line, side) {
+      if (mode === "split" && ((side === "old" && line.t === "add") || (side === "new" && line.t === "del"))) {
+        return '<div class="diff-row"><span class="ln"></span><span class="gutter"></span><span></span></div>';
+      }
+      const cls = line.t === "add" ? "add" : line.t === "del" ? "del" : "";
+      const mark = line.t === "add" ? "+" : line.t === "del" ? "−" : " ";
+      const num = side === "old" ? line.o : line.n;
+      return '<div class="diff-row ' + cls + '"><span class="ln">' + num + '</span><span class="gutter">' + mark + "</span><span>" + paint(line.text, line.tok) + "</span></div>";
+    }
+    function renderLines(lines) {
+      if (mode === "unified") return lines.map((line) => cell(line, line.t === "del" ? "old" : "new")).join("");
+      return lines.map((line) => '<div class="split-line"><div>' + cell(line, "old") + "</div><div>" + cell(line, "new") + "</div></div>").join("");
+    }
+    function render() {
+      diff.className = "diff " + mode;
+      diff.innerHTML = HUNKS.map((hunk) => {
+        if (hunk.skip && !expanded) return '<button class="hunk" type="button" id="expand-hunk">Expand ' + hunk.skip + " unchanged lines</button>";
+        if (hunk.skip && expanded) return '<button class="hunk" type="button" id="expand-hunk">Collapse ' + hunk.skip + " unchanged lines</button>" + renderLines(hunk.lines);
+        return renderLines(hunk.lines);
+      }).join("");
+      document.getElementById("expand-hunk")?.addEventListener("click", () => { expanded = !expanded; render(); });
+    }
+    document.getElementById("view-split").addEventListener("click", () => {
+      mode = "split";
+      document.getElementById("view-split").setAttribute("aria-pressed", "true");
+      document.getElementById("view-unified").setAttribute("aria-pressed", "false");
+      render();
+    });
+    document.getElementById("view-unified").addEventListener("click", () => {
+      mode = "unified";
+      document.getElementById("view-split").setAttribute("aria-pressed", "false");
+      document.getElementById("view-unified").setAttribute("aria-pressed", "true");
+      render();
+    });
+    document.getElementById("copy-diff").addEventListener("click", async () => {
+      const text = HUNKS.flatMap((hunk) => hunk.lines).map((l) => (l.t === "add" ? "+" : l.t === "del" ? "-" : " ") + l.text).join("\n");
+      try { await navigator.clipboard.writeText(text); document.getElementById("copy-status").textContent = "Copied column-map.ts diff."; }
+      catch { document.getElementById("copy-status").textContent = "Copy failed because the clipboard is blocked. Select the diff instead."; }
+    });
+    document.getElementById("view-split").setAttribute("aria-pressed", mode === "split" ? "true" : "false");
+    document.getElementById("view-unified").setAttribute("aria-pressed", mode === "unified" ? "true" : "false");
+    render();
+    
+  </script>
+</body>
+</html>

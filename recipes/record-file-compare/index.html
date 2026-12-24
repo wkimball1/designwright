@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile, file, and record compare recipe</title>
+  <style>
+    :root, [data-theme="light"] {
+      --surface: #ffffff; --surface-raised: #f2f3f6; --surface-sunken: #e5e7ec;
+      --ink: #0c0d10; --ink-secondary: #434751; --ink-tertiary: #5a5f6b;
+      --accent: #f05a14; --accent-ink: #160800; --accent-wash: #ffeadf;
+      --line: #6c717e;
+      --line-subtle: #d4d6da; --danger: #b23a00; --success: #5a5f6b; --warning: #b23a00;
+      --ix-accent: #f05a14; --ix-bg: #ffffff; --ix-fg: #0c0d10; --ix-muted: #434751;
+      --ix-danger: #b23a00; --ix-ok: #5a5f6b; --ix-radius: 10px; --ix-space: 10px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
+    }
+    [data-theme="dark"] {
+      --surface: #0a0b0e; --surface-raised: #1e2129; --surface-sunken: #14161b;
+      --ink: #f3f4f6; --ink-secondary: #bcc1cc; --ink-tertiary: #979dab;
+      --accent: #ff6f33; --accent-ink: #160800; --accent-wash: #2b1509;
+      --line: #7e8493;
+      --line-subtle: #2c2e35; --danger: #ff8450; --success: #979dab; --warning: #ff8450;
+      --ix-accent: #ff6f33; --ix-bg: #0a0b0e; --ix-fg: #f3f4f6; --ix-muted: #bcc1cc;
+      --ix-danger: #ff8450; --ix-ok: #979dab; --ix-radius: 10px; --ix-space: 10px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
+    }
+    * { box-sizing: border-box; }
+    html[data-theme="light"] { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+    html, body { margin: 0; }
+    body {
+      font: 14px/1.45 "Hanken Grotesk", system-ui, sans-serif;
+      background: var(--ix-bg); color: var(--ix-fg);
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 96px; }
+    main.wide { max-width: 1200px; }
+    h1 { font-size: 20px; margin: 0; }
+    h2 { font-size: 16px; margin: 0 0 8px; }
+    p { max-width: 75ch; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .muted { color: var(--ink-secondary); }
+    .error { color: var(--danger); }
+    .ok { color: var(--success); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, input, select { min-height: 44px; }
+    button {
+      padding: 0 12px; border: 0; background: transparent;
+      color: var(--ink); border-radius: var(--ix-radius); cursor: pointer;
+    }
+    .btn-primary, button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    [data-theme="dark"] button.danger { color: #1a0a0a; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+    [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .icon-btn { width: 44px; min-width: 44px; padding: 0; display: inline-grid; place-items: center; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .card { background: var(--surface-raised); border: 1px solid var(--line-subtle); border-radius: 6px; padding: 12px; }
+    .backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); z-index: 20; }
+    .kbd {
+      display: inline-block; min-width: 1.6em; padding: 1px 6px; border: 1px solid var(--line);
+      border-bottom-width: 2px; border-radius: 4px; font: 12px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+      background: var(--surface-sunken); color: var(--ink);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-subtle); }
+    th { font-size: 12px; letter-spacing: 0.02em; color: var(--ink-secondary); }
+    .num { text-align: right; font-family: "Google Sans Code", "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
+    label.hit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    
+    
+    button { border: 0; background: transparent; }
+    .btn, .btn-secondary { background: var(--surface-sunken); }
+    button.primary { background: var(--accent); color: var(--accent-ink); }
+    .icon-btn { background: var(--surface-sunken); }
+    .card { border: 0; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle); }
+    .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--surface-sunken); gap: 2px; }
+    .seg button { min-height: 36px; background: transparent; }
+    .seg button[aria-pressed="true"] { background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle); }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .compare-grid[data-mode="unified"] { grid-template-columns: 1fr; }
+    .field { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px; padding: 10px 8px; border-bottom: 1px solid var(--line-subtle);
+      font-family: "Google Sans Code", "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
+    .field strong { font-family: "Hanken Grotesk", system-ui, sans-serif; }
+    .field.changed, .field.added, .field.removed { background: var(--surface-sunken); }
+    .field.needs-review { background: var(--accent-wash); box-shadow: inset 3px 0 0 var(--accent); }
+    .counters { display: flex; flex-wrap: wrap; gap: 12px; color: var(--ink-secondary); font-variant-numeric: tabular-nums slashed-zero; }
+    @media (max-width: 800px) { .seg button { min-height: 44px; } }
+    @media (max-width: 800px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .field { grid-template-columns: 1fr; }
+    }
+    
+  </style>
+</head>
+<body>
+  <main class="wide">
+    <div class="top">
+      <h1>Profile, file, and record compare</h1>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to light theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M10.5 2.2A6 6 0 1 0 13.8 10 4.8 4.8 0 0 1 10.5 2.2z" fill="currentColor"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13" stroke="currentColor"/></svg>
+      </button>
+    </div>
+    
+    <p class="muted">Compare two conversion profiles. Orange marks a field a person still has to judge. Raw values stay visible.</p>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Compare layout">
+        <button type="button" id="mode-split" aria-pressed="true">Side by side</button>
+        <button type="button" id="mode-unified" aria-pressed="false">Unified</button>
+      </div>
+      <label class="hit"><input type="checkbox" id="diffs-only"> Only show differences</label>
+      <button class="btn btn-primary primary" type="button" id="flag-review">Flag tax code for review</button>
+    </div>
+    <div class="counters" id="counters"></div>
+    <div class="compare-grid" id="compare" data-mode="split" data-layout="split" data-wide-evidence></div>
+    <p id="review-status" class="muted" role="status">Tax code still needs a person.</p>
+    
+  </main>
+  <script>
+    const root = document.documentElement;
+    function setTheme(next) {
+      root.dataset.theme = next;
+      const btn = document.querySelector("[data-theme-toggle]");
+      if (!btn) return;
+      btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      btn.querySelector(".icon-moon").hidden = next === "dark";
+      btn.querySelector(".icon-sun").hidden = next !== "dark";
+    }
+    document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    });
+    
+    const LEFT = { name: "Northwind March", tax: "TX-STD", vendor: "NW-TRADERS", currency: "USD", terms: "NET30", warehouse: "DAL-2" };
+    const RIGHT = { name: "Northwind March", tax: "TX-ZERO", vendor: "NW-TRADERS", currency: "USD", terms: "NET45", warehouse: "", region: "SOUTH" };
+    const KEYS = ["name", "tax", "vendor", "currency", "terms", "warehouse", "region"];
+    const compare = document.getElementById("compare");
+    const counters = document.getElementById("counters");
+    function kind(key) {
+      const a = LEFT[key], b = RIGHT[key];
+      if (a && !b) return "removed";
+      if (!a && b) return "added";
+      if (a !== b) return "changed";
+      return "matched";
+    }
+    function render() {
+      const diffsOnly = document.getElementById("diffs-only").checked;
+      const counts = { matched: 0, changed: 0, added: 0, removed: 0 };
+      KEYS.forEach((key) => { counts[kind(key)] += 1; });
+      counters.innerHTML = Object.entries(counts).map(([k, v]) => "<span>" + v + " " + k + "</span>").join("");
+      const rows = KEYS.filter((key) => !diffsOnly || kind(key) !== "matched").map((key) => {
+        const k = key === "tax" && kind(key) !== "matched" ? "needs-review" : kind(key);
+        return '<div class="field ' + k + '"><strong>' + key + "</strong><span>" + (LEFT[key] || "—") + "</span><span>" + (RIGHT[key] || "—") + "</span></div>";
+      }).join("");
+      if (compare.dataset.mode === "unified") {
+        compare.innerHTML = '<section class="card"><h2>Unified profile diff</h2>' + rows + "</section>";
+      } else {
+        compare.innerHTML = '<section class="card"><h2>Profile A · posted</h2>' + KEYS.map((key) => "<p><strong>" + key + "</strong> <span class=\"num\">" + (LEFT[key] || "—") + "</span></p>").join("") + '</section><section class="card"><h2>Profile B · incoming</h2>' + KEYS.map((key) => "<p><strong>" + key + "</strong> <span class=\"num\">" + (RIGHT[key] || "—") + "</span></p>").join("") + '</section><section class="card" style="grid-column:1/-1"><h2>Field comparison</h2>' + rows + "</section>";
+      }
+    }
+    document.getElementById("mode-split").addEventListener("click", () => {
+      compare.dataset.mode = "split";
+      document.getElementById("mode-split").setAttribute("aria-pressed", "true");
+      document.getElementById("mode-unified").setAttribute("aria-pressed", "false");
+      render();
+    });
+    document.getElementById("mode-unified").addEventListener("click", () => {
+      compare.dataset.mode = "unified";
+      document.getElementById("mode-split").setAttribute("aria-pressed", "false");
+      document.getElementById("mode-unified").setAttribute("aria-pressed", "true");
+      render();
+    });
+    document.getElementById("diffs-only").addEventListener("change", render);
+    document.getElementById("flag-review").addEventListener("click", () => {
+      document.getElementById("review-status").textContent = "Flagged tax code TX-STD → TX-ZERO for a person to confirm.";
+    });
+    render();
+    
+  </script>
+</body>
+</html>

@@ -37,7 +37,7 @@ still report visual verification as blocked.
    interaction completed (e.g., row sorted, filter applied, dialog open),
    and the empty state. Include the error state where one exists.
 3. **Capture the viewport matrix.** 390px (mobile), 768px (tablet), 1440px
-   (desktop), and 2560px (4K at 150% scaling) — each in light and dark mode
+   (desktop), and 2560px (wide desktop viewport) — each in light and dark mode
    where the product supports themes. On 2560px, forms, prose, and dashboards
    stay within the profile's content max-width; operational workbenches may
    use a full-width side-by-side evidence layout with capped text columns.
@@ -52,6 +52,19 @@ still report visual verification as blocked.
    render flat or fail to repaint on theme toggle, dead or misaligned
    controls, text-button theme toggles, and mobile layouts that squeeze
    instead of re-patterning. Check every invariant in `rules/invariants.md`.
+   Before opening a PR or marking UI work ready, complete this visual-craft
+   self-review on the rendered desktop and mobile screenshots:
+   - No border clutter or box-in-a-box chrome. Structural dividers use
+     `--line-subtle` or tonal layering, not heavy `--line` boxes around nav
+     or table chrome. Never put a box border on a bare global `button`
+     selector; action buttons use `.btn`, `.btn-primary`, and
+     `.btn-secondary`.
+   - Realistic sample data: multi-hunk diffs, realistic rows and records,
+     never 3-line stubs that only pass DOM checks.
+   - Native-feeling mobile touch ergonomics at 390px: full-width touch rows
+     in sheets, no cramped side-by-side bordered buttons.
+   - Purposeful accent restraint, including Signal Workbench orange only
+     where a person must judge, and an icon or settings-only theme toggle.
 6. **Score the UX rubric.** After invariants pass, score
    `rubrics/ux-rubric.md`. A rubric score never offsets an invariant fail.
 7. **Fix and re-shoot.** Batch all findings into one fix pass, then

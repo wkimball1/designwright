@@ -300,6 +300,7 @@ class V05AdditionsTests(unittest.TestCase):
                     "surface-raised": "#ffffff",
                     "surface-sunken": "#f4f4f4",
                     "line": "#777777",
+                    "line-subtle": "#e6e6e6",
                     "ink": "#777777",
                     "ink-secondary": "#777777",
                     "ink-tertiary": "#777777",
@@ -319,6 +320,7 @@ class V05AdditionsTests(unittest.TestCase):
                     "surface-raised": "#1a1a1a",
                     "surface-sunken": "#0a0a0a",
                     "line": "#888888",
+                    "line-subtle": "#2a2a2a",
                     "ink": "#eeeeee",
                     "ink-secondary": "#cccccc",
                     "ink-tertiary": "#aaaaaa",
@@ -348,6 +350,24 @@ class V05AdditionsTests(unittest.TestCase):
         theme["type"]["roles"]["display"]["stack"] = "Georgia, serif"
         errors = theme_validator.check_theme(theme, source="cream-serif")
         self.assertTrue(any("cream/beige" in error for error in errors))
+
+    def test_missing_line_subtle_fails(self) -> None:
+        kit = __import__("json").loads((ROOT / "kits" / "crisp-utility" / "kit.json").read_text(encoding="utf-8"))
+        del kit["color"]["light"]["line-subtle"]
+        errors = theme_validator.check_theme(kit, source="missing-subtle")
+        self.assertTrue(any("line-subtle" in error for error in errors))
+
+    def test_heavy_line_subtle_fails(self) -> None:
+        kit = __import__("json").loads((ROOT / "kits" / "crisp-utility" / "kit.json").read_text(encoding="utf-8"))
+        kit["color"]["light"]["line-subtle"] = kit["color"]["light"]["line"]
+        errors = theme_validator.check_theme(kit, source="heavy-subtle")
+        self.assertTrue(any("line-subtle" in error for error in errors))
+
+    def test_invisible_line_subtle_fails(self) -> None:
+        kit = __import__("json").loads((ROOT / "kits" / "crisp-utility" / "kit.json").read_text(encoding="utf-8"))
+        kit["color"]["light"]["line-subtle"] = kit["color"]["light"]["surface"]
+        errors = theme_validator.check_theme(kit, source="invisible-subtle")
+        self.assertTrue(any("line-subtle" in error for error in errors))
 
     def test_text_theme_toggle_fails(self) -> None:
         kit = __import__("json").loads((ROOT / "kits" / "crisp-utility" / "kit.json").read_text(encoding="utf-8"))

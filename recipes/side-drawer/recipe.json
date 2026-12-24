@@ -31,5 +31,8 @@
     "--ix-space",
     "--ix-duration",
     "--ix-ease"
-  ]
+  ],
+  "description": "A side panel that inspects or edits one record while the list stays visible.",
+  "when_to_use": "Use it for row inspection on a desktop workspace.",
+  "avoid_when": "Do not use it for a phone-width stack or a task that needs the full viewport."
 }

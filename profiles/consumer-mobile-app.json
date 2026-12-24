@@ -17,7 +17,7 @@
     "contentMaxWidth": "1280px",
     "proseMaxCh": 75,
     "allowFullWidthSplit": false,
-    "notes": "Even on a 2560px monitor, keep the consumer column centered and readable."
+    "notes": "Even on a wide 2560px desktop viewport, keep the consumer column centered and readable."
   },
   "notes": "Mobile-first consumer apps. Bottom navigation, 44px tap targets, and an icon theme toggle in the header or settings."
 }

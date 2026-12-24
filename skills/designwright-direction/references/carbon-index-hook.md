@@ -10,6 +10,6 @@ Use this only when both `DESIGN_LIBRARY_URL` and `AGENT_API_TOKEN` are set. If e
 
 Do not copy a reference look, logo, or signature. Inspiration is principle-level only.
 
-## Offline or at work
+## Offline
 
 Skip the network. Use `kits/` and `recipes/`. A missing URL, token, or failed request is not a blocker and must not raise.

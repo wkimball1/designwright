@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operational data table recipe</title>
+  <style>
+    :root, [data-theme="light"] {
+      --surface: #f3f5f7; --surface-raised: #ffffff; --surface-sunken: #e6ebf0;
+      --ink: #12161c; --ink-secondary: #3a4554; --ink-tertiary: #546070;
+      --accent: #0b57d0; --accent-ink: #ffffff; --accent-wash: #e7f0ff;
+      --line: #7d8b9a;
+      --line-subtle: #c7ced5; --danger: #b42318; --success: #0b6b38; --warning: #8a4b00;
+      --ix-accent: #0b57d0; --ix-bg: #f3f5f7; --ix-fg: #12161c; --ix-muted: #3a4554;
+      --ix-danger: #b42318; --ix-ok: #0b6b38; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
+    }
+    [data-theme="dark"] {
+      --surface: #10151c; --surface-raised: #1a212b; --surface-sunken: #0b0e13;
+      --ink: #e8eef6; --ink-secondary: #b7c2d0; --ink-tertiary: #93a0b0;
+      --accent: #7eb0ff; --accent-ink: #071018; --accent-wash: #152033;
+      --line: #6b7c90;
+      --line-subtle: #2b343f; --danger: #ff8a80; --success: #5dcea0; --warning: #f0c14d;
+      --ix-accent: #7eb0ff; --ix-bg: #10151c; --ix-fg: #e8eef6; --ix-muted: #b7c2d0;
+      --ix-danger: #ff8a80; --ix-ok: #5dcea0; --ix-radius: 4px; --ix-space: 12px;
+      --ix-duration: 120ms; --ix-ease: ease-out;
+    }
+    * { box-sizing: border-box; }
+    html[data-theme="light"] { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+    html, body { margin: 0; }
+    body {
+      font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+      background: var(--ix-bg); color: var(--ix-fg);
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 96px; }
+    main.wide { max-width: 1200px; }
+    h1 { font-size: 20px; margin: 0; }
+    h2 { font-size: 16px; margin: 0 0 8px; }
+    p { max-width: 75ch; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .muted { color: var(--ink-secondary); }
+    .error { color: var(--danger); }
+    .ok { color: var(--success); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, input, select { min-height: 44px; }
+    button {
+      padding: 0 12px; border: 0; background: transparent;
+      color: var(--ink); border-radius: var(--ix-radius); cursor: pointer;
+    }
+    .btn-primary, button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    [data-theme="dark"] button.danger { color: #1a0a0a; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+    [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .icon-btn { width: 44px; min-width: 44px; padding: 0; display: inline-grid; place-items: center; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .card { background: var(--surface-raised); border: 1px solid var(--line-subtle); border-radius: 6px; padding: 12px; }
+    .backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); z-index: 20; }
+    .kbd {
+      display: inline-block; min-width: 1.6em; padding: 1px 6px; border: 1px solid var(--line);
+      border-bottom-width: 2px; border-radius: 4px; font: 12px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+      background: var(--surface-sunken); color: var(--ink);
+    }
+    
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line-subtle); }
+    th { font-size: 12px; letter-spacing: 0.02em; color: var(--ink-secondary); }
+    .num { text-align: right; font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
+    label.hit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    button { border: 0; background: transparent; }
+    .btn, .btn-secondary { background: var(--surface-sunken); }
+    .icon-btn { background: var(--surface-sunken); }
+    .card { border: 0; box-shadow: 0 0 0 1px var(--line-subtle); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--surface-sunken); gap: 2px; }
+    .seg button { min-height: 36px; background: transparent; }
+    .seg button[aria-pressed="true"] { background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle); }
+    .table-wrap { overflow: auto; max-height: 420px; border-radius: 8px; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle); }
+    table.workbench { min-width: 760px; }
+    table.workbench th, table.workbench td { white-space: nowrap; }
+    table.workbench thead th { position: sticky; top: 0; background: var(--surface-sunken); z-index: 2; }
+    table.workbench .pin { position: sticky; left: 0; background: var(--surface-raised); z-index: 1; box-shadow: 8px 0 10px -8px rgb(0 0 0 / 0.22); }
+    table.workbench thead .pin { z-index: 3; background: var(--surface-sunken); }
+    table.workbench tbody tr:hover { background: var(--surface-sunken); }
+    table.workbench tbody tr.is-selected { background: var(--accent-wash); }
+    table.workbench tbody tr:hover .pin, table.workbench tbody tr.is-selected .pin { background: inherit; }
+    table.workbench.compact th, table.workbench.compact td { padding: 6px 10px; }
+    .sort, .id-btn { border: 0; background: transparent; padding: 0; min-height: 44px; color: inherit; }
+    .sort { font-weight: 650; }
+    .id-btn { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
+    .pill-status { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--surface-sunken); color: var(--ink-secondary); font-size: 12px; }
+    .cards { display: none; }
+    @media (max-width: 700px) {
+      .table-wrap { display: none; }
+      .cards { display: grid; gap: 8px; }
+      .seg button { min-height: 44px; }
+    }
+    
+  </style>
+</head>
+<body>
+  <main class="wide">
+    <div class="top">
+      <h1>Operational data table</h1>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to dark theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 10 4.8 4.8 0 0 1 10.5 2.2z" fill="currentColor"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" hidden><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13" stroke="currentColor"/></svg>
+      </button>
+    </div>
+    
+    <p class="muted">Sticky header, pinned invoice column, sortable headers, and a compact density toggle. On a phone the same rows become cards.</p>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Table density">
+        <button type="button" id="density-compact" aria-pressed="true">Compact</button>
+        <button type="button" id="density-comfy" aria-pressed="false">Comfortable</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="workbench compact" id="grid">
+        <thead>
+          <tr>
+            <th class="pin"><button class="sort" type="button" data-sort="id">Invoice</button></th>
+            <th><button class="sort" type="button" data-sort="owner">Owner</button></th>
+            <th><button class="sort" type="button" data-sort="status">Status</button></th>
+            <th class="num"><button class="sort" type="button" data-sort="amount">Amount</button></th>
+            <th class="num"><button class="sort" type="button" data-sort="age">Age (days)</button></th>
+          </tr>
+        </thead>
+        <tbody id="grid-body"></tbody>
+      </table>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p id="sort-status" class="muted" role="status">Sorted by invoice, ascending.</p>
+    
+  </main>
+  <script>
+    const root = document.documentElement;
+    function setTheme(next) {
+      root.dataset.theme = next;
+      const btn = document.querySelector("[data-theme-toggle]");
+      if (!btn) return;
+      btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      btn.querySelector(".icon-moon").hidden = next === "dark";
+      btn.querySelector(".icon-sun").hidden = next !== "dark";
+    }
+    document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    });
+    
+    const ROWS = [
+      { id: "1842", owner: "Kim", status: "Waiting", amount: 1240, age: 6 },
+      { id: "1843", owner: "Ortiz", status: "Ready", amount: 860.5, age: 2 },
+      { id: "1844", owner: "Shah", status: "Waiting", amount: 2015, age: 11 },
+      { id: "1845", owner: "Nguyen", status: "Ready", amount: 430, age: 1 },
+      { id: "1846", owner: "Ibarra", status: "Hold", amount: 990, age: 4 },
+    ];
+    let sortKey = "id";
+    let sortDir = 1;
+    let selected = "1842";
+    const body = document.getElementById("grid-body");
+    const cards = document.getElementById("cards");
+    const status = document.getElementById("sort-status");
+    function money(n) { return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function render() {
+      const rows = [...ROWS].sort((a, b) => (a[sortKey] > b[sortKey] ? sortDir : a[sortKey] < b[sortKey] ? -sortDir : 0));
+      body.innerHTML = rows.map((row) => '<tr data-id="' + row.id + '" class="' + (row.id === selected ? "is-selected" : "") + '"><td class="pin"><button class="id-btn" type="button" data-select="' + row.id + '">' + row.id + '</button></td><td>' + row.owner + '</td><td><span class="pill-status">' + row.status + '</span></td><td class="num">' + money(row.amount) + '</td><td class="num">' + row.age + "</td></tr>").join("");
+      cards.innerHTML = rows.map((row) => '<article class="card"><h2>Invoice ' + row.id + '</h2><p>' + row.owner + " · " + row.status + '</p><p class="num">' + money(row.amount) + " · " + row.age + " days</p><button type=\"button\" data-select=\"" + row.id + "\">Select invoice " + row.id + "</button></article>").join("");
+      document.querySelectorAll("[data-select]").forEach((btn) => btn.addEventListener("click", () => { selected = btn.dataset.select; render(); }));
+      document.querySelectorAll("[data-sort]").forEach((btn) => {
+        const key = btn.dataset.sort;
+        const mark = key === sortKey ? (sortDir === 1 ? " ↑" : " ↓") : "";
+        btn.textContent = btn.textContent.replace(/[↑↓]/g, "").trim() + mark;
+        btn.setAttribute("aria-sort", key === sortKey ? (sortDir === 1 ? "ascending" : "descending") : "none");
+      });
+      status.textContent = "Sorted by " + sortKey + ", " + (sortDir === 1 ? "ascending" : "descending") + ".";
+    }
+    document.querySelectorAll("[data-sort]").forEach((btn) => btn.addEventListener("click", () => {
+      const key = btn.dataset.sort;
+      if (sortKey === key) sortDir *= -1; else { sortKey = key; sortDir = 1; }
+      render();
+    }));
+    function setDensity(compact) {
+      document.getElementById("grid").classList.toggle("compact", compact);
+      document.getElementById("density-compact").setAttribute("aria-pressed", compact ? "true" : "false");
+      document.getElementById("density-comfy").setAttribute("aria-pressed", compact ? "false" : "true");
+    }
+    document.getElementById("density-compact").addEventListener("click", () => setDensity(true));
+    document.getElementById("density-comfy").addEventListener("click", () => setDensity(false));
+    render();
+    
+  </script>
+</body>
+</html>

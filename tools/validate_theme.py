@@ -21,6 +21,7 @@ REQUIRED_COLOR_ROLES = (
     "surface-raised",
     "surface-sunken",
     "line",
+    "line-subtle",
     "ink",
     "ink-secondary",
     "ink-tertiary",
@@ -168,6 +169,16 @@ def check_theme(theme: dict[str, Any], source: str = "theme") -> list[str]:
                 errors.append(
                     f"{source}: {mode} {foreground} on {background} is {ratio:.2f}:1; UI contrast needs 3:1"
                 )
+        line_ratio = contrast_ratio(palette["line"], palette["surface"])
+        subtle_ratio = contrast_ratio(palette["line-subtle"], palette["surface"])
+        if subtle_ratio < 1.15 or subtle_ratio >= 2.6:
+            errors.append(
+                f"{source}: {mode} line-subtle on surface is {subtle_ratio:.2f}:1; hairlines need 1.15:1 to under 2.6:1"
+            )
+        if subtle_ratio >= line_ratio:
+            errors.append(
+                f"{source}: {mode} line-subtle on surface is {subtle_ratio:.2f}:1; it must stay softer than line at {line_ratio:.2f}:1"
+            )
         for background in ACCENT_TEXT_SURFACES:
             ratio = contrast_ratio(palette["accent_text"], palette[background])
             if ratio < 4.5:

@@ -14,6 +14,7 @@
       "surface-raised": "#f7fafc",
       "surface-sunken": "#e1e7ed",
       "line": "#738394",
+      "line-subtle": "#c3cbd3",
       "ink": "#0f1720",
       "ink-secondary": "#334155",
       "ink-tertiary": "#4b5b6b",
@@ -33,6 +34,7 @@
       "surface-raised": "#141c25",
       "surface-sunken": "#070a0e",
       "line": "#5b6d80",
+      "line-subtle": "#29323d",
       "ink": "#e6eef6",
       "ink-secondary": "#b4c3d1",
       "ink-tertiary": "#8fa0b0",
@@ -144,5 +146,8 @@
       "duration": "110ms",
       "ease": "ease-out"
     }
-  }
+  },
+  "description": "Dark Technical is a console kit for developer, SEO, and analytics work. It is dark-first, with a designed light theme, cyan accent, and mono figures.",
+  "when_to_use": "Use it when the job is a technical console and dark surfaces help long reading sessions.",
+  "avoid_when": "Do not use it for consumer onboarding, brand storytelling, or an operational review that needs the Signal Workbench orange rule."
 }

@@ -32,5 +32,8 @@
     "--ix-space",
     "--ix-duration",
     "--ix-ease"
-  ]
+  ],
+  "description": "A wide layout that keeps raw source beside parsed output.",
+  "when_to_use": "Use it on a wide operational workbench where a person must compare evidence.",
+  "avoid_when": "Do not use it on a phone-width screen or a single form with nothing to compare."
 }

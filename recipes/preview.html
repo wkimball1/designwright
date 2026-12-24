@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-kit="crisp-utility">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designwright recipe showcase</title>
+  <style>
+    html[data-kit="crisp-utility"][data-theme="light"] { --surface: #f3f5f7; --surface-raised: #ffffff; --surface-sunken: #e6ebf0; --line: #7d8b9a; --line-subtle: #c7ced5; --ink: #12161c; --ink-secondary: #3a4554; --ink-tertiary: #546070; --accent: #0b57d0; --accent-ink: #ffffff; --accent-wash: #e7f0ff; --success: #0b6b38; --warning: #8a4b00; --danger: #b42318; --ix-accent: #0b57d0; --ix-bg: #f3f5f7; --ix-fg: #12161c; --ix-muted: #3a4554; --ix-danger: #b42318; --ix-ok: #0b6b38; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 6px; }
+    html[data-kit="crisp-utility"][data-theme="dark"] { --surface: #10151c; --surface-raised: #1a212b; --surface-sunken: #0b0e13; --line: #6b7c90; --line-subtle: #2b343f; --ink: #e8eef6; --ink-secondary: #b7c2d0; --ink-tertiary: #93a0b0; --accent: #7eb0ff; --accent-ink: #071018; --accent-wash: #152033; --success: #5dcea0; --warning: #f0c14d; --danger: #ff8a80; --ix-accent: #7eb0ff; --ix-bg: #10151c; --ix-fg: #e8eef6; --ix-muted: #b7c2d0; --ix-danger: #ff8a80; --ix-ok: #5dcea0; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 6px; }
+    html[data-kit="dark-technical"][data-theme="light"] { --surface: #eef2f5; --surface-raised: #f7fafc; --surface-sunken: #e1e7ed; --line: #738394; --line-subtle: #c3cbd3; --ink: #0f1720; --ink-secondary: #334155; --ink-tertiary: #4b5b6b; --accent: #0e7490; --accent-ink: #ffffff; --accent-wash: #e6f6f8; --success: #0f6b3c; --warning: #8a4b00; --danger: #b42318; --ix-accent: #0e7490; --ix-bg: #eef2f5; --ix-fg: #0f1720; --ix-muted: #334155; --ix-danger: #b42318; --ix-ok: #0f6b3c; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 110ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 8px; }
+    html[data-kit="dark-technical"][data-theme="dark"] { --surface: #0b1016; --surface-raised: #141c25; --surface-sunken: #070a0e; --line: #5b6d80; --line-subtle: #29323d; --ink: #e6eef6; --ink-secondary: #b4c3d1; --ink-tertiary: #8fa0b0; --accent: #2dd4bf; --accent-ink: #04211c; --accent-wash: #0d2422; --success: #4ade80; --warning: #fbbf24; --danger: #fb7185; --ix-accent: #2dd4bf; --ix-bg: #0b1016; --ix-fg: #e6eef6; --ix-muted: #b4c3d1; --ix-danger: #fb7185; --ix-ok: #4ade80; --ix-radius: 4px; --ix-space: 12px; --ix-duration: 110ms; --ix-ease: ease-out; --font-body: 'IBM Plex Sans', system-ui, sans-serif; --font-data: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 8px; }
+    html[data-kit="warm-editorial"][data-theme="light"] { --surface: #eef1ea; --surface-raised: #f7f8f4; --surface-sunken: #e2e6dc; --line: #7d8874; --line-subtle: #c5cbc0; --ink: #1c2118; --ink-secondary: #3f4a38; --ink-tertiary: #55604d; --accent: #9a3412; --accent-ink: #fff7f2; --accent-wash: #f3e6df; --success: #3f6212; --warning: #854d0e; --danger: #9f1239; --ix-accent: #9a3412; --ix-bg: #eef1ea; --ix-fg: #1c2118; --ix-muted: #3f4a38; --ix-danger: #9f1239; --ix-ok: #3f6212; --ix-radius: 8px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
+    html[data-kit="warm-editorial"][data-theme="dark"] { --surface: #161814; --surface-raised: #21241e; --surface-sunken: #10120e; --line: #6d7666; --line-subtle: #33372f; --ink: #eef1e8; --ink-secondary: #c5ccb8; --ink-tertiary: #9aa38e; --accent: #fb923c; --accent-ink: #2a1206; --accent-wash: #2a1c12; --success: #a3e635; --warning: #fbbf24; --danger: #fb7185; --ix-accent: #fb923c; --ix-bg: #161814; --ix-fg: #eef1e8; --ix-muted: #c5ccb8; --ix-danger: #fb7185; --ix-ok: #a3e635; --ix-radius: 8px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
+    html[data-kit="bold-marketing"][data-theme="light"] { --surface: #f7f7f5; --surface-raised: #ffffff; --surface-sunken: #ecece8; --line: #8a8a84; --line-subtle: #cfcfcb; --ink: #111110; --ink-secondary: #3a3a36; --ink-tertiary: #555550; --accent: #c2410c; --accent-ink: #ffffff; --accent-wash: #f8ebe4; --success: #166534; --warning: #9a3412; --danger: #b91c1c; --ix-accent: #c2410c; --ix-bg: #f7f7f5; --ix-fg: #111110; --ix-muted: #3a3a36; --ix-danger: #b91c1c; --ix-ok: #166534; --ix-radius: 10px; --ix-space: 16px; --ix-duration: 200ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 16px; }
+    html[data-kit="bold-marketing"][data-theme="dark"] { --surface: #121211; --surface-raised: #1c1c1a; --surface-sunken: #0b0b0a; --line: #6f6f68; --line-subtle: #32322f; --ink: #f5f5f2; --ink-secondary: #c8c8c0; --ink-tertiary: #9c9c94; --accent: #fb923c; --accent-ink: #2a1206; --accent-wash: #2a1c12; --success: #4ade80; --warning: #fdba74; --danger: #f87171; --ix-accent: #fb923c; --ix-bg: #121211; --ix-fg: #f5f5f2; --ix-muted: #c8c8c0; --ix-danger: #f87171; --ix-ok: #4ade80; --ix-radius: 10px; --ix-space: 16px; --ix-duration: 200ms; --ix-ease: ease-out; --font-body: 'Source Sans 3', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 16px; }
+    html[data-kit="playful-consumer"][data-theme="light"] { --surface: #f4f7fb; --surface-raised: #ffffff; --surface-sunken: #e7eef6; --line: #7b8ea3; --line-subtle: #c7d0da; --ink: #142033; --ink-secondary: #334155; --ink-tertiary: #4b5d73; --accent: #0f766e; --accent-ink: #ffffff; --accent-wash: #e6f4f2; --success: #157a3a; --warning: #9a4d00; --danger: #be123c; --ix-accent: #0f766e; --ix-bg: #f4f7fb; --ix-fg: #142033; --ix-muted: #334155; --ix-danger: #be123c; --ix-ok: #157a3a; --ix-radius: 12px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 18px; }
+    html[data-kit="playful-consumer"][data-theme="dark"] { --surface: #101826; --surface-raised: #1a2436; --surface-sunken: #0b111b; --line: #64748b; --line-subtle: #2c3647; --ink: #eef4ff; --ink-secondary: #c0cde0; --ink-tertiary: #93a4bb; --accent: #2dd4bf; --accent-ink: #04211c; --accent-wash: #0d2422; --success: #4ade80; --warning: #fbbf24; --danger: #fb7185; --ix-accent: #2dd4bf; --ix-bg: #101826; --ix-fg: #eef4ff; --ix-muted: #c0cde0; --ix-danger: #fb7185; --ix-ok: #4ade80; --ix-radius: 12px; --ix-space: 12px; --ix-duration: 180ms; --ix-ease: ease-out; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif; --font-data: 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 18px; }
+    html[data-kit="signal-workbench"][data-theme="light"] { --surface: #ffffff; --surface-raised: #f2f3f6; --surface-sunken: #e5e7ec; --line: #6c717e; --line-subtle: #d4d6da; --ink: #0c0d10; --ink-secondary: #434751; --ink-tertiary: #5a5f6b; --accent: #f05a14; --accent-ink: #160800; --accent-wash: #ffeadf; --success: #5a5f6b; --warning: #b23a00; --danger: #b23a00; --ix-accent: #f05a14; --ix-bg: #ffffff; --ix-fg: #0c0d10; --ix-muted: #434751; --ix-danger: #b23a00; --ix-ok: #5a5f6b; --ix-radius: 10px; --ix-space: 10px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'Hanken Grotesk', system-ui, sans-serif; --font-data: 'Google Sans Code', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
+    html[data-kit="signal-workbench"][data-theme="dark"] { --surface: #0a0b0e; --surface-raised: #1e2129; --surface-sunken: #14161b; --line: #7e8493; --line-subtle: #2c2e35; --ink: #f3f4f6; --ink-secondary: #bcc1cc; --ink-tertiary: #979dab; --accent: #ff6f33; --accent-ink: #160800; --accent-wash: #2b1509; --success: #979dab; --warning: #ff8450; --danger: #ff8450; --ix-accent: #ff6f33; --ix-bg: #0a0b0e; --ix-fg: #f3f4f6; --ix-muted: #bcc1cc; --ix-danger: #ff8450; --ix-ok: #979dab; --ix-radius: 10px; --ix-space: 10px; --ix-duration: 120ms; --ix-ease: ease-out; --font-body: 'Hanken Grotesk', system-ui, sans-serif; --font-data: 'Google Sans Code', 'IBM Plex Mono', ui-monospace, monospace; --radius-card: 12px; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    html[data-theme="light"] { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+    :root { --elev: 0 10px 28px rgb(0 0 0 / 0.12); }
+    body {
+      font: 14px/1.45 var(--font-body, "IBM Plex Sans", system-ui, sans-serif);
+      background: var(--ix-bg); color: var(--ix-fg);
+    }
+    button, input, select, textarea { font: inherit; color: var(--ink); }
+    button, input, select { min-height: 44px; }
+    input, select, textarea {
+      background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--ix-radius); padding: 0 10px;
+    }
+    button {
+      padding: 0 12px; border: 0; background: transparent;
+      color: var(--ink); border-radius: var(--ix-radius); cursor: pointer;
+    }
+    .btn, .btn-secondary { background: var(--surface-sunken); }
+    .btn-primary, button.primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-danger, button.danger { background: var(--danger); color: #fff; }
+    html[data-theme="dark"] button.danger { color: #1a0a0a; }
+    button.quiet { background: transparent; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .icon-btn { width: 44px; min-width: 44px; padding: 0; display: inline-grid; place-items: center; background: var(--surface-sunken); }
+    .app { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+    header.app-bar {
+      display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between;
+      padding: 10px 16px; background: var(--surface-raised); position: sticky; top: 0; z-index: 10;
+      box-shadow: 0 1px 0 var(--line-subtle);
+    }
+    .brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    header h1 { font-size: 16px; margin: 0; letter-spacing: -0.01em; }
+    .brand span { color: var(--ink-secondary); font-size: 13px; }
+    .chrome { display: flex; gap: 8px; align-items: center; }
+    .chrome select { min-width: 168px; background: var(--surface-sunken); }
+    .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 0; }
+    nav.recipes {
+      padding: 12px 10px 24px; overflow: auto; background: var(--surface);
+      box-shadow: inset -1px 0 0 var(--line-subtle);
+    }
+    nav.recipes .group { margin: 14px 8px 6px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-tertiary); }
+    nav.recipes button {
+      width: 100%; text-align: left; min-height: 36px; margin: 0; padding: 0 10px 0 12px;
+      border: 0; border-radius: 6px; background: transparent; color: var(--ink-secondary);
+    }
+    nav.recipes button:hover { background: var(--surface-sunken); color: var(--ink); }
+    nav.recipes button[aria-current="true"] {
+      background: var(--accent-wash); color: var(--ink); font-weight: 650;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    main { padding: 20px 24px 40px; max-width: 1200px; }
+    main p, .lede { max-width: 75ch; }
+    h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.02em; }
+    h3 { font-size: 15px; margin: 0 0 8px; }
+    .muted { color: var(--ink-secondary); }
+    .error { color: var(--danger); }
+    .ok { color: var(--success); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .panel { background: var(--surface-raised); border-radius: var(--radius-card, 6px); padding: 14px 16px; box-shadow: 0 0 0 1px var(--line-subtle); }
+    .card { background: var(--surface-raised); border-radius: var(--radius-card, 6px); padding: 14px 16px; box-shadow: 0 0 0 1px var(--line-subtle); }
+    .backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); z-index: 20; }
+    .dialog, .palette {
+      position: fixed; inset: 16% 16px auto; max-width: 520px; margin: auto; z-index: 30;
+      background: var(--surface-raised); border-radius: 10px; padding: 18px; box-shadow: var(--elev);
+    }
+    .palette { padding: 0; overflow: hidden; max-width: 560px; }
+    .palette h3 { padding: 12px 14px 0; }
+    .palette input { width: 100%; border: 0; border-bottom: 1px solid var(--line-subtle); border-radius: 0; background: transparent; padding: 0 14px; }
+    .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 100%); z-index: 30;
+      background: var(--surface-raised); padding: 16px; box-shadow: var(--elev); }
+    .sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: min(78vh, 560px);
+      background: var(--surface-raised); border-radius: 16px 16px 0 0; padding: 8px 0 16px; overflow: auto;
+      box-shadow: 0 -12px 32px rgb(0 0 0 / 0.18);
+    }
+    .sheet h3, .sheet .sheet-copy { padding-left: 16px; padding-right: 16px; }
+    .sheet-close { padding: 12px 16px 0; }
+    .sheet-close button { width: 100%; }
+    .handle { width: 40px; height: 4px; border-radius: 999px; background: var(--ink-tertiary); margin: 8px auto 12px; }
+    .choice {
+      width: 100%; min-height: 56px; display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center;
+      padding: 8px 16px; border: 0; border-radius: 0; background: transparent; text-align: left;
+      box-shadow: inset 0 -1px 0 var(--line-subtle);
+    }
+    .choice:hover { background: var(--surface-sunken); }
+    .choice .mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-sunken); font: 12px/1 var(--font-data, ui-monospace, monospace); }
+    .choice strong { display: block; }
+    .choice small { display: block; color: var(--ink-secondary); font-size: 13px; }
+    .choice .go { color: var(--ink-tertiary); }
+    .toast, .snack {
+      position: fixed; z-index: 30; padding: 10px 12px; border-radius: 8px; box-shadow: var(--elev);
+    }
+    .toast { right: 16px; bottom: 16px; background: var(--surface-raised); }
+    .snack { left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center;
+      background: var(--ink); color: var(--surface-raised); }
+    .snack button { background: transparent; color: inherit; }
+    .kbd { display: inline-block; padding: 1px 6px; border-radius: 4px; font: 12px/1.4 var(--font-data, ui-monospace, monospace);
+      background: var(--surface-sunken); color: var(--ink); white-space: nowrap; }
+    .cmd span:last-child { white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line-subtle); }
+    th { font-size: 12px; letter-spacing: 0.02em; color: var(--ink-secondary); font-weight: 650; }
+    .num { text-align: right; font-family: var(--font-data, ui-monospace, monospace); font-variant-numeric: tabular-nums slashed-zero; }
+    label.hit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+    .table-wrap { overflow: auto; border-radius: 8px; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle); }
+    .bulk-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; padding: 8px 10px;
+      background: var(--surface-raised); border-radius: 10px; box-shadow: var(--elev);
+    }
+    .bulk-bar .sep { width: 1px; height: 28px; background: var(--line-subtle); }
+    tr.is-selected, .cmd[aria-selected="true"] { background: var(--accent-wash); }
+    tbody tr:hover { background: var(--surface-sunken); }
+    .chip { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 4px 0 12px;
+      border-radius: 999px; background: var(--surface-sunken); }
+    .chip button { min-width: 44px; min-height: 44px; border: 0; background: transparent; }
+    .cmd { width: 100%; display: flex; justify-content: space-between; border: 0; border-radius: 0; background: transparent; }
+    .split-grid, .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .compare-grid[data-mode="unified"] { grid-template-columns: 1fr; }
+    .field { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px; padding: 10px 8px; border-bottom: 1px solid var(--line-subtle); font-family: var(--font-data, ui-monospace, monospace); font-variant-numeric: tabular-nums slashed-zero; }
+    .field strong { font-family: var(--font-body, sans-serif); font-weight: 650; }
+    .field.changed, .field.added, .field.removed { background: var(--surface-sunken); }
+    .field.needs-review { background: var(--accent-wash); box-shadow: inset 3px 0 0 var(--accent); }
+    .workbench-wrap { overflow: auto; max-height: 420px; }
+    table.workbench { min-width: 760px; }
+    table.workbench thead th { position: sticky; top: 0; z-index: 2; background: var(--surface-sunken); }
+    table.workbench .pin { position: sticky; left: 0; z-index: 1; background: var(--surface-raised); box-shadow: 8px 0 10px -8px rgb(0 0 0 / 0.22); }
+    table.workbench thead .pin { z-index: 3; background: var(--surface-sunken); }
+    table.workbench tbody tr.is-selected .pin, table.workbench tbody tr:hover .pin { background: inherit; }
+    table.workbench.compact th, table.workbench.compact td { padding: 6px 10px; }
+    .sort, .id-btn { border: 0; background: transparent; padding: 0; min-height: 44px; color: inherit; }
+    .sort { font-weight: 650; }
+    .id-btn { font-family: var(--font-data, ui-monospace, monospace); font-variant-numeric: tabular-nums slashed-zero; }
+    .pill-status { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--surface-sunken); color: var(--ink-secondary); font-size: 12px; }
+    .cards { display: none; }
+    .filehead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .stat-pill { display: inline-flex; gap: 8px; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--surface-sunken); font: 12px/1.4 var(--font-data, ui-monospace, monospace); }
+    .stat-pill .plus { color: var(--success); }
+    .stat-pill .minus { color: var(--danger); }
+    .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--surface-sunken); gap: 2px; }
+    .seg button { min-height: 36px; background: transparent; }
+    .seg button[aria-pressed="true"] { background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle); }
+    .diff { overflow: auto; border-radius: 8px; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-subtle);
+      font: 13px/1.45 var(--font-data, ui-monospace, monospace); }
+    .diff-row { display: grid; grid-template-columns: 40px 18px minmax(0, 1fr); min-height: 24px; }
+    .diff-row span:last-child { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+    .split-line { display: grid; grid-template-columns: 1fr 1fr; }
+    .split-line > div { min-width: 0; overflow: hidden; }
+    .split-line > div + div { box-shadow: inset 1px 0 0 var(--line-subtle); }
+    .ln { text-align: right; padding: 0 8px; color: var(--ink-secondary); }
+    .gutter { text-align: center; color: var(--ink-secondary); }
+    .add { background: color-mix(in srgb, var(--success) 16%, var(--surface-raised)); }
+    .del { background: color-mix(in srgb, var(--danger) 16%, var(--surface-raised)); }
+    .tok { background: color-mix(in srgb, var(--accent) 28%, transparent); border-radius: 2px; }
+    .hunk { width: 100%; min-height: 44px; border: 0; border-radius: 0; background: var(--surface-sunken); text-align: left; padding: 0 12px; color: var(--ink-secondary); }
+    .bar { height: 6px; background: var(--surface-sunken); border-radius: 999px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; width: 25%; background: var(--accent); }
+    .steps { display: grid; gap: 0; margin-top: 10px; }
+    .step { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left;
+      border: 0; border-radius: 0; background: transparent; box-shadow: inset 0 -1px 0 var(--line-subtle); }
+    .step[aria-pressed="true"] { color: var(--ink-secondary); }
+    .edit-row { display: grid; grid-template-columns: 140px 1fr auto; gap: 8px; align-items: center; padding: 4px 0; box-shadow: inset 0 -1px 0 var(--line-subtle); }
+    .edit-row .value { text-align: left; width: 100%; background: transparent; }
+    .edit-row .value:hover { background: var(--surface-sunken); }
+    .list-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 6px 0; box-shadow: inset 0 -1px 0 var(--line-subtle); }
+    .counters { display: flex; flex-wrap: wrap; gap: 10px; color: var(--ink-secondary); font-variant-numeric: tabular-nums slashed-zero; }
+    .skel { height: 12px; background: var(--line); opacity: 0.35; margin: 8px 0; }
+    .recipe-pick { display: none; }
+    [hidden] { display: none !important; }
+    @media (max-width: 800px) {
+      .shell { grid-template-columns: 1fr; }
+      nav.recipes { display: none; }
+      .recipe-pick { display: block; width: 100%; }
+      .split-grid, .compare-grid, .field, .edit-row { grid-template-columns: 1fr; }
+      .workbench-wrap { display: none; }
+      .cards { display: grid; gap: 8px; }
+      .sheet { left: 0; right: 0; width: auto; transform: none; }
+      main { padding: 16px; }
+      .chip, .chip button, .seg button { min-height: 44px; }
+      nav.recipes button { min-height: 44px; }
+    }
+    @media (min-width: 801px) {
+      .sheet { left: 50%; right: auto; width: 420px; transform: translateX(-50%); }
+    }
+    @media (min-width: 2000px) { main { max-width: 1280px; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-bar">
+      <div class="brand">
+        <h1>Designwright</h1>
+        <span>Recipe showcase</span>
+      </div>
+      <div class="chrome">
+        <select id="kit" aria-label="Theme kit">
+          <option value="crisp-utility">Crisp Utility</option>
+          <option value="dark-technical">Dark Technical</option>
+          <option value="warm-editorial">Warm Editorial</option>
+          <option value="bold-marketing">Bold Marketing</option>
+          <option value="playful-consumer">Playful Consumer</option>
+          <option value="signal-workbench">Signal Workbench</option>
+        </select>
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to dark theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 10 4.8 4.8 0 0 1 10.5 2.2z" fill="currentColor"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" hidden><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13" stroke="currentColor"/></svg>
+        </button>
+      </div>
+      <label class="recipe-pick" for="recipe-select">Recipe
+        <select id="recipe-select" aria-label="Choose a recipe"></select>
+      </label>
+    </header>
+    <div class="shell">
+      <nav class="recipes" aria-label="Recipes" id="recipe-nav"></nav>
+      <main id="stage"></main>
+    </div>
+  </div>
+  <script>
+    const RECIPES = [
+      ["overlay-dialog", "Modal dialog"],
+      ["side-drawer", "Side drawer"],
+      ["toast-feedback", "Toast feedback"],
+      ["inline-validation", "Inline validation"],
+      ["empty-state", "Empty state"],
+      ["download-export", "Download and export"],
+      ["icon-theme-toggle", "Icon theme toggle"],
+      ["skeleton-loading", "Skeleton loading"],
+      ["error-retry", "Error with retry"],
+      ["settings-theme", "Theme in settings"],
+      ["side-by-side-evidence", "Side-by-side evidence"],
+      ["bulk-action-bar", "Contextual bulk-action bar"],
+      ["undo-snackbar", "Reversible undo snackbar"],
+      ["command-palette", "Command palette"],
+      ["mobile-bottom-sheet", "Mobile bottom sheet"],
+      ["onboarding-checklist", "Progressive onboarding checklist"],
+      ["filter-chips-recovery", "Filter chips and recovery"],
+      ["destructive-confirm", "Blast-radius destructive confirm"],
+      ["inline-edit-autosave", "Inline edit and auto-save"],
+      ["data-table-workbench", "Operational data table"],
+      ["record-file-compare", "Record and file compare"],
+      ["code-diff-viewer", "Code diff viewer"]
+    ];
+    const GROUPS = [
+      ["Foundations", ["overlay-dialog", "side-drawer", "icon-theme-toggle", "settings-theme", "skeleton-loading", "empty-state"]],
+      ["Feedback", ["toast-feedback", "inline-validation", "download-export", "error-retry", "undo-snackbar", "destructive-confirm", "inline-edit-autosave"]],
+      ["Input", ["command-palette", "mobile-bottom-sheet", "onboarding-checklist", "filter-chips-recovery"]],
+      ["Data", ["side-by-side-evidence", "bulk-action-bar", "data-table-workbench", "record-file-compare", "code-diff-viewer"]]
+    ];
+    const TITLES = Object.fromEntries(RECIPES);
+    const root = document.documentElement;
+    const stage = document.getElementById("stage");
+    const nav = document.getElementById("recipe-nav");
+    const pick = document.getElementById("recipe-select");
+    function setTheme(next) {
+      root.dataset.theme = next;
+      const btn = document.querySelector("[data-theme-toggle]");
+      btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      btn.querySelector(".icon-moon").hidden = next === "dark";
+      btn.querySelector(".icon-sun").hidden = next !== "dark";
+    }
+    document.querySelector("[data-theme-toggle]").addEventListener("click", () => {
+      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    });
+    document.getElementById("kit").addEventListener("change", (event) => { root.dataset.kit = event.target.value; });
+
+    const DIFF_HUNKS = [
+      { lines: [
+        { t: "ctx", o: 1, n: 1, text: "export function mapColumns(row) {" },
+        { t: "ctx", o: 2, n: 2, text: "  const vendor = String(row.vendor || \"\").trim();" },
+        { t: "del", o: 3, n: "", text: "  const tax = row.tax || \"TX-STD\";" },
+        { t: "add", o: "", n: 3, text: "  const tax = row.taxCode || \"TX-STD\";", tok: "taxCode" },
+        { t: "ctx", o: 4, n: 4, text: "  const amount = Number(row.amount);" },
+        { t: "ctx", o: 5, n: 5, text: "  if (!vendor) throw new Error(\"vendor\");" },
+        { t: "add", o: "", n: 6, text: "  if (!Number.isFinite(amount)) throw new Error(\"amount\");", tok: "isFinite" },
+        { t: "ctx", o: 6, n: 7, text: "  const warehouse = row.warehouse || \"DAL-2\";" },
+        { t: "ctx", o: 7, n: 8, text: "  const terms = row.terms || \"NET30\";" }
+      ]},
+      { skip: 18, lines: [
+        { t: "ctx", o: 8, n: 9, text: "  const region = row.region || \"SOUTH\";" },
+        { t: "ctx", o: 9, n: 10, text: "  const currency = row.currency || \"USD\";" },
+        { t: "ctx", o: 10, n: 11, text: "  const postedAt = row.postedAt || null;" },
+        { t: "ctx", o: 11, n: 12, text: "  if (amount < 0) throw new Error(\"amount\");" },
+        { t: "ctx", o: 12, n: 13, text: "  const owner = String(row.owner || \"\").trim();" },
+        { t: "ctx", o: 13, n: 14, text: "  const invoice = String(row.invoice || \"\").trim();" },
+        { t: "ctx", o: 14, n: 15, text: "  if (!invoice) throw new Error(\"invoice\");" },
+        { t: "ctx", o: 15, n: 16, text: "  const status = row.status || \"waiting\";" },
+        { t: "ctx", o: 16, n: 17, text: "  const age = Number(row.age || 0);" },
+        { t: "ctx", o: 17, n: 18, text: "  const note = String(row.note || \"\").trim();" },
+        { t: "ctx", o: 18, n: 19, text: "  const batch = row.batch || \"NW-MAR\";" },
+        { t: "ctx", o: 19, n: 20, text: "  const source = row.source || \"csv\";" },
+        { t: "ctx", o: 20, n: 21, text: "  const mapped = true;" },
+        { t: "ctx", o: 21, n: 22, text: "  const locked = Boolean(row.locked);" },
+        { t: "ctx", o: 22, n: 23, text: "  if (locked) throw new Error(\"locked\");" },
+        { t: "ctx", o: 23, n: 24, text: "  const hash = invoice + \":\" + vendor;" },
+        { t: "ctx", o: 24, n: 25, text: "  const ready = status === \"ready\";" },
+        { t: "ctx", o: 25, n: 26, text: "  void ready;" }
+      ]},
+      { lines: [
+        { t: "ctx", o: 26, n: 27, text: "  return {" },
+        { t: "ctx", o: 27, n: 28, text: "    vendor," },
+        { t: "ctx", o: 28, n: 29, text: "    tax," },
+        { t: "ctx", o: 29, n: 30, text: "    amount," },
+        { t: "del", o: 30, n: "", text: "    warehouse" },
+        { t: "add", o: "", n: 31, text: "    warehouse,", tok: "warehouse" },
+        { t: "add", o: "", n: 32, text: "    terms,", tok: "terms" },
+        { t: "add", o: "", n: 33, text: "    posted: true", tok: "posted" },
+        { t: "ctx", o: 31, n: 34, text: "  };" },
+        { t: "ctx", o: 32, n: 35, text: "}" }
+      ]}
+    ];
+
+    function paint(text, tok) {
+      const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      return tok ? safe.replace(tok, "<span class='tok'>" + tok + "</span>") : safe;
+    }
+    function diffStats() {
+      let add = 0, del = 0;
+      DIFF_HUNKS.forEach((hunk) => hunk.lines.forEach((line) => { if (line.t === "add") add += 1; if (line.t === "del") del += 1; }));
+      return { add, del };
+    }
+    function diffText() {
+      return DIFF_HUNKS.flatMap((hunk) => hunk.lines).map((line) => (line.t === "add" ? "+" : line.t === "del" ? "-" : " ") + line.text).join("\n");
+    }
+
+    const VIEWS = {
+      "overlay-dialog": () => `
+        <h2>Modal dialog</h2>
+        <p class="lede muted">Escape, backdrop click, and Close dismiss the dialog and return focus.</p>
+        <button class="btn btn-primary primary" id="open-dialog" type="button">Rename mapping</button>
+        <div class="backdrop" id="dlg-back" hidden></div>
+        <div class="dialog" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" hidden>
+          <h3 id="dlg-title">Rename mapping</h3>
+          <p>Give this column map a name operators will recognize.</p>
+          <button class="btn btn-secondary" id="close-dialog" type="button" aria-label="Close">Close</button>
+        </div>`,
+      "side-drawer": () => `
+        <h2>Side drawer</h2>
+        <p class="lede muted">The list stays visible. Escape, backdrop, and Close dismiss the drawer.</p>
+        <button class="btn btn-primary primary" id="open-drawer" type="button">Inspect row 14</button>
+        <div class="backdrop" id="dr-back" hidden></div>
+        <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden>
+          <h3 id="dr-title">Row 14</h3>
+          <p>Invoice 1842 is waiting on a tax code.</p>
+          <button class="btn btn-secondary" id="close-drawer" type="button" aria-label="Close">Close</button>
+        </aside>`,
+      "toast-feedback": () => `
+        <h2>Toast feedback</h2>
+        <p class="lede muted">A completed save confirms in a toast. A failed save names the reason.</p>
+        <div class="row"><button class="btn btn-primary primary" id="save-ok" type="button">Save mapping</button>
+        <button class="btn btn-secondary" id="save-fail" type="button">Save locked file</button></div>
+        <div class="toast" id="toast" role="status" hidden></div>`,
+      "inline-validation": () => `
+        <h2>Inline validation</h2>
+        <form id="amount-form" class="card">
+          <label for="amount">Amount</label>
+          <input id="amount" name="amount" inputmode="decimal" aria-describedby="amount-error">
+          <p class="error" id="amount-error" hidden>Amount must be a number.</p>
+          <button class="btn btn-primary primary" type="submit">Apply</button>
+        </form>`,
+      "empty-state": () => `
+        <h2>Empty state</h2>
+        <section class="card"><h3>No conversions yet</h3>
+        <p class="muted">Drop a CSV to start. Sample files stay on this machine.</p>
+        <button class="btn btn-primary primary" type="button">Choose a CSV</button></section>`,
+      "download-export": () => `
+        <h2>Download and export</h2>
+        <p class="lede muted">Export shows loading, success, and a named failure with retry.</p>
+        <div class="row"><button class="btn btn-primary primary" id="export-ok" type="button">Export CSV</button>
+        <button class="btn btn-secondary" id="export-fail" type="button">Export locked file</button></div>
+        <p id="export-status" role="status"></p>`,
+      "icon-theme-toggle": () => `
+        <h2>Icon theme toggle</h2>
+        <p class="lede muted">Theme switching is a sun/moon icon with an accessible name, never a text button. Use the header icon.</p>`,
+      "skeleton-loading": () => `
+        <h2>Skeleton loading</h2>
+        <button class="btn btn-primary primary" id="load" type="button">Load rows</button>
+        <div id="skeleton" hidden><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+        <p class="muted">Checking 128 rows…</p></div>
+        <ul id="rows" hidden><li>Invoice 1842 · waiting on tax code</li><li>Invoice 1843 · ready</li></ul>`,
+      "error-retry": () => `
+        <h2>Error with retry</h2>
+        <p class="error" id="fail">Could not load invoices. The intranet share is offline.</p>
+        <button class="btn btn-primary primary" id="retry" type="button">Retry</button>
+        <p class="ok" id="ok" hidden>Loaded 2 invoices.</p>`,
+      "settings-theme": () => `
+        <h2>Theme in settings</h2>
+        <p class="lede muted">On a marketing surface the theme control lives in settings, not as a header text button.</p>
+        <label for="theme">Appearance</label>
+        <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select>`,
+      "side-by-side-evidence": () => `
+        <h2>Side-by-side evidence</h2>
+        <p class="lede muted">Wide screens keep raw source beside parsed output. Text columns stay capped.</p>
+        <div class="split-grid" data-layout="split" data-wide-evidence>
+          <section class="card"><h3>Raw source</h3><pre>ACCT  0001842  2026-12-23</pre></section>
+          <section class="card"><h3>Parsed output</h3><p>Account 1842, dated 23 Dec 2026. A person still has to confirm the tax code.</p></section>
+        </div>`,
+      "bulk-action-bar": () => `
+        <h2>Contextual bulk-action bar</h2>
+        <p class="lede muted">The bar stays hidden until a row is selected. Delete sits apart from archive and export.</p>
+        <div class="table-wrap"><table><thead><tr><th>Select</th><th>Invoice</th><th>Owner</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><td><label class="hit"><input type="checkbox" data-row> Invoice 1842</label></td><td class="num">1842</td><td>Kim</td><td class="num">1,240.00</td></tr>
+          <tr><td><label class="hit"><input type="checkbox" data-row> Invoice 1843</label></td><td class="num">1843</td><td>Ortiz</td><td class="num">860.50</td></tr>
+          <tr><td><label class="hit"><input type="checkbox" data-row> Invoice 1844</label></td><td class="num">1844</td><td>Shah</td><td class="num">2,015.00</td></tr>
+        </tbody></table></div>
+        <div class="bulk-bar" id="bulk-bar" hidden role="region" aria-label="Bulk actions">
+          <strong id="bulk-count">0 selected</strong>
+          <button class="btn btn-secondary" type="button" id="select-all">Select all</button>
+          <button class="btn btn-secondary" type="button" id="deselect">Deselect</button>
+          <button class="btn btn-secondary" type="button" id="archive">Archive</button>
+          <button class="btn btn-secondary" type="button" id="export">Export</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" class="btn btn-danger danger" id="delete">Delete</button>
+        </div>
+        <p id="bulk-status" class="muted" role="status"></p>`,
+      "undo-snackbar": () => `
+        <h2>Reversible undo snackbar</h2>
+        <p class="lede muted">Archive applies immediately. Undo restores the mapping. There is no confirmation modal.</p>
+        <div class="panel" id="undo-list">
+          <div class="list-row" data-item="tax"><span>Tax code map · 12 columns</span><button class="btn btn-secondary" type="button" data-archive="tax">Archive tax map</button></div>
+          <div class="list-row" data-item="vendor"><span>Vendor alias map · 8 columns</span><button class="btn btn-secondary" type="button" data-archive="vendor">Archive vendor map</button></div>
+        </div>
+        <div class="snack" id="snack" hidden role="status"><span id="snack-text">Archived tax map.</span><button class="btn btn-secondary" type="button" id="undo">Undo</button></div>`,
+      "command-palette": () => `
+        <h2>Command palette</h2>
+        <p class="lede muted">Open with the button or Ctrl+K. Arrow keys move, Enter runs, Escape closes.</p>
+        <button class="btn btn-primary primary" id="open-palette" type="button">Jump or run a command <span class="kbd">Ctrl K</span></button>
+        <div class="backdrop" id="pal-back" hidden></div>
+        <div class="palette" id="palette" role="dialog" aria-modal="true" aria-labelledby="pal-title" hidden>
+          <h3 id="pal-title">Commands</h3>
+          <input id="palette-q" type="search" placeholder="Filter commands" aria-label="Filter commands">
+          <div id="palette-list" role="listbox" aria-label="Command results"></div>
+        </div>
+        <p id="palette-status" class="muted" role="status"></p>`,
+      "mobile-bottom-sheet": () => `
+        <h2>Mobile bottom sheet</h2>
+        <p class="lede muted">Thumb-zone picker with a drag handle. Backdrop, Escape, and Close return focus.</p>
+        <button class="btn btn-primary primary" id="open-sheet" type="button">Assign tax code</button>
+        <div class="backdrop" id="sheet-back" hidden></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+          <div class="handle" aria-hidden="true"></div>
+          <h3 id="sheet-title">Tax code for invoice 1842</h3>
+          <p class="muted sheet-copy">Pick the code operators will post.</p>
+          <button class="choice" type="button" data-code="TX-STD"><span class="mark">STD</span><span><strong>TX-STD</strong><small>Standard rated</small></span><span class="go" aria-hidden="true">›</span></button>
+          <button class="choice" type="button" data-code="TX-ZERO"><span class="mark">0</span><span><strong>TX-ZERO</strong><small>Zero rated</small></span><span class="go" aria-hidden="true">›</span></button>
+          <button class="choice" type="button" data-code="TX-EXEMPT"><span class="mark">EX</span><span><strong>TX-EXEMPT</strong><small>Exempt</small></span><span class="go" aria-hidden="true">›</span></button>
+          <div class="sheet-close"><button class="btn btn-secondary" id="close-sheet" type="button" aria-label="Close">Close</button></div>
+        </div>
+        <p id="sheet-status" class="muted" role="status"></p>`,
+      "onboarding-checklist": () => `
+        <h2>Progressive onboarding checklist</h2>
+        <p class="lede muted">A quiet checklist toward first value. No modal tour.</p>
+        <aside class="panel" id="checklist">
+          <div class="row" style="justify-content:space-between"><h3>First conversion</h3>
+          <button class="quiet" type="button" id="dismiss-check" aria-label="Dismiss checklist">Dismiss</button></div>
+          <p class="muted" id="check-progress">1 of 4 steps complete</p>
+          <div class="bar" aria-hidden="true"><span id="check-bar"></span></div>
+          <div class="steps">
+            <button class="step" type="button" data-step aria-pressed="true"><span>Import a CSV</span><span>Done</span></button>
+            <button class="step" type="button" data-step aria-pressed="false"><span>Map tax and vendor columns</span><span>Open</span></button>
+            <button class="step" type="button" data-step aria-pressed="false"><span>Review 3 exceptions</span><span>Open</span></button>
+            <button class="step" type="button" data-step aria-pressed="false"><span>Export the first file</span><span>Open</span></button>
+          </div>
+        </aside>`,
+      "filter-chips-recovery": () => `
+        <h2>Filter chips and recovery</h2>
+        <p class="lede muted">A zero-results state is not the same as no invoices yet.</p>
+        <div class="row" id="chip-row"></div>
+        <p id="match-count" role="status">2 invoices match</p>
+        <ul id="filter-results">
+          <li data-status="waiting" data-owner="kim">Invoice 1842 · waiting · Kim</li>
+          <li data-status="ready" data-owner="ortiz">Invoice 1843 · ready · Ortiz</li>
+          <li data-status="waiting" data-owner="shah">Invoice 1844 · waiting · Shah</li>
+        </ul>
+        <div class="panel" id="zero" hidden>
+          <h3>No invoices match these filters</h3>
+          <p class="muted">Waiting + Nguyen is empty. Clear filters to see the invoices still in this workspace.</p>
+          <button class="btn btn-primary primary" type="button" id="clear-filters">Clear all filters</button>
+        </div>
+        <div class="row"><button class="btn btn-secondary" type="button" id="filter-waiting">Filter waiting</button>
+        <button class="btn btn-secondary" type="button" id="filter-none">Filter waiting + Nguyen</button></div>`,
+      "destructive-confirm": () => `
+        <h2>Blast-radius destructive confirm</h2>
+        <p class="lede muted">Names the target and blast radius. Cancel is focused. Escape cancels.</p>
+        <div class="row"><button class="btn btn-danger danger" id="open-delete" type="button">Delete 14 records</button>
+        <button class="btn btn-secondary" id="open-typed" type="button">Purge workspace archive</button></div>
+        <div class="backdrop" id="confirm-back" hidden></div>
+        <div class="dialog" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+          <h3 id="confirm-title">Delete 14 records?</h3>
+          <p id="confirm-copy">This permanently deletes 14 waiting invoices from Northwind March. Undo is not available.</p>
+          <label id="typed-label" for="typed" hidden>Type DELETE 14 to confirm</label>
+          <input id="typed" hidden autocomplete="off">
+          <div class="row"><button class="btn btn-secondary" type="button" id="cancel-delete">Cancel</button>
+          <button class="btn btn-danger danger" type="button" id="confirm-delete">Delete 14 records</button></div>
+        </div>
+        <p id="confirm-status" class="muted" role="status"></p>`,
+      "inline-edit-autosave": () => `
+        <h2>Inline edit and auto-save</h2>
+        <p class="lede muted">Click a value to edit. Enter commits, Escape reverts.</p>
+        <div class="panel">
+          <div class="edit-row"><span>Vendor alias</span><button class="value" type="button" data-edit>Northwind Traders</button><span class="muted" data-status></span></div>
+          <div class="edit-row"><span>Tax code</span><button class="value" type="button" data-edit>TX-STD</button><span class="muted" data-status></span></div>
+        </div>
+        <p><button class="quiet" type="button" id="force-error">Next save fails</button></p>`,
+      "data-table-workbench": () => `
+        <h2>Operational data table</h2>
+        <p class="lede muted">Sticky header, pinned invoice column, sortable headers, and a density toggle. Phones get cards.</p>
+        <div class="row" style="margin-bottom:10px">
+          <div class="seg" role="group" aria-label="Table density">
+            <button type="button" id="density-compact" aria-pressed="true">Compact</button>
+            <button type="button" id="density-comfy" aria-pressed="false">Comfortable</button>
+          </div>
+        </div>
+        <div class="table-wrap workbench-wrap"><table class="workbench compact" id="grid">
+          <thead><tr>
+            <th class="pin"><button class="sort" type="button" data-sort="id">Invoice</button></th>
+            <th><button class="sort" type="button" data-sort="owner">Owner</button></th>
+            <th><button class="sort" type="button" data-sort="status">Status</button></th>
+            <th class="num"><button class="sort" type="button" data-sort="amount">Amount</button></th>
+            <th class="num"><button class="sort" type="button" data-sort="age">Age</button></th>
+          </tr></thead><tbody id="grid-body"></tbody></table></div>
+        <div class="cards" id="cards"></div>
+        <p id="sort-status" class="muted" role="status">Sorted by invoice, ascending.</p>`,
+      "record-file-compare": () => `
+        <h2>Record and file compare</h2>
+        <p class="lede muted">Orange marks a field a person still has to judge. Raw values stay visible.</p>
+        <div class="row">
+          <div class="seg" role="group" aria-label="Compare layout">
+            <button type="button" id="mode-split" aria-pressed="true">Side by side</button>
+            <button type="button" id="mode-unified" aria-pressed="false">Unified</button>
+          </div>
+          <label class="hit"><input type="checkbox" id="diffs-only"> Only show differences</label>
+          <button class="btn btn-primary primary" type="button" id="flag-review">Flag tax code for review</button>
+        </div>
+        <div class="counters" id="counters"></div>
+        <div class="compare-grid" id="compare" data-mode="split" data-layout="split" data-wide-evidence></div>
+        <p id="review-status" class="muted" role="status">Tax code still needs a person.</p>`,
+      "code-diff-viewer": () => {
+        const stats = diffStats();
+        return `
+        <h2>Code diff viewer</h2>
+        <p class="lede muted">Split or unified view, line numbers, gutters, and collapsed unchanged context.</p>
+        <div class="filehead">
+          <div class="row"><strong>column-map.ts</strong><span class="stat-pill" id="diff-pill"><span class="plus">+${stats.add}</span><span class="minus">−${stats.del}</span></span></div>
+          <div class="row">
+            <div class="seg" role="group" aria-label="Diff layout">
+              <button type="button" id="view-split" aria-pressed="true">Split</button>
+              <button type="button" id="view-unified" aria-pressed="false">Unified</button>
+            </div>
+            <button class="btn btn-secondary" type="button" id="copy-diff">Copy diff</button>
+          </div>
+        </div>
+        <div class="diff split" id="diff" data-layout="split" data-wide-evidence></div>
+        <p id="copy-status" class="muted" role="status"></p>`;
+      }
+    };
+
+    function bindOverlay(openId, closeId, panelId, backId) {
+      const openBtn = document.getElementById(openId);
+      const closeBtn = document.getElementById(closeId);
+      const panel = document.getElementById(panelId);
+      const back = document.getElementById(backId);
+      if (!openBtn) return;
+      const open = () => { panel.hidden = false; back.hidden = false; closeBtn.focus(); };
+      const close = () => { panel.hidden = true; back.hidden = true; openBtn.focus(); };
+      openBtn.addEventListener("click", open);
+      closeBtn.addEventListener("click", close);
+      back.addEventListener("click", close);
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !panel.hidden) close(); });
+    }
+
+    function bindCurrent(id) {
+      if (id === "overlay-dialog") bindOverlay("open-dialog", "close-dialog", "dlg", "dlg-back");
+      if (id === "side-drawer") bindOverlay("open-drawer", "close-drawer", "drawer", "dr-back");
+      if (id === "toast-feedback") {
+        const toast = document.getElementById("toast");
+        document.getElementById("save-ok").onclick = () => { toast.hidden = false; toast.textContent = "Saved 12 column mappings."; toast.className = "toast ok"; };
+        document.getElementById("save-fail").onclick = () => { toast.hidden = false; toast.textContent = "Save failed because the file is locked. Retry."; toast.className = "toast error"; };
+      }
+      if (id === "inline-validation") {
+        const input = document.getElementById("amount");
+        const error = document.getElementById("amount-error");
+        const validate = () => { const ok = input.value.trim() !== "" && !Number.isNaN(Number(input.value)); error.hidden = ok; input.setAttribute("aria-invalid", ok ? "false" : "true"); };
+        input.addEventListener("blur", validate);
+        document.getElementById("amount-form").addEventListener("submit", (event) => { event.preventDefault(); validate(); });
+      }
+      if (id === "download-export") {
+        const status = document.getElementById("export-status");
+        const run = (ok) => { status.textContent = "Preparing 128 rows…"; setTimeout(() => { status.textContent = ok ? "Downloaded conversions-2026-12-23.csv." : "Export failed because the file is locked. Retry."; status.className = ok ? "ok" : "error"; }, 400); };
+        document.getElementById("export-ok").onclick = () => run(true);
+        document.getElementById("export-fail").onclick = () => run(false);
+      }
+      if (id === "skeleton-loading") {
+        document.getElementById("load").onclick = () => {
+          document.getElementById("skeleton").hidden = false; document.getElementById("rows").hidden = true;
+          setTimeout(() => { document.getElementById("skeleton").hidden = true; document.getElementById("rows").hidden = false; }, 500);
+        };
+      }
+      if (id === "error-retry") {
+        document.getElementById("retry").onclick = () => { document.getElementById("fail").hidden = true; document.getElementById("ok").hidden = false; };
+      }
+      if (id === "settings-theme") {
+        document.getElementById("theme").value = root.dataset.theme;
+        document.getElementById("theme").onchange = (event) => setTheme(event.target.value);
+      }
+      if (id === "bulk-action-bar") {
+        const boxes = [...document.querySelectorAll("[data-row]")];
+        const bar = document.getElementById("bulk-bar");
+        const count = document.getElementById("bulk-count");
+        const status = document.getElementById("bulk-status");
+        const selected = () => boxes.filter((box) => box.checked);
+        const sync = () => {
+          boxes.forEach((box) => box.closest("tr").classList.toggle("is-selected", box.checked));
+          bar.hidden = selected().length === 0;
+          count.textContent = selected().length + " selected";
+        };
+        boxes.forEach((box) => box.addEventListener("change", sync));
+        document.getElementById("select-all").onclick = () => { boxes.forEach((box) => { box.checked = true; }); sync(); };
+        document.getElementById("deselect").onclick = () => { boxes.forEach((box) => { box.checked = false; }); sync(); };
+        document.getElementById("archive").onclick = () => { status.textContent = "Archived " + selected().length + " invoices."; };
+        document.getElementById("export").onclick = () => { status.textContent = "Exported " + selected().length + " invoices."; };
+        document.getElementById("delete").onclick = () => { status.textContent = "Delete is irreversible. Confirm the " + selected().length + " selected invoices first."; };
+        sync();
+      }
+      if (id === "undo-snackbar") {
+        const snack = document.getElementById("snack");
+        let pending = null, timer = 0;
+        const hide = () => { snack.hidden = true; pending = null; };
+        document.querySelectorAll("[data-archive]").forEach((btn) => btn.addEventListener("click", () => {
+          const item = btn.closest("[data-item]");
+          pending = { item, parent: item.parentElement, next: item.nextElementSibling };
+          item.remove();
+          document.getElementById("snack-text").textContent = "Archived " + btn.dataset.archive + " map.";
+          snack.hidden = false; document.getElementById("undo").focus();
+          clearTimeout(timer); timer = setTimeout(hide, 6000);
+        }));
+        document.getElementById("undo").onclick = () => { if (!pending) return; pending.parent.insertBefore(pending.item, pending.next); hide(); };
+      }
+      if (id === "command-palette") {
+        const COMMANDS = [
+          { group: "Recent", label: "Export conversions CSV", keys: "Ctrl E" },
+          { group: "Recent", label: "Open invoice 1842", keys: "G then I" },
+          { group: "Actions", label: "Rename column mapping", keys: "R" },
+          { group: "Jump", label: "Go to waiting invoices", keys: "G then W" }
+        ];
+        const openBtn = document.getElementById("open-palette");
+        const palette = document.getElementById("palette");
+        const back = document.getElementById("pal-back");
+        const query = document.getElementById("palette-q");
+        const list = document.getElementById("palette-list");
+        let active = 0, visible = [];
+        const render = () => {
+          visible = COMMANDS.filter((cmd) => cmd.label.toLowerCase().includes(query.value.trim().toLowerCase()));
+          list.innerHTML = visible.length ? visible.map((cmd, i) => `<button class="cmd" type="button" role="option" aria-selected="${i === active}" data-index="${i}"><span>${cmd.label}</span><span class="kbd">${cmd.keys}</span></button>`).join("") : "<p class='muted'>No commands match that filter.</p>";
+          list.querySelectorAll(".cmd").forEach((btn) => btn.onclick = () => run(Number(btn.dataset.index)));
+        };
+        const run = (index) => { const cmd = visible[index]; if (!cmd) return; document.getElementById("palette-status").textContent = "Ran: " + cmd.label + "."; close(); };
+        const open = () => { palette.hidden = false; back.hidden = false; query.value = ""; active = 0; render(); query.focus(); };
+        const close = () => { palette.hidden = true; back.hidden = true; openBtn.focus(); };
+        openBtn.onclick = open; back.onclick = close; query.oninput = () => { active = 0; render(); };
+        document.addEventListener("keydown", (event) => {
+          if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); palette.hidden ? open() : close(); }
+          if (palette.hidden) return;
+          if (event.key === "Escape") close();
+          if (event.key === "ArrowDown") { event.preventDefault(); active = Math.min(active + 1, Math.max(visible.length - 1, 0)); render(); }
+          if (event.key === "ArrowUp") { event.preventDefault(); active = Math.max(active - 1, 0); render(); }
+          if (event.key === "Enter") { event.preventDefault(); run(active); }
+        });
+      }
+      if (id === "mobile-bottom-sheet") {
+        const openBtn = document.getElementById("open-sheet");
+        const sheet = document.getElementById("sheet");
+        const back = document.getElementById("sheet-back");
+        const closeBtn = document.getElementById("close-sheet");
+        const open = () => { sheet.hidden = false; back.hidden = false; document.body.style.overflow = "hidden"; closeBtn.focus(); };
+        const close = () => { sheet.hidden = true; back.hidden = true; document.body.style.overflow = ""; openBtn.focus(); };
+        openBtn.onclick = open; closeBtn.onclick = close; back.onclick = close;
+        sheet.querySelectorAll("[data-code]").forEach((btn) => btn.onclick = () => { document.getElementById("sheet-status").textContent = "Assigned " + btn.dataset.code + " to invoice 1842."; close(); });
+        document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !sheet.hidden) close(); });
+      }
+      if (id === "onboarding-checklist") {
+        const steps = [...document.querySelectorAll("[data-step]")];
+        const sync = () => {
+          const done = steps.filter((step) => step.getAttribute("aria-pressed") === "true").length;
+          document.getElementById("check-progress").textContent = done + " of " + steps.length + " steps complete";
+          document.getElementById("check-bar").style.width = ((done / steps.length) * 100) + "%";
+          steps.forEach((step) => { step.querySelector("span:last-child").textContent = step.getAttribute("aria-pressed") === "true" ? "Done" : "Open"; });
+        };
+        steps.forEach((step) => step.onclick = () => { step.setAttribute("aria-pressed", step.getAttribute("aria-pressed") === "true" ? "false" : "true"); sync(); });
+        document.getElementById("dismiss-check").onclick = () => { document.getElementById("checklist").hidden = true; };
+        sync();
+      }
+      if (id === "filter-chips-recovery") {
+        const ITEMS = [...document.querySelectorAll("#filter-results li")];
+        let filters = [{ key: "status", value: "waiting", label: "Status: waiting" }];
+        const render = () => {
+          document.getElementById("chip-row").innerHTML = filters.map((filter, i) => `<span class="chip">${filter.label}<button type="button" data-remove="${i}" aria-label="Remove ${filter.label}">×</button></span>`).join("");
+          document.querySelectorAll("[data-remove]").forEach((btn) => btn.onclick = () => { filters.splice(Number(btn.dataset.remove), 1); render(); });
+          const shown = ITEMS.filter((item) => filters.every((filter) => item.dataset[filter.key] === filter.value));
+          ITEMS.forEach((item) => { item.hidden = !filters.every((filter) => item.dataset[filter.key] === filter.value); });
+          document.getElementById("match-count").textContent = shown.length + " invoices match";
+          document.getElementById("zero").hidden = shown.length !== 0;
+          document.getElementById("filter-results").hidden = shown.length === 0;
+        };
+        document.getElementById("filter-waiting").onclick = () => { filters = [{ key: "status", value: "waiting", label: "Status: waiting" }]; render(); };
+        document.getElementById("filter-none").onclick = () => { filters = [{ key: "status", value: "waiting", label: "Status: waiting" }, { key: "owner", value: "nguyen", label: "Owner: Nguyen" }]; render(); };
+        document.getElementById("clear-filters").onclick = () => { filters = []; render(); };
+        render();
+      }
+      if (id === "destructive-confirm") {
+        const dialog = document.getElementById("confirm");
+        const back = document.getElementById("confirm-back");
+        const cancelBtn = document.getElementById("cancel-delete");
+        const confirmBtn = document.getElementById("confirm-delete");
+        const typed = document.getElementById("typed");
+        let opener = document.getElementById("open-delete");
+        let needsTyped = false;
+        const syncTyped = () => { confirmBtn.disabled = needsTyped && typed.value.trim() !== "DELETE 14"; };
+        const open = (fromTyped) => {
+          needsTyped = fromTyped;
+          opener = fromTyped ? document.getElementById("open-typed") : document.getElementById("open-delete");
+          document.getElementById("confirm-title").textContent = fromTyped ? "Purge workspace archive?" : "Delete 14 records?";
+          typed.hidden = document.getElementById("typed-label").hidden = !fromTyped;
+          typed.value = ""; dialog.hidden = false; back.hidden = false; syncTyped(); cancelBtn.focus();
+        };
+        const close = () => { dialog.hidden = true; back.hidden = true; opener.focus(); };
+        document.getElementById("open-delete").onclick = () => open(false);
+        document.getElementById("open-typed").onclick = () => open(true);
+        cancelBtn.onclick = close; back.onclick = close; typed.oninput = syncTyped;
+        typed.onkeydown = (event) => { if (event.key === "Enter") event.preventDefault(); };
+        confirmBtn.onclick = () => { if (confirmBtn.disabled) return; document.getElementById("confirm-status").textContent = needsTyped ? "Purged the Northwind March archive." : "Deleted 14 waiting invoices."; close(); };
+        document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !dialog.hidden) close(); });
+      }
+      if (id === "inline-edit-autosave") {
+        let failNext = false;
+        document.getElementById("force-error").onclick = () => { failNext = true; };
+        const start = (btn) => {
+          const status = btn.parentElement.querySelector("[data-status]");
+          const original = btn.textContent;
+          const input = document.createElement("input");
+          input.value = original; input.setAttribute("aria-label", btn.previousElementSibling.textContent);
+          btn.replaceWith(input); input.focus();
+          const restore = (text) => { const next = document.createElement("button"); next.type = "button"; next.className = "value"; next.dataset.edit = ""; next.textContent = text; next.onclick = () => start(next); input.replaceWith(next); return next; };
+          const commit = () => {
+            restore(input.value.trim() || original);
+            status.textContent = "Saving…";
+            setTimeout(() => {
+              if (failNext) { failNext = false; status.innerHTML = ""; const retry = document.createElement("button"); retry.type = "button"; retry.className = "btn btn-secondary"; retry.textContent = "Error — Retry"; retry.onclick = () => { status.textContent = "Saved"; }; status.appendChild(retry); }
+              else status.textContent = "Saved";
+            }, 280);
+          };
+          input.onkeydown = (event) => { if (event.key === "Enter") { event.preventDefault(); commit(); } if (event.key === "Escape") restore(original); };
+        };
+        document.querySelectorAll("[data-edit]").forEach((btn) => btn.onclick = () => start(btn));
+      }
+      if (id === "data-table-workbench") {
+        const ROWS = [
+          { id: "1842", owner: "Kim", status: "Waiting", amount: 1240, age: 6 },
+          { id: "1843", owner: "Ortiz", status: "Ready", amount: 860.5, age: 2 },
+          { id: "1844", owner: "Shah", status: "Waiting", amount: 2015, age: 11 },
+          { id: "1845", owner: "Nguyen", status: "Ready", amount: 430, age: 1 },
+          { id: "1846", owner: "Ibarra", status: "Hold", amount: 990, age: 4 }
+        ];
+        let sortKey = "id", sortDir = 1, selected = "1842";
+        const money = (n) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const render = () => {
+          const rows = [...ROWS].sort((a, b) => (a[sortKey] > b[sortKey] ? sortDir : a[sortKey] < b[sortKey] ? -sortDir : 0));
+          document.getElementById("grid-body").innerHTML = rows.map((row) => `<tr class="${row.id === selected ? "is-selected" : ""}"><td class="pin"><button class="id-btn" type="button" data-select="${row.id}">${row.id}</button></td><td>${row.owner}</td><td><span class="pill-status">${row.status}</span></td><td class="num">${money(row.amount)}</td><td class="num">${row.age}</td></tr>`).join("");
+          document.getElementById("cards").innerHTML = rows.map((row) => `<article class="card"><h3>Invoice ${row.id}</h3><p>${row.owner} · ${row.status}</p><p class="num">${money(row.amount)}</p><button class="btn btn-secondary" type="button" data-select="${row.id}">Select invoice ${row.id}</button></article>`).join("");
+          document.querySelectorAll("[data-select]").forEach((btn) => btn.onclick = () => { selected = btn.dataset.select; render(); });
+          document.querySelectorAll("[data-sort]").forEach((btn) => {
+            const mark = btn.dataset.sort === sortKey ? (sortDir === 1 ? " ↑" : " ↓") : "";
+            btn.textContent = btn.textContent.replace(/[↑↓]/g, "").trim() + mark;
+            btn.setAttribute("aria-sort", btn.dataset.sort === sortKey ? (sortDir === 1 ? "ascending" : "descending") : "none");
+          });
+          document.getElementById("sort-status").textContent = "Sorted by " + sortKey + ", " + (sortDir === 1 ? "ascending" : "descending") + ".";
+        };
+        document.querySelectorAll("[data-sort]").forEach((btn) => btn.onclick = () => { const key = btn.dataset.sort; if (sortKey === key) sortDir *= -1; else { sortKey = key; sortDir = 1; } render(); });
+        const setDensity = (compact) => {
+          document.getElementById("grid").classList.toggle("compact", compact);
+          document.getElementById("density-compact").setAttribute("aria-pressed", compact ? "true" : "false");
+          document.getElementById("density-comfy").setAttribute("aria-pressed", compact ? "false" : "true");
+        };
+        document.getElementById("density-compact").onclick = () => setDensity(true);
+        document.getElementById("density-comfy").onclick = () => setDensity(false);
+        render();
+      }
+      if (id === "record-file-compare") {
+        const LEFT = { name: "Northwind March", tax: "TX-STD", vendor: "NW-TRADERS", terms: "NET30", warehouse: "DAL-2" };
+        const RIGHT = { name: "Northwind March", tax: "TX-ZERO", vendor: "NW-TRADERS", terms: "NET45", warehouse: "", region: "SOUTH" };
+        const KEYS = ["name", "tax", "vendor", "terms", "warehouse", "region"];
+        const kind = (key) => { const a = LEFT[key], b = RIGHT[key]; if (a && !b) return "removed"; if (!a && b) return "added"; if (a !== b) return "changed"; return "matched"; };
+        const tone = (key) => key === "tax" && kind(key) !== "matched" ? "needs-review" : kind(key);
+        const render = () => {
+          const diffsOnly = document.getElementById("diffs-only").checked;
+          const counts = { matched: 0, changed: 0, added: 0, removed: 0 };
+          KEYS.forEach((key) => { counts[kind(key)] += 1; });
+          document.getElementById("counters").innerHTML = Object.entries(counts).map(([k, v]) => `<span>${v} ${k}</span>`).join("");
+          const rows = KEYS.filter((key) => !diffsOnly || kind(key) !== "matched").map((key) => `<div class="field ${tone(key)}"><strong>${key}</strong><span>${LEFT[key] || "—"}</span><span>${RIGHT[key] || "—"}</span></div>`).join("");
+          const compare = document.getElementById("compare");
+          compare.innerHTML = compare.dataset.mode === "unified"
+            ? `<section class="card"><h3>Unified profile diff</h3>${rows}</section>`
+            : `<section class="card"><h3>Profile A · posted</h3>${KEYS.map((key) => `<p><strong>${key}</strong> <span class="num">${LEFT[key] || "—"}</span></p>`).join("")}</section><section class="card"><h3>Profile B · incoming</h3>${KEYS.map((key) => `<p><strong>${key}</strong> <span class="num">${RIGHT[key] || "—"}</span></p>`).join("")}</section><section class="card" style="grid-column:1/-1"><h3>Field comparison</h3>${rows}</section>`;
+        };
+        document.getElementById("mode-split").onclick = () => { document.getElementById("compare").dataset.mode = "split"; document.getElementById("mode-split").setAttribute("aria-pressed", "true"); document.getElementById("mode-unified").setAttribute("aria-pressed", "false"); render(); };
+        document.getElementById("mode-unified").onclick = () => { document.getElementById("compare").dataset.mode = "unified"; document.getElementById("mode-split").setAttribute("aria-pressed", "false"); document.getElementById("mode-unified").setAttribute("aria-pressed", "true"); render(); };
+        document.getElementById("diffs-only").onchange = render;
+        document.getElementById("flag-review").onclick = () => { document.getElementById("review-status").textContent = "Flagged tax code TX-STD → TX-ZERO for a person to confirm."; };
+        render();
+      }
+      if (id === "code-diff-viewer") {
+        let mode = window.matchMedia("(max-width: 800px)").matches ? "unified" : "split", expanded = false;
+        const cell = (line, side) => {
+          if (mode === "split" && ((side === "old" && line.t === "add") || (side === "new" && line.t === "del"))) {
+            return `<div class="diff-row"><span class="ln"></span><span class="gutter"></span><span></span></div>`;
+          }
+          const cls = line.t === "add" ? "add" : line.t === "del" ? "del" : "";
+          const mark = line.t === "add" ? "+" : line.t === "del" ? "−" : " ";
+          const num = side === "old" ? line.o : line.n;
+          return `<div class="diff-row ${cls}"><span class="ln">${num}</span><span class="gutter">${mark}</span><span>${paint(line.text, line.tok)}</span></div>`;
+        };
+        const renderLines = (lines) => mode === "unified"
+          ? lines.map((line) => cell(line, line.t === "del" ? "old" : "new")).join("")
+          : lines.map((line) => `<div class="split-line"><div>${cell(line, "old")}</div><div>${cell(line, "new")}</div></div>`).join("");
+        const render = () => {
+          const diff = document.getElementById("diff");
+          diff.className = "diff " + mode;
+          diff.innerHTML = DIFF_HUNKS.map((hunk) => {
+            if (hunk.skip && !expanded) return `<button class="hunk" type="button" id="expand-hunk">Expand ${hunk.skip} unchanged lines</button>`;
+            if (hunk.skip && expanded) return `<button class="hunk" type="button" id="expand-hunk">Collapse ${hunk.skip} unchanged lines</button>` + renderLines(hunk.lines);
+            return renderLines(hunk.lines);
+          }).join("");
+          document.getElementById("expand-hunk")?.addEventListener("click", () => { expanded = !expanded; render(); });
+        };
+        document.getElementById("view-split").onclick = () => { mode = "split"; document.getElementById("view-split").setAttribute("aria-pressed", "true"); document.getElementById("view-unified").setAttribute("aria-pressed", "false"); render(); };
+        document.getElementById("view-unified").onclick = () => { mode = "unified"; document.getElementById("view-split").setAttribute("aria-pressed", "false"); document.getElementById("view-unified").setAttribute("aria-pressed", "true"); render(); };
+        document.getElementById("copy-diff").onclick = async () => {
+          try { await navigator.clipboard.writeText(diffText()); document.getElementById("copy-status").textContent = "Copied column-map.ts diff."; }
+          catch { document.getElementById("copy-status").textContent = "Copy failed because the clipboard is blocked. Select the diff instead."; }
+        };
+        document.getElementById("view-split").setAttribute("aria-pressed", mode === "split" ? "true" : "false");
+        document.getElementById("view-unified").setAttribute("aria-pressed", mode === "unified" ? "true" : "false");
+        render();
+      }
+    }
+
+    function show(id) {
+      stage.innerHTML = VIEWS[id]();
+      [...nav.querySelectorAll("button")].forEach((btn) => btn.setAttribute("aria-current", btn.dataset.id === id ? "true" : "false"));
+      pick.value = id;
+      bindCurrent(id);
+      history.replaceState(null, "", "#" + id);
+    }
+
+    GROUPS.forEach(([label, ids]) => {
+      const heading = document.createElement("div");
+      heading.className = "group";
+      heading.textContent = label;
+      nav.appendChild(heading);
+      ids.forEach((id) => {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.dataset.id = id; btn.textContent = TITLES[id];
+        btn.addEventListener("click", () => show(id));
+        nav.appendChild(btn);
+      });
+    });
+    RECIPES.forEach(([id, title]) => {
+      const opt = document.createElement("option");
+      opt.value = id; opt.textContent = title; pick.appendChild(opt);
+    });
+    pick.addEventListener("change", () => show(pick.value));
+    window.addEventListener("hashchange", () => {
+      const id = location.hash.slice(1);
+      if (RECIPES.some(([recipeId]) => recipeId === id)) show(id);
+    });
+    const initial = RECIPES.some(([id]) => id === location.hash.slice(1)) ? location.hash.slice(1) : "bulk-action-bar";
+    show(initial);
+  </script>
+</body>
+</html>

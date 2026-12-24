@@ -2,9 +2,13 @@
 
 ## Unreleased
 
+- Added 11 offline UX mechanic recipes: bulk-action bar, undo snackbar, command palette, mobile bottom sheet, onboarding checklist, filter-chip recovery, blast-radius destructive confirm, inline edit with auto-save, operational data table, record/file compare, and code diff viewer. `recipes/preview.html` is a self-contained showcase of all 22 recipes with kit switching and an icon theme toggle.
+- Polished the showcase and the 11 new recipes so navigation, tables, diffs, sheets, and review surfaces use tonal layers and hairlines instead of boxed wireframe borders.
+- Added `line-subtle` to all six kits and `tools/validate_theme.py`. `--line` stays at 3:1 for interactive control outlines; `--line-subtle` is the softer structural hairline. Documented the borderless-chrome versus action-button CSS convention and a mandatory screenshot visual-craft self-review before UI work is marked ready.
+- Scrubbed public-repo workplace and owner-handle wording outside the required package identity, and added self-contained labels for every kit, token, recipe, and checklist item.
 - Added the `operational-workbench` profile and `signal-workbench` kit: one orange signal color, dark-first tonal layers, human-in-the-loop invariants, and side-by-side evidence layouts.
 - Every base kit now has an intentional open-licensed font pairing, a 4-part accent set (`accent_fill`, `accent_text`, `accent_wash`, `on_accent`), and a `carbon_index_tokens` block that can be posted to Carbon Index with no translation. Data-heavy kits use a slashed-zero monospace.
-- Profiles and `page-checks.js` now cover the 2560x1440 CSS viewport used by 4K monitors at 150% scaling, including a 90ch prose cap.
+- Profiles and `page-checks.js` now cover the wide 2560px desktop viewport, including a 90ch prose cap.
 - Recipes carry Carbon Index metadata (`level`, demo states, `prefers-reduced-motion`, `--ix-*` tokens) and stay offline-ready. Direction may query Carbon Index when `DESIGN_LIBRARY_URL` and `AGENT_API_TOKEN` are set, and otherwise falls back to local kits and recipes.
 - Bumped the portable manifest to 0.5.0. Added `rules/invariants.md` (ten pass/fail UX and UI outcomes), three app profiles, five base kits with light and dark tokens, `patterns/patterns.json` with `when_to_use` and `avoid_when`, offline recipes, `rubrics/ux-rubric.md`, and a five-line `DESIGN.md` summary header.
 - Theme modes are Base Kit (auto-picked from the app profile), Kit Remix, and Creative Theme. Unbranded new projects no longer stall on a 2-3 direction picker. `tools/validate_theme.py` checks WCAG AA contrast, light/dark surface separation, and anti-slop rules before UI code is written. `tools/save_theme.py` stores a validated custom theme under `kits/`.

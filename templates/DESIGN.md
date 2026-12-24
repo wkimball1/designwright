@@ -15,13 +15,14 @@ Copy this template into a project as a proposed `DESIGN.md` only after the theme
 ## 2. Explicit Anti-Cliché Bans (Unless Brief Demands Otherwise)
 - No unprompted warm-cream / parchment AI surfaces.
 - No default purple-to-blue gradients or uniform rounded-card bento grids.
-- No decorative SaaS marketing headers on utilities or converters.
+- No decorative SaaS marketing headers on utilities or record-conversion tools.
 - No raw shadows without elevation rules or uncalibrated contrast.
 - No text-button theme toggle; use a sun/moon icon or a settings control.
 
 ## 3. Token Roles (Owning Layer: CSS / Theme)
 Role names match `templates/design-tokens.template.json`. Values come from the project, never from this template.
-- Surfaces: `surface`, `surface-raised`, `surface-sunken`, `line`
+- Surfaces: `surface`, `surface-raised`, `surface-sunken`, `line`, `line-subtle`
+- Chrome: never put a box border on a bare global `button` selector. Action buttons use `.btn`, `.btn-primary`, and `.btn-secondary`. Sidebar links, sortable table headers, clickable cell IDs, and mobile sheet rows stay borderless. Structural dividers use `line-subtle`; interactive control outlines use `line`.
 - Ink: `ink`, `ink-secondary`, `ink-tertiary`
 - Accent & Semantic: `accent`, `accent-ink`, `success`, `warning`, `danger`, `info` (status is dot + text, never color alone)
 - Type: exactly three roles, `display`, `body`, and `data` (tabular numerals)
