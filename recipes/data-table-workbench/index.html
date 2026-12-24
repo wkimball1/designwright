@@ -60,29 +60,40 @@
       border-bottom-width: 2px; border-radius: 4px; font: 12px/1.4 "IBM Plex Mono", ui-monospace, monospace;
       background: var(--surface-sunken); color: var(--ink);
     }
+    :root { --hairline: color-mix(in srgb, var(--line) 38%, transparent); }
     table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); }
     th { font-size: 12px; letter-spacing: 0.02em; color: var(--ink-secondary); }
     .num { text-align: right; font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
     label.hit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
     [hidden] { display: none !important; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-    
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .table-wrap { overflow: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-raised); }
-    table.workbench { min-width: 720px; }
+    button { border-color: transparent; background: var(--surface-sunken); }
+    .icon-btn { background: var(--surface-sunken); }
+    .card { border: 0; box-shadow: 0 0 0 1px var(--hairline); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--surface-sunken); gap: 2px; }
+    .seg button { min-height: 36px; background: transparent; }
+    .seg button[aria-pressed="true"] { background: var(--surface-raised); box-shadow: 0 0 0 1px var(--hairline); }
+    .table-wrap { overflow: auto; max-height: 420px; border-radius: 8px; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--hairline); }
+    table.workbench { min-width: 760px; }
     table.workbench th, table.workbench td { white-space: nowrap; }
-    table.workbench thead th { position: sticky; top: 0; background: var(--surface-raised); z-index: 2; }
-    table.workbench .pin { position: sticky; left: 0; background: var(--surface-raised); z-index: 1; }
-    table.workbench thead .pin { z-index: 3; }
+    table.workbench thead th { position: sticky; top: 0; background: var(--surface-sunken); z-index: 2; }
+    table.workbench .pin { position: sticky; left: 0; background: var(--surface-raised); z-index: 1; box-shadow: 8px 0 10px -8px rgb(0 0 0 / 0.22); }
+    table.workbench thead .pin { z-index: 3; background: var(--surface-sunken); }
     table.workbench tbody tr:hover { background: var(--surface-sunken); }
     table.workbench tbody tr.is-selected { background: var(--accent-wash); }
-    table.workbench.compact th, table.workbench.compact td { padding: 4px 8px; }
-    .sort { border: 0; background: transparent; padding: 0 4px; min-height: 44px; }
+    table.workbench tbody tr:hover .pin, table.workbench tbody tr.is-selected .pin { background: inherit; }
+    table.workbench.compact th, table.workbench.compact td { padding: 6px 10px; }
+    .sort, .id-btn { border: 0; background: transparent; padding: 0; min-height: 44px; color: inherit; }
+    .sort { font-weight: 650; }
+    .id-btn { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
+    .pill-status { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--surface-sunken); color: var(--ink-secondary); font-size: 12px; }
     .cards { display: none; }
     @media (max-width: 700px) {
       .table-wrap { display: none; }
       .cards { display: grid; gap: 8px; }
+      .seg button { min-height: 44px; }
     }
     
   </style>
@@ -99,7 +110,10 @@
     
     <p class="muted">Sticky header, pinned invoice column, sortable headers, and a compact density toggle. On a phone the same rows become cards.</p>
     <div class="toolbar">
-      <button type="button" id="density" aria-pressed="false">Comfortable density</button>
+      <div class="seg" role="group" aria-label="Table density">
+        <button type="button" id="density-compact" aria-pressed="true">Compact</button>
+        <button type="button" id="density-comfy" aria-pressed="false">Comfortable</button>
+      </div>
     </div>
     <div class="table-wrap">
       <table class="workbench compact" id="grid">
@@ -149,7 +163,7 @@
     function money(n) { return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     function render() {
       const rows = [...ROWS].sort((a, b) => (a[sortKey] > b[sortKey] ? sortDir : a[sortKey] < b[sortKey] ? -sortDir : 0));
-      body.innerHTML = rows.map((row) => '<tr data-id="' + row.id + '" class="' + (row.id === selected ? "is-selected" : "") + '"><td class="pin"><button type="button" data-select="' + row.id + '">' + row.id + '</button></td><td>' + row.owner + '</td><td>' + row.status + '</td><td class="num">' + money(row.amount) + '</td><td class="num">' + row.age + "</td></tr>").join("");
+      body.innerHTML = rows.map((row) => '<tr data-id="' + row.id + '" class="' + (row.id === selected ? "is-selected" : "") + '"><td class="pin"><button class="id-btn" type="button" data-select="' + row.id + '">' + row.id + '</button></td><td>' + row.owner + '</td><td><span class="pill-status">' + row.status + '</span></td><td class="num">' + money(row.amount) + '</td><td class="num">' + row.age + "</td></tr>").join("");
       cards.innerHTML = rows.map((row) => '<article class="card"><h2>Invoice ' + row.id + '</h2><p>' + row.owner + " · " + row.status + '</p><p class="num">' + money(row.amount) + " · " + row.age + " days</p><button type=\"button\" data-select=\"" + row.id + "\">Select invoice " + row.id + "</button></article>").join("");
       document.querySelectorAll("[data-select]").forEach((btn) => btn.addEventListener("click", () => { selected = btn.dataset.select; render(); }));
       document.querySelectorAll("[data-sort]").forEach((btn) => {
@@ -165,12 +179,13 @@
       if (sortKey === key) sortDir *= -1; else { sortKey = key; sortDir = 1; }
       render();
     }));
-    document.getElementById("density").addEventListener("click", (event) => {
-      const table = document.getElementById("grid");
-      const compact = table.classList.toggle("compact");
-      event.currentTarget.setAttribute("aria-pressed", compact ? "false" : "true");
-      event.currentTarget.textContent = compact ? "Comfortable density" : "Compact density";
-    });
+    function setDensity(compact) {
+      document.getElementById("grid").classList.toggle("compact", compact);
+      document.getElementById("density-compact").setAttribute("aria-pressed", compact ? "true" : "false");
+      document.getElementById("density-comfy").setAttribute("aria-pressed", compact ? "false" : "true");
+    }
+    document.getElementById("density-compact").addEventListener("click", () => setDensity(true));
+    document.getElementById("density-comfy").addEventListener("click", () => setDensity(false));
     render();
     
   </script>

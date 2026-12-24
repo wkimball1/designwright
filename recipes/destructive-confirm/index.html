@@ -68,9 +68,13 @@
     [hidden] { display: none !important; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     
+    :root { --hairline: color-mix(in srgb, var(--line) 38%, transparent); }
+    button { border-color: transparent; background: var(--surface-sunken); }
+    button.danger { background: var(--danger); }
+    .icon-btn { background: var(--surface-sunken); }
     .dialog { position: fixed; inset: 18% 16px auto; max-width: 440px; margin: auto; z-index: 30;
-      background: var(--surface-raised); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
-    .dialog input { width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+      background: var(--surface-raised); border-radius: 12px; padding: 18px; box-shadow: 0 16px 40px rgb(0 0 0 / 0.2); }
+    .dialog input { width: 100%; padding: 0 10px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--surface); }
     
   </style>
 </head>

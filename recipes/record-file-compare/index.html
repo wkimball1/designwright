@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profile, file, and record compare recipe</title>
   <style>
     :root, [data-theme="light"] {
-      --surface: #f3f5f7; --surface-raised: #ffffff; --surface-sunken: #e6ebf0;
-      --ink: #12161c; --ink-secondary: #3a4554; --ink-tertiary: #546070;
-      --accent: #0b57d0; --accent-ink: #ffffff; --accent-wash: #e7f0ff;
-      --line: #7d8b9a; --danger: #b42318; --success: #0b6b38; --warning: #8a4b00;
-      --ix-accent: #0b57d0; --ix-bg: #f3f5f7; --ix-fg: #12161c; --ix-muted: #3a4554;
-      --ix-danger: #b42318; --ix-ok: #0b6b38; --ix-radius: 4px; --ix-space: 12px;
+      --surface: #ffffff; --surface-raised: #f2f3f6; --surface-sunken: #e5e7ec;
+      --ink: #0c0d10; --ink-secondary: #434751; --ink-tertiary: #5a5f6b;
+      --accent: #f05a14; --accent-ink: #160800; --accent-wash: #ffeadf;
+      --line: #6c717e; --danger: #b23a00; --success: #5a5f6b; --warning: #b23a00;
+      --ix-accent: #f05a14; --ix-bg: #ffffff; --ix-fg: #0c0d10; --ix-muted: #434751;
+      --ix-danger: #b23a00; --ix-ok: #5a5f6b; --ix-radius: 10px; --ix-space: 10px;
       --ix-duration: 120ms; --ix-ease: ease-out;
     }
     [data-theme="dark"] {
-      --surface: #10151c; --surface-raised: #1a212b; --surface-sunken: #0b0e13;
-      --ink: #e8eef6; --ink-secondary: #b7c2d0; --ink-tertiary: #93a0b0;
-      --accent: #7eb0ff; --accent-ink: #071018; --accent-wash: #152033;
-      --line: #6b7c90; --danger: #ff8a80; --success: #5dcea0; --warning: #f0c14d;
-      --ix-accent: #7eb0ff; --ix-bg: #10151c; --ix-fg: #e8eef6; --ix-muted: #b7c2d0;
-      --ix-danger: #ff8a80; --ix-ok: #5dcea0; --ix-radius: 4px; --ix-space: 12px;
+      --surface: #0a0b0e; --surface-raised: #1e2129; --surface-sunken: #14161b;
+      --ink: #f3f4f6; --ink-secondary: #bcc1cc; --ink-tertiary: #979dab;
+      --accent: #ff6f33; --accent-ink: #160800; --accent-wash: #2b1509;
+      --line: #7e8493; --danger: #ff8450; --success: #979dab; --warning: #ff8450;
+      --ix-accent: #ff6f33; --ix-bg: #0a0b0e; --ix-fg: #f3f4f6; --ix-muted: #bcc1cc;
+      --ix-danger: #ff8450; --ix-ok: #979dab; --ix-radius: 10px; --ix-space: 10px;
       --ix-duration: 120ms; --ix-ease: ease-out;
     }
     * { box-sizing: border-box; }
@@ -28,7 +28,7 @@
     html[data-theme="dark"] { color-scheme: dark; }
     html, body { margin: 0; }
     body {
-      font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+      font: 14px/1.45 "Hanken Grotesk", system-ui, sans-serif;
       background: var(--ix-bg); color: var(--ix-fg);
     }
     main { max-width: 960px; margin: 0 auto; padding: 20px 16px 96px; }
@@ -63,19 +63,28 @@
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
     th { font-size: 12px; letter-spacing: 0.02em; color: var(--ink-secondary); }
-    .num { text-align: right; font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
+    .num { text-align: right; font-family: "Google Sans Code", "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
     label.hit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
     [hidden] { display: none !important; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     
+    :root { --hairline: color-mix(in srgb, var(--line) 38%, transparent); }
+    button { border-color: transparent; background: var(--surface-sunken); }
+    button.primary { background: var(--accent); color: var(--accent-ink); }
+    .icon-btn { background: var(--surface-sunken); }
+    .card { border: 0; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--hairline); }
+    .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--surface-sunken); gap: 2px; }
+    .seg button { min-height: 36px; background: transparent; }
+    .seg button[aria-pressed="true"] { background: var(--surface-raised); box-shadow: 0 0 0 1px var(--hairline); }
     .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .compare-grid[data-mode="unified"] { grid-template-columns: 1fr; }
-    .field { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px; padding: 8px; border-bottom: 1px solid var(--line); }
-    .field.changed { background: var(--accent-wash); }
-    .field.added { outline: 1px solid var(--accent); }
-    .field.removed { opacity: 1; background: var(--surface-sunken); }
-    .counters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .counters span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; background: var(--surface-raised); }
+    .field { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px; padding: 10px 8px; border-bottom: 1px solid var(--hairline);
+      font-family: "Google Sans Code", "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
+    .field strong { font-family: "Hanken Grotesk", system-ui, sans-serif; }
+    .field.changed, .field.added, .field.removed { background: var(--surface-sunken); }
+    .field.needs-review { background: var(--accent-wash); box-shadow: inset 3px 0 0 var(--accent); }
+    .counters { display: flex; flex-wrap: wrap; gap: 12px; color: var(--ink-secondary); font-variant-numeric: tabular-nums slashed-zero; }
+    @media (max-width: 800px) { .seg button { min-height: 44px; } }
     @media (max-width: 800px) {
       .compare-grid { grid-template-columns: 1fr; }
       .field { grid-template-columns: 1fr; }
@@ -87,16 +96,18 @@
   <main class="wide">
     <div class="top">
       <h1>Profile, file, and record compare</h1>
-      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to dark theme">
-        <svg class="icon-moon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 10 4.8 4.8 0 0 1 10.5 2.2z" fill="currentColor"/></svg>
-        <svg class="icon-sun" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" hidden><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13" stroke="currentColor"/></svg>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to light theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M10.5 2.2A6 6 0 1 0 13.8 10 4.8 4.8 0 0 1 10.5 2.2z" fill="currentColor"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13" stroke="currentColor"/></svg>
       </button>
     </div>
     
     <p class="muted">Compare two conversion profiles. Orange marks a field a person still has to judge. Raw values stay visible.</p>
     <div class="row">
-      <button type="button" id="mode-split" aria-pressed="true">Side by side</button>
-      <button type="button" id="mode-unified" aria-pressed="false">Unified</button>
+      <div class="seg" role="group" aria-label="Compare layout">
+        <button type="button" id="mode-split" aria-pressed="true">Side by side</button>
+        <button type="button" id="mode-unified" aria-pressed="false">Unified</button>
+      </div>
       <label class="hit"><input type="checkbox" id="diffs-only"> Only show differences</label>
       <button class="primary" type="button" id="flag-review">Flag tax code for review</button>
     </div>
@@ -137,13 +148,13 @@
       KEYS.forEach((key) => { counts[kind(key)] += 1; });
       counters.innerHTML = Object.entries(counts).map(([k, v]) => "<span>" + v + " " + k + "</span>").join("");
       const rows = KEYS.filter((key) => !diffsOnly || kind(key) !== "matched").map((key) => {
-        const k = kind(key);
+        const k = key === "tax" && kind(key) !== "matched" ? "needs-review" : kind(key);
         return '<div class="field ' + k + '"><strong>' + key + "</strong><span>" + (LEFT[key] || "—") + "</span><span>" + (RIGHT[key] || "—") + "</span></div>";
       }).join("");
       if (compare.dataset.mode === "unified") {
         compare.innerHTML = '<section class="card"><h2>Unified profile diff</h2>' + rows + "</section>";
       } else {
-        compare.innerHTML = '<section class="card"><h2>Profile A · posted</h2>' + KEYS.map((key) => "<p><strong>" + key + "</strong> " + (LEFT[key] || "—") + "</p>").join("") + '</section><section class="card"><h2>Profile B · incoming</h2>' + KEYS.map((key) => "<p><strong>" + key + "</strong> " + (RIGHT[key] || "—") + "</p>").join("") + '</section><section class="card" style="grid-column:1/-1"><h2>Field comparison</h2>' + rows + "</section>";
+        compare.innerHTML = '<section class="card"><h2>Profile A · posted</h2>' + KEYS.map((key) => "<p><strong>" + key + "</strong> <span class=\"num\">" + (LEFT[key] || "—") + "</span></p>").join("") + '</section><section class="card"><h2>Profile B · incoming</h2>' + KEYS.map((key) => "<p><strong>" + key + "</strong> <span class=\"num\">" + (RIGHT[key] || "—") + "</span></p>").join("") + '</section><section class="card" style="grid-column:1/-1"><h2>Field comparison</h2>' + rows + "</section>";
       }
     }
     document.getElementById("mode-split").addEventListener("click", () => {

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added 11 offline UX mechanic recipes: bulk-action bar, undo snackbar, command palette, mobile bottom sheet, onboarding checklist, filter-chip recovery, blast-radius destructive confirm, inline edit with auto-save, operational data table, record/file compare, and code diff viewer. `recipes/preview.html` is a self-contained showcase of all 22 recipes with kit switching and an icon theme toggle.
+- Polished the showcase and the 11 new recipes so navigation, tables, diffs, sheets, and review surfaces use tonal layers and hairlines instead of boxed wireframe borders.
 - Added the `operational-workbench` profile and `signal-workbench` kit: one orange signal color, dark-first tonal layers, human-in-the-loop invariants, and side-by-side evidence layouts.
 - Every base kit now has an intentional open-licensed font pairing, a 4-part accent set (`accent_fill`, `accent_text`, `accent_wash`, `on_accent`), and a `carbon_index_tokens` block that can be posted to Carbon Index with no translation. Data-heavy kits use a slashed-zero monospace.
 - Profiles and `page-checks.js` now cover the 2560x1440 CSS viewport used by 4K monitors at 150% scaling, including a 90ch prose cap.

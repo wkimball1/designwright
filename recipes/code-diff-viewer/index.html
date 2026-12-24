@@ -68,19 +68,29 @@
     [hidden] { display: none !important; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     
+    :root { --hairline: color-mix(in srgb, var(--line) 38%, transparent); }
+    button { border-color: transparent; background: var(--surface-sunken); }
+    .icon-btn { background: var(--surface-sunken); }
     .filehead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-family: "IBM Plex Mono", ui-monospace, monospace; }
-    .diff { overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-raised); font: 13px/1.45 "IBM Plex Mono", ui-monospace, monospace; }
-    .diff-row { display: grid; grid-template-columns: 36px 18px minmax(0, 1fr); }
-    .diff.split .pair { display: grid; grid-template-columns: 1fr 1fr; }
-    .diff.split .pair > div { min-width: 0; overflow: auto; }
+    .stat-pill { display: inline-flex; gap: 8px; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--surface-sunken); font: 12px/1.4 "IBM Plex Mono", ui-monospace, monospace; }
+    .stat-pill .plus { color: var(--success); }
+    .stat-pill .minus { color: var(--danger); }
+    .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--surface-sunken); gap: 2px; }
+    .seg button { min-height: 36px; background: transparent; }
+    .seg button[aria-pressed="true"] { background: var(--surface-raised); box-shadow: 0 0 0 1px var(--hairline); }
+    .diff { overflow: auto; border-radius: 8px; background: var(--surface-raised); box-shadow: 0 0 0 1px var(--hairline); font: 13px/1.45 "IBM Plex Mono", ui-monospace, monospace; }
+    .diff-row { display: grid; grid-template-columns: 40px 18px minmax(0, 1fr); min-height: 24px; }
+    .diff-row span:last-child { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+    .split-line { display: grid; grid-template-columns: 1fr 1fr; }
+    .split-line > div { min-width: 0; overflow: hidden; }
+    .split-line > div + div { box-shadow: inset 1px 0 0 var(--hairline); }
     .ln { text-align: right; padding: 0 8px; color: var(--ink-secondary); }
-    .gutter { text-align: center; }
-    .add { background: color-mix(in srgb, var(--success) 18%, var(--surface-raised)); }
-    .del { background: color-mix(in srgb, var(--danger) 18%, var(--surface-raised)); }
-    .tok { background: color-mix(in srgb, var(--accent) 28%, transparent); }
-    .hunk { width: 100%; border: 0; border-radius: 0; background: var(--surface-sunken); text-align: left; }
-    .hunk, .skip-slot { min-height: 44px; }
+    .gutter { text-align: center; color: var(--ink-secondary); }
+    .add { background: color-mix(in srgb, var(--success) 16%, var(--surface-raised)); }
+    .del { background: color-mix(in srgb, var(--danger) 16%, var(--surface-raised)); }
+    .tok { background: color-mix(in srgb, var(--accent) 28%, transparent); border-radius: 2px; }
+    .hunk { width: 100%; min-height: 44px; border: 0; border-radius: 0; background: var(--surface-sunken); text-align: left; padding: 0 12px; color: var(--ink-secondary); }
+    @media (max-width: 700px) { .seg button { min-height: 44px; } }
     
   </style>
 </head>
@@ -96,11 +106,15 @@
     
     <p class="muted">Split or unified view, old and new line numbers, addition and deletion gutters, and collapsed unchanged context.</p>
     <div class="filehead">
-      <strong>column-map.ts</strong>
-      <span class="pill" id="diff-pill">+3 / −2</span>
       <div class="row">
-        <button type="button" id="view-split" aria-pressed="true">Split</button>
-        <button type="button" id="view-unified" aria-pressed="false">Unified</button>
+        <strong>column-map.ts</strong>
+        <span class="stat-pill" id="diff-pill"><span class="plus">+5</span><span class="minus">−2</span></span>
+      </div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="Diff layout">
+          <button type="button" id="view-split" aria-pressed="true">Split</button>
+          <button type="button" id="view-unified" aria-pressed="false">Unified</button>
+        </div>
         <button type="button" id="copy-diff">Copy diff</button>
       </div>
     </div>
@@ -122,47 +136,79 @@
       setTheme(root.dataset.theme === "dark" ? "light" : "dark");
     });
     
-    const LINES = [
-      { t: "ctx", o: 1, n: 1, text: "export function mapColumns(row) {" },
-      { t: "ctx", o: 2, n: 2, text: "  const vendor = row.vendor.trim();" },
-      { t: "del", o: 3, n: "", text: "  const tax = row.tax || \"TX-STD\";" },
-      { t: "add", o: "", n: 3, text: "  const tax = row.taxCode || \"TX-STD\";" },
-      { t: "ctx", o: 4, n: 4, text: "  const amount = Number(row.amount);" },
-      { t: "ctx", o: 5, n: 5, text: "  if (!vendor) throw new Error(\"vendor\");" },
-      { t: "skip", count: 18 },
-      { t: "ctx", o: 24, n: 24, text: "  return { vendor, tax, amount };" },
-      { t: "del", o: 25, n: "", text: "}" },
-      { t: "add", o: "", n: 25, text: "  // posted maps stay immutable" },
-      { t: "add", o: "", n: 26, text: "}" },
+    const HUNKS = [
+      { lines: [
+        { t: "ctx", o: 1, n: 1, text: "export function mapColumns(row) {" },
+        { t: "ctx", o: 2, n: 2, text: "  const vendor = String(row.vendor || \"\").trim();" },
+        { t: "del", o: 3, n: "", text: "  const tax = row.tax || \"TX-STD\";" },
+        { t: "add", o: "", n: 3, text: "  const tax = row.taxCode || \"TX-STD\";", tok: "taxCode" },
+        { t: "ctx", o: 4, n: 4, text: "  const amount = Number(row.amount);" },
+        { t: "ctx", o: 5, n: 5, text: "  if (!vendor) throw new Error(\"vendor\");" },
+        { t: "add", o: "", n: 6, text: "  if (!Number.isFinite(amount)) throw new Error(\"amount\");", tok: "isFinite" },
+        { t: "ctx", o: 6, n: 7, text: "  const warehouse = row.warehouse || \"DAL-2\";" },
+        { t: "ctx", o: 7, n: 8, text: "  const terms = row.terms || \"NET30\";" }
+      ]},
+      { skip: 18, lines: [
+        { t: "ctx", o: 8, n: 9, text: "  const region = row.region || \"SOUTH\";" },
+        { t: "ctx", o: 9, n: 10, text: "  const currency = row.currency || \"USD\";" },
+        { t: "ctx", o: 10, n: 11, text: "  const postedAt = row.postedAt || null;" },
+        { t: "ctx", o: 11, n: 12, text: "  if (amount < 0) throw new Error(\"amount\");" },
+        { t: "ctx", o: 12, n: 13, text: "  const owner = String(row.owner || \"\").trim();" },
+        { t: "ctx", o: 13, n: 14, text: "  const invoice = String(row.invoice || \"\").trim();" },
+        { t: "ctx", o: 14, n: 15, text: "  if (!invoice) throw new Error(\"invoice\");" },
+        { t: "ctx", o: 15, n: 16, text: "  const status = row.status || \"waiting\";" },
+        { t: "ctx", o: 16, n: 17, text: "  const age = Number(row.age || 0);" },
+        { t: "ctx", o: 17, n: 18, text: "  const note = String(row.note || \"\").trim();" },
+        { t: "ctx", o: 18, n: 19, text: "  const batch = row.batch || \"NW-MAR\";" },
+        { t: "ctx", o: 19, n: 20, text: "  const source = row.source || \"csv\";" },
+        { t: "ctx", o: 20, n: 21, text: "  const mapped = true;" },
+        { t: "ctx", o: 21, n: 22, text: "  const locked = Boolean(row.locked);" },
+        { t: "ctx", o: 22, n: 23, text: "  if (locked) throw new Error(\"locked\");" },
+        { t: "ctx", o: 23, n: 24, text: "  const hash = invoice + \":\" + vendor;" },
+        { t: "ctx", o: 24, n: 25, text: "  const ready = status === \"ready\";" },
+        { t: "ctx", o: 25, n: 26, text: "  void ready;" }
+      ]},
+      { lines: [
+        { t: "ctx", o: 26, n: 27, text: "  return {" },
+        { t: "ctx", o: 27, n: 28, text: "    vendor," },
+        { t: "ctx", o: 28, n: 29, text: "    tax," },
+        { t: "ctx", o: 29, n: 30, text: "    amount," },
+        { t: "del", o: 30, n: "", text: "    warehouse" },
+        { t: "add", o: "", n: 31, text: "    warehouse,", tok: "warehouse" },
+        { t: "add", o: "", n: 32, text: "    terms,", tok: "terms" },
+        { t: "add", o: "", n: 33, text: "    posted: true", tok: "posted" },
+        { t: "ctx", o: 31, n: 34, text: "  };" },
+        { t: "ctx", o: 32, n: 35, text: "}" }
+      ]}
     ];
     const diff = document.getElementById("diff");
     let expanded = false;
-    let mode = "split";
-    function lineHtml(line, side) {
-      if (line.t === "skip") {
-        if (expanded) return "";
-        if (mode === "split" && side === "new") return '<div class="diff-row skip-slot"><span class="ln"></span><span class="gutter"></span><span></span></div>';
-        return '<button class="hunk" type="button" id="expand-hunk">Expand 18 unchanged lines</button>';
+    let mode = window.matchMedia("(max-width: 700px)").matches ? "unified" : "split";
+    function paint(text, tok) {
+      const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      return tok ? safe.replace(tok, '<span class="tok">' + tok + "</span>") : safe;
+    }
+    function cell(line, side) {
+      if (mode === "split" && ((side === "old" && line.t === "add") || (side === "new" && line.t === "del"))) {
+        return '<div class="diff-row"><span class="ln"></span><span class="gutter"></span><span></span></div>';
       }
       const cls = line.t === "add" ? "add" : line.t === "del" ? "del" : "";
       const mark = line.t === "add" ? "+" : line.t === "del" ? "−" : " ";
       const num = side === "old" ? line.o : line.n;
-      const text = line.text.replace("taxCode", '<span class="tok">taxCode</span>').replace("immutable", '<span class="tok">immutable</span>');
-      if (mode === "split" && ((side === "old" && line.t === "add") || (side === "new" && line.t === "del"))) {
-        return '<div class="diff-row"><span class="ln"></span><span class="gutter"></span><span></span></div>';
-      }
-      return '<div class="diff-row ' + cls + '"><span class="ln">' + num + '</span><span class="gutter">' + mark + "</span><span>" + text + "</span></div>";
+      return '<div class="diff-row ' + cls + '"><span class="ln">' + num + '</span><span class="gutter">' + mark + "</span><span>" + paint(line.text, line.tok) + "</span></div>";
+    }
+    function renderLines(lines) {
+      if (mode === "unified") return lines.map((line) => cell(line, line.t === "del" ? "old" : "new")).join("");
+      return lines.map((line) => '<div class="split-line"><div>' + cell(line, "old") + "</div><div>" + cell(line, "new") + "</div></div>").join("");
     }
     function render() {
       diff.className = "diff " + mode;
-      if (mode === "unified") {
-        diff.innerHTML = LINES.map((line) => line.t === "skip" && !expanded ? lineHtml(line) : line.t === "skip" ? "" : lineHtml(line, line.t === "del" ? "old" : "new")).join("");
-      } else {
-        const left = LINES.map((line) => line.t === "skip" ? lineHtml(line) : lineHtml(line, "old")).join("");
-        const right = LINES.map((line) => line.t === "skip" ? lineHtml(line, "new") : lineHtml(line, "new")).join("");
-        diff.innerHTML = '<div class="pair"><div>' + left + "</div><div>" + right + "</div></div>";
-      }
-      document.getElementById("expand-hunk")?.addEventListener("click", () => { expanded = true; render(); });
+      diff.innerHTML = HUNKS.map((hunk) => {
+        if (hunk.skip && !expanded) return '<button class="hunk" type="button" id="expand-hunk">Expand ' + hunk.skip + " unchanged lines</button>";
+        if (hunk.skip && expanded) return '<button class="hunk" type="button" id="expand-hunk">Collapse ' + hunk.skip + " unchanged lines</button>" + renderLines(hunk.lines);
+        return renderLines(hunk.lines);
+      }).join("");
+      document.getElementById("expand-hunk")?.addEventListener("click", () => { expanded = !expanded; render(); });
     }
     document.getElementById("view-split").addEventListener("click", () => {
       mode = "split";
@@ -177,10 +223,12 @@
       render();
     });
     document.getElementById("copy-diff").addEventListener("click", async () => {
-      const text = LINES.filter((l) => l.t !== "skip").map((l) => (l.t === "add" ? "+" : l.t === "del" ? "-" : " ") + l.text).join("\n");
+      const text = HUNKS.flatMap((hunk) => hunk.lines).map((l) => (l.t === "add" ? "+" : l.t === "del" ? "-" : " ") + l.text).join("\n");
       try { await navigator.clipboard.writeText(text); document.getElementById("copy-status").textContent = "Copied column-map.ts diff."; }
       catch { document.getElementById("copy-status").textContent = "Copy failed because the clipboard is blocked. Select the diff instead."; }
     });
+    document.getElementById("view-split").setAttribute("aria-pressed", mode === "split" ? "true" : "false");
+    document.getElementById("view-unified").setAttribute("aria-pressed", mode === "unified" ? "true" : "false");
     render();
     
   </script>
