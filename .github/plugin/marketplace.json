@@ -1,0 +1,22 @@
+{
+  "name": "designwright",
+  "owner": {
+    "name": "wkimball1"
+  },
+  "metadata": {
+    "description": "Evidence-first, project-adaptive design and video-direction workflow skills for agent clients.",
+    "version": "0.5.0"
+  },
+  "plugins": [
+    {
+      "name": "designwright",
+      "source": "./",
+      "description": "Evidence-first, project-adaptive design and video-direction workflow skills for agent clients.",
+      "version": "0.5.0",
+      "author": {
+        "name": "wkimball1"
+      },
+      "repository": "https://github.com/wkimball1/designwright"
+    }
+  ]
+}

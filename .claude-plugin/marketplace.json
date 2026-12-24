@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "designwright",
+  "owner": {
+    "name": "wkimball1"
+  },
+  "description": "Evidence-first, project-adaptive design and video-direction workflow skills for agent clients.",
+  "version": "0.5.0",
+  "plugins": [
+    {
+      "name": "designwright",
+      "source": "./",
+      "description": "Evidence-first, project-adaptive design and video-direction workflow skills for agent clients.",
+      "version": "0.5.0"
+    }
+  ]
+}
