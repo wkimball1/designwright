@@ -1,0 +1,4 @@
+{
+  "everything": "/path/to/everything-checkout",
+  "builder": "/path/to/builder-checkout"
+}

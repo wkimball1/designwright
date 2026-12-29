@@ -2,7 +2,7 @@
 
 Copy one or more of these snippets into a product repository after Designwright is installed. Point the agent at the Designwright checkout if the kits, recipes, and tools are not already in the project.
 
-Install from [https://github.com/wkimball1/designwright](https://github.com/wkimball1/designwright) with the client's marketplace commands, or with `npx skills add wkimball1/designwright`. `npx skills` installs the 10 `SKILL.md` folders under `skills/`. A full plugin or marketplace install, or a repo clone, also brings `kits/`, `recipes/`, `profiles/`, `rules/`, and `tools/` locally. See the [README](../README.md) for install, update, and uninstall steps.
+Install from [https://github.com/wkimball1/designwright](https://github.com/wkimball1/designwright) with the client's marketplace commands, or with `npx skills add wkimball1/designwright`. `npx skills` installs the 10 `SKILL.md` folders under `skills/`. A full plugin or marketplace install, or a repo clone, also brings `kits/`, `recipes/`, `profiles/`, `rules/`, `catalog/`, and `tools/` locally. See the [README](../README.md) for install, update, and uninstall steps.
 
 Manual clone fallback, if you copy skills yourself:
 
@@ -23,6 +23,8 @@ For any UI task, read the project `DESIGN.md` first.
 If it is missing, run `designwright-direction` before writing UI code.
 Then run `designwright-ui-loop`.
 Consult Designwright `kits/README.md` and `recipes/index.json`.
+When a brief names a product category, consult Designwright `catalog/README.md` and `catalog/catalog.json`.
+Check catalog license and reuse before opening upstream source.
 Select components in this order: project-local -> approved private -> approved curated external -> new.
 Prefer patterns from `patterns/patterns.json` and recipes from `recipes/index.json`.
 Use `--line-subtle` for structural hairlines and `--line` only for interactive control outlines.
@@ -33,7 +35,7 @@ Capture required states at 390px, 768px, 1440px, and 2560px, in light and dark w
 Before opening a PR, run `page-checks.js` at those viewports.
 Inspect rendered desktop and mobile screenshots for border clutter, realistic sample data, and mobile touch ergonomics.
 Fix accepted findings, then log the decision in `.design/decisions.md`.
-Keep kits, recipes, profiles, rules, templates, and tools readable from the Designwright checkout.
+Keep kits, recipes, profiles, rules, templates, catalog, and tools readable from the Designwright checkout.
 Project `DESIGN.md`, `STACK.md`, and `UX_SPEC.md` outrank central guidance.
 ```
 
@@ -72,6 +74,8 @@ UI work follows Designwright.
 Read `DESIGN.md` first, or run `designwright-direction` if it is missing.
 Then run `designwright-ui-loop`.
 Consult `kits/README.md` and `recipes/index.json`.
+When a brief names a product category, consult `catalog/README.md` and `catalog/catalog.json`.
+Check catalog license and reuse before opening upstream source.
 Component precedence: project-local -> approved private -> approved curated external -> new.
 Prefer patterns from `patterns/patterns.json` and recipes from `recipes/index.json`.
 `--line-subtle` is for structural hairlines. `--line` is only for interactive control outlines.
@@ -81,7 +85,7 @@ Validate theme changes with `python tools/validate_theme.py`.
 Capture required states at 390px, 768px, 1440px, and 2560px, in light and dark when the product supports themes.
 Before a PR, run `page-checks.js` at those viewports and inspect desktop and mobile screenshots.
 Fix accepted findings, then log the decision in `.design/decisions.md`.
-Keep kits, recipes, profiles, rules, templates, and tools readable from the Designwright checkout.
+Keep kits, recipes, profiles, rules, templates, catalog, and tools readable from the Designwright checkout.
 Project `DESIGN.md`, `STACK.md`, and `UX_SPEC.md` outrank central guidance.
 ```
 
@@ -95,6 +99,8 @@ applyTo: "**/*.{tsx,jsx,ts,js,vue,svelte,css,scss,html}"
 Read the project DESIGN.md first, or run designwright-direction if it is missing.
 Then run designwright-ui-loop.
 Consult kits/README.md and recipes/index.json.
+When a brief names a product category, consult catalog/README.md and catalog/catalog.json.
+Check catalog license and reuse before opening upstream source.
 Component precedence: project-local -> approved private -> approved curated external -> new.
 Prefer patterns from patterns/patterns.json and recipes from recipes/index.json.
 Use --line-subtle for structural hairlines and --line only for interactive control outlines.
@@ -104,7 +110,7 @@ Run tools/validate_theme.py when kit.json or theme.json changes.
 Capture required states at 390px, 768px, 1440px, and 2560px.
 Before a PR, run page-checks.js at those viewports and inspect desktop and mobile screenshots.
 Fix accepted findings, then log the decision in .design/decisions.md.
-Keep kits, recipes, profiles, rules, templates, and tools readable from the Designwright checkout.
+Keep kits, recipes, profiles, rules, templates, catalog, and tools readable from the Designwright checkout.
 Project DESIGN.md, STACK.md, and UX_SPEC.md outrank central guidance.
 ```
 
@@ -119,6 +125,8 @@ UI work follows Designwright.
 Read `DESIGN.md` first, or run `designwright-direction` if it is missing.
 Then run `designwright-ui-loop`.
 Consult `kits/README.md` and `recipes/index.json`.
+When a brief names a product category, consult `catalog/README.md` and `catalog/catalog.json`.
+Check catalog license and reuse before opening upstream source.
 Component precedence: project-local -> approved private -> approved curated external -> new.
 Prefer patterns from `patterns/patterns.json` and recipes from `recipes/index.json`.
 `--line-subtle` is for structural hairlines. `--line` is only for interactive control outlines.
@@ -128,7 +136,7 @@ Validate theme changes with `python tools/validate_theme.py`.
 Capture required states at 390px, 768px, 1440px, and 2560px, in light and dark when the product supports themes.
 Before a PR, run `page-checks.js` at those viewports and inspect desktop and mobile screenshots.
 Fix accepted findings, then log the decision in `.design/decisions.md`.
-Keep kits, recipes, profiles, rules, templates, and tools readable from the Designwright checkout.
+Keep kits, recipes, profiles, rules, templates, catalog, and tools readable from the Designwright checkout.
 Project `DESIGN.md`, `STACK.md`, and `UX_SPEC.md` outrank central guidance.
 ```
 
@@ -146,6 +154,8 @@ alwaysApply: false
 Read the project DESIGN.md first, or run designwright-direction if it is missing.
 Then run designwright-ui-loop.
 Consult kits/README.md and recipes/index.json.
+When a brief names a product category, consult catalog/README.md and catalog/catalog.json.
+Check catalog license and reuse before opening upstream source.
 Component precedence: project-local -> approved private -> approved curated external -> new.
 Prefer patterns from patterns/patterns.json and recipes from recipes/index.json.
 Use --line-subtle for structural hairlines and --line only for interactive control outlines.
@@ -155,7 +165,7 @@ Run tools/validate_theme.py when kit.json or theme.json changes.
 Capture required states at 390px, 768px, 1440px, and 2560px.
 Before a PR, run page-checks.js at those viewports and inspect desktop and mobile screenshots.
 Fix accepted findings, then log the decision in .design/decisions.md.
-Keep kits, recipes, profiles, rules, templates, and tools readable from the Designwright checkout.
+Keep kits, recipes, profiles, rules, templates, catalog, and tools readable from the Designwright checkout.
 Project DESIGN.md, STACK.md, and UX_SPEC.md outrank central guidance.
 ```
 

@@ -52,6 +52,7 @@ an existing screen.
 - All data interactions are keyboard accessible with visible focus.
 - Theme switching, if present, is a sun/moon icon or a settings control, never a text button.
 - When screenshot access is blocked, implement tables and states from the offline recipes in `recipes/`.
+- When a data-dense screen resembles a cataloged app such as Records, Accounting, Inventory, or CRM, consult `catalog/catalog.json` for comparable import, audit, and multi-view patterns. AGPL-3.0-only catalog apps such as Spreadsheet are inspiration only.
 
 ## Review contract
 

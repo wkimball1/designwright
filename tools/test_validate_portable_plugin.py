@@ -8,14 +8,18 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
+import os
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import validate_portable_plugin as validator
 import validate_theme as theme_validator
 import validate_v03_additions as v03
+import resolve_catalog_source as catalog_resolver
 import save_theme
 
 
@@ -488,6 +492,80 @@ class ClientMarketplaceManifestTests(unittest.TestCase):
         (root / ".claude-plugin" / "marketplace.json").write_text("{", encoding="utf-8")
         errors = validator.validate(root)
         self.assertTrue(any(error.startswith(".claude-plugin/marketplace.json is not valid JSON:") for error in errors))
+
+
+class CatalogTests(unittest.TestCase):
+    def _copy(self) -> Path:
+        temp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, temp)
+        dest = Path(temp) / "plugin"
+        shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(".git"))
+        return dest
+
+    def test_repository_catalog_passes(self) -> None:
+        self.assertEqual(v03.check(ROOT), [])
+
+    def test_missing_catalog_fails(self) -> None:
+        root = self._copy()
+        (root / "catalog" / "catalog.json").unlink()
+        self.assertIn("Missing required file: catalog/catalog.json", v03.check(root))
+
+    def test_agpl_reuse_must_be_inspiration_only(self) -> None:
+        root = self._copy()
+        path = root / "catalog" / "catalog.json"
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload["apps"][0]["reuse"] = "reuse-with-attribution"
+        path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        errors = v03.check(root)
+        self.assertTrue(any("AGPL-3.0-only and must be inspiration-only" in error for error in errors))
+
+    def test_archive_prefixes_are_rejected(self) -> None:
+        root = self._copy()
+        path = root / "catalog" / "catalog.json"
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload["apps"][0]["upstream_path"] = "source/src/spreadsheet"
+        path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        errors = v03.check(root)
+        self.assertTrue(any("real upstream path" in error for error in errors))
+
+    def test_skills_mention_the_catalog(self) -> None:
+        for skill in (
+            "designwright-init",
+            "designwright-direction",
+            "designwright-component-intelligence",
+            "designwright-ui-loop",
+            "designwright-data-density",
+            "designwright-independent-critique",
+        ):
+            text = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("catalog/", text)
+
+    def test_resolver_falls_back_to_public_links(self) -> None:
+        env = os.environ.copy()
+        env.pop("DESIGNWRIGHT_EVERYTHING_CHECKOUT", None)
+        env.pop("DESIGNWRIGHT_BUILDER_CHECKOUT", None)
+        with mock.patch.dict(os.environ, env, clear=True):
+            with mock.patch.object(catalog_resolver, "LOCAL_SETTINGS_PATH", ROOT / "catalog" / "missing-local-checkouts.json"):
+                catalog = catalog_resolver.load_catalog()
+                app = catalog_resolver.find_app(catalog, "contracts")
+                result = catalog_resolver.resolve_app(catalog, app, {})
+        self.assertEqual(result["mode"], "public")
+        self.assertIsNone(result["local_path"])
+        self.assertIn("29453aee8ca22aa6128d7eb7a5e91353de000631", result["links"]["folder_pinned"])
+        self.assertIn("/src/contracts", result["links"]["folder_current"])
+
+    def test_resolver_uses_env_checkout_when_present(self) -> None:
+        temp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, temp)
+        checkout = Path(temp) / "everything"
+        (checkout / "src" / "contracts").mkdir(parents=True)
+        with mock.patch.dict(os.environ, {"DESIGNWRIGHT_EVERYTHING_CHECKOUT": str(checkout)}, clear=False):
+            catalog = catalog_resolver.load_catalog()
+            app = catalog_resolver.find_app(catalog, "contracts")
+            result = catalog_resolver.resolve_app(catalog, app, {})
+        self.assertEqual(result["mode"], "local")
+        self.assertTrue(result["local_path"].endswith("src/contracts"))
+        self.assertEqual(result["configured_by"], "DESIGNWRIGHT_EVERYTHING_CHECKOUT")
 
 
 if __name__ == "__main__":
