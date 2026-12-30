@@ -44,7 +44,10 @@ non-visual engineering.
    `project-local -> approved private -> approved curated external -> new`.
    A later tier never bypasses a qualified earlier tier. Prefer patterns
    from `patterns/patterns.json` whose `when_to_use` matches; skip a pattern
-   when `avoid_when` matches. When screenshot or network access is blocked,
+   when `avoid_when` matches. When the brief names a product category such as
+   CRM, invoicing, or a help desk, consult `catalog/README.md` and
+   `catalog/catalog.json` for comparable implementations and patterns. Check
+   license before reuse. When screenshot or network access is blocked,
    implement from the offline recipes in `recipes/`.
 5. **Implement the approved slice.** Build only what the direction approves.
    For data-dense screens, apply `designwright-data-density` during the

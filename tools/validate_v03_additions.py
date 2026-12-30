@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Designwright contract templates, governance docs, and v0.5 additions.
+"""Validate the Designwright contract templates, governance docs, catalog, and v0.5 additions.
 
 Skill frontmatter (including unquoted colons) is validated as YAML by
 validate_portable_plugin.py, so it is not re-checked here.
@@ -30,8 +30,12 @@ REQUIRED_FILES = [
     "kits/README.md",
     "tools/validate_theme.py",
     "tools/save_theme.py",
+    "tools/resolve_catalog_source.py",
     "skills/designwright-verify-visual/scripts/page-checks.js",
     "skills/designwright-verify-visual/references/optional-tests.md",
+    "catalog/README.md",
+    "catalog/catalog.json",
+    "catalog/local-checkouts.example.json",
 ]
 REQUIRED_PROFILES = [
     "profiles/marketing-site.json",
@@ -326,6 +330,122 @@ def _check_rubric(text: str, errors: list[str]) -> None:
             errors.append(f"rubrics/ux-rubric.md is missing dimension: {marker}")
 
 
+CATALOG_APP_KEYS = (
+    "id",
+    "name",
+    "category",
+    "what_it_does",
+    "resembles",
+    "completeness",
+    "license",
+    "reuse",
+    "patterns",
+    "source",
+    "upstream_path",
+    "links",
+)
+CATALOG_LICENSES = {"MIT", "Apache-2.0", "AGPL-3.0-only"}
+CATALOG_REUSE = {"reuse-with-attribution", "inspiration-only", "no-implementation"}
+EVERYTHING_COMMIT = "29453aee8ca22aa6128d7eb7a5e91353de000631"
+BUILDER_COMMIT = "4e5f15419d2811ea9544e5db8c1125bce5d1b0b4"
+
+
+def _check_catalog(root: Path, errors: list[str]) -> None:
+    catalog_dir = root / "catalog"
+    if catalog_dir.is_dir():
+        vendored = [
+            path.relative_to(root).as_posix()
+            for path in catalog_dir.rglob("*")
+            if path.is_file() and path.suffix.lower() in {".js", ".ts", ".tsx", ".jsx", ".mjs", ".css", ".wasm"}
+        ]
+        if vendored:
+            errors.append("catalog/ must not vendor app source: " + ", ".join(vendored))
+    path = root / "catalog" / "catalog.json"
+    if not path.is_file():
+        return
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"catalog/catalog.json is not valid JSON: {exc}")
+        return
+    sources = payload.get("sources") or {}
+    everything = sources.get("everything") or {}
+    builder = sources.get("builder") or {}
+    if everything.get("commit") != EVERYTHING_COMMIT:
+        errors.append("catalog/catalog.json everything commit pin is missing or changed")
+    if builder.get("commit") != BUILDER_COMMIT:
+        errors.append("catalog/catalog.json builder commit pin is missing or changed")
+    if everything.get("checkout_env") != "DESIGNWRIGHT_EVERYTHING_CHECKOUT":
+        errors.append("catalog/catalog.json must document DESIGNWRIGHT_EVERYTHING_CHECKOUT")
+    if builder.get("checkout_env") != "DESIGNWRIGHT_BUILDER_CHECKOUT":
+        errors.append("catalog/catalog.json must document DESIGNWRIGHT_BUILDER_CHECKOUT")
+    apps = payload.get("apps")
+    if not isinstance(apps, list) or len(apps) != 52:
+        errors.append("catalog/catalog.json must contain exactly 52 apps")
+        return
+    seen: set[str] = set()
+    readme = ""
+    readme_path = root / "catalog" / "README.md"
+    if readme_path.is_file():
+        readme = readme_path.read_text(encoding="utf-8")
+        for marker in (
+            "MIT",
+            "Apache-2.0",
+            "AGPL-3.0-only",
+            "inspiration only",
+            "Third-party assets",
+            "DESIGNWRIGHT_EVERYTHING_CHECKOUT",
+            "DESIGNWRIGHT_BUILDER_CHECKOUT",
+            "catalog/local-checkouts.json",
+        ):
+            if marker not in readme:
+                errors.append(f"catalog/README.md is missing {marker}")
+    for app in apps:
+        if not isinstance(app, dict):
+            errors.append("catalog/catalog.json entries must be objects")
+            continue
+        app_id = str(app.get("id") or "")
+        for key in CATALOG_APP_KEYS:
+            if key not in app or app.get(key) in (None, "", []):
+                errors.append(f"catalog app {app_id!r} is missing {key}")
+        if app_id in seen:
+            errors.append(f"duplicate catalog app id: {app_id}")
+        seen.add(app_id)
+        license_name = app.get("license")
+        if license_name not in CATALOG_LICENSES:
+            errors.append(f"catalog app {app_id!r} has unsupported license {license_name!r}")
+        reuse = app.get("reuse")
+        if reuse not in CATALOG_REUSE:
+            errors.append(f"catalog app {app_id!r} has unsupported reuse {reuse!r}")
+        if license_name == "AGPL-3.0-only" and reuse != "inspiration-only":
+            errors.append(f"catalog app {app_id!r} is AGPL-3.0-only and must be inspiration-only")
+        if license_name in {"MIT", "Apache-2.0"} and app.get("completeness") != "Placeholder only" and reuse != "reuse-with-attribution":
+            errors.append(f"catalog app {app_id!r} must allow reuse-with-attribution")
+        links = app.get("links") or {}
+        pinned = str(links.get("folder_pinned") or "")
+        current = str(links.get("folder_current") or "")
+        if EVERYTHING_COMMIT not in pinned and BUILDER_COMMIT not in pinned:
+            errors.append(f"catalog app {app_id!r} pinned link must include a recorded commit")
+        if "github.com/HeyPuter/" not in pinned or "github.com/HeyPuter/" not in current:
+            errors.append(f"catalog app {app_id!r} must link the public upstream repository")
+        upstream_path = str(app.get("upstream_path") or "")
+        if upstream_path.startswith("source/") or upstream_path.startswith("external/"):
+            errors.append(f"catalog app {app_id!r} upstream_path must use the real upstream path")
+        if app.get("source") == "everything" and not upstream_path.startswith("src/"):
+            errors.append(f"catalog app {app_id!r} everything path must start with src/")
+        if readme and app_id and f"`{app_id}`" not in readme:
+            errors.append(f"catalog/README.md is missing app {app_id}")
+    example = root / "catalog" / "local-checkouts.example.json"
+    if example.is_file():
+        try:
+            example_payload = json.loads(example.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"catalog/local-checkouts.example.json is not valid JSON: {exc}")
+        else:
+            if set(example_payload) != {"everything", "builder"}:
+                errors.append("catalog/local-checkouts.example.json must contain everything and builder paths")
+
+
 def _check_page_checks(text: str, errors: list[str]) -> None:
     if "window.designwrightPageChecks" not in text:
         errors.append("page-checks.js must export window.designwrightPageChecks")
@@ -359,6 +479,7 @@ def check(root: Path) -> list[str]:
     _check_kits(root, errors)
     _check_patterns(root, errors)
     _check_recipes(root, errors)
+    _check_catalog(root, errors)
     return errors
 
 
@@ -372,7 +493,7 @@ def main(repo_root: str | None = None) -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("OK: v0.3 template, governance, and v0.5 addition checks passed.")
+    print("OK: v0.3 template, governance, catalog, and v0.5 addition checks passed.")
     return 0
 
 

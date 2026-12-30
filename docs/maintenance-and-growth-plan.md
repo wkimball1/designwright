@@ -11,6 +11,7 @@ Treat Designwright as a versioned governance and taste system with three rhythms
 - Promotion rule (2+ occurrences): scan `docs/taste-ledger.md` and promote repeated failures into `templates/DESIGN.md` bans, `templates/UX_SPEC.md` required states, or `templates/STACK.md` guidance.
 - Prune stale bans that no longer match current LLM defaults or over-constrain legitimate brand work.
 - Re-verify source pins, licenses, and blind-origin rules for any comparative external references.
+- Re-verify `catalog/catalog.json` pins, licenses, completeness notes, and public upstream links. Keep app source out of this repository.
 
 ## 3. Quarterly Upgrade (Architecture & Ecosystem)
 - Re-evaluate stack eligibility guidance (.NET, Python, UI frameworks, desktop shells) against current credential/security policies and OS/browser support.
@@ -19,6 +20,6 @@ Treat Designwright as a versioned governance and taste system with three rhythms
 
 ## 4. Intake Filter for New Knowledge & Resources
 1. Does it change a decision or catch a real bug? (Skip pure hype.)
-2. Where does it live? (`templates/` for contracts, `docs/taste-ledger.md` for evidence, `skills/` for gates, `tools/` for checks, `kits/` for validated themes, `recipes/` for offline coded references, `rules/` and `rubrics/` for pass/fail outcomes.)
+2. Where does it live? (`templates/` for contracts, `docs/taste-ledger.md` for evidence, `skills/` for gates, `tools/` for checks, `kits/` for validated themes, `recipes/` for offline coded references, `catalog/` for open-source app references, `rules/` and `rubrics/` for pass/fail outcomes.)
 3. Is it runtime-agnostic or policy-gated?
 4. Can a validator or critique rubric enforce it?

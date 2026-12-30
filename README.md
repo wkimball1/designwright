@@ -21,6 +21,7 @@ Current version: **0.5.0** (`plugin.json`). The package uses the portable Agent 
 | 6 light/dark theme kits | [`kits/README.md`](kits/README.md) | Crisp Utility, Dark Technical, Warm Editorial, Bold Marketing, Playful Consumer, and Signal Workbench |
 | 22 offline UX recipes | [`recipes/README.md`](recipes/README.md), [`recipes/preview.html`](recipes/preview.html) | Self-contained HTML examples. Open the preview in any browser with no build step |
 | App profiles | [`profiles/`](profiles/) | `marketing-site`, `internal-b2b-tool`, `consumer-mobile-app`, `operational-workbench` |
+| Open-source app catalog | [`catalog/README.md`](catalog/README.md), [`catalog/catalog.json`](catalog/catalog.json) | 52 reference apps with licenses, patterns, and pinned upstream links. Source code stays upstream |
 | Invariants | [`rules/invariants.md`](rules/invariants.md) | Pass/fail UX and UI outcomes, plus operational-workbench rules |
 | Theme and visual validators | [`tools/validate_theme.py`](tools/validate_theme.py), [`skills/designwright-verify-visual/scripts/page-checks.js`](skills/designwright-verify-visual/scripts/page-checks.js) | WCAG AA, surface separation, anti-slop, and in-browser page measurements |
 
@@ -41,7 +42,7 @@ Skills are discovered from the immediate child directories of `skills/`. Each sk
 
 ## Install
 
-Review an immutable Git commit before you install. Source: [https://github.com/wkimball1/designwright](https://github.com/wkimball1/designwright). A full plugin or marketplace install, or a repo clone, keeps `kits/`, `recipes/`, `profiles/`, `rules/`, and `tools/` with the ten skills. `npx skills` installs only the ten `SKILL.md` folders under `skills/`.
+Review an immutable Git commit before you install. Source: [https://github.com/wkimball1/designwright](https://github.com/wkimball1/designwright). A full plugin or marketplace install, or a repo clone, keeps `kits/`, `recipes/`, `profiles/`, `rules/`, `catalog/`, and `tools/` with the ten skills. `npx skills` installs only the ten `SKILL.md` folders under `skills/`.
 
 After install, paste the matching snippet from [`docs/agent-setup.md`](docs/agent-setup.md).
 
@@ -112,7 +113,7 @@ Global install:
 npx skills add wkimball1/designwright -g
 ```
 
-`npx skills` installs the 10 `SKILL.md` folders under `skills/`. A full plugin or marketplace install, or a repo clone, also brings `kits/`, `recipes/`, `profiles/`, `rules/`, and `tools/` locally.
+`npx skills` installs the 10 `SKILL.md` folders under `skills/`. A full plugin or marketplace install, or a repo clone, also brings `kits/`, `recipes/`, `profiles/`, `rules/`, `catalog/`, and `tools/` locally.
 
 ### Manual clone or copy
 
@@ -124,7 +125,7 @@ cd designwright
 git checkout <reviewed-commit>
 ```
 
-`<reviewed-commit>` is the full 40-character SHA you reviewed. Keep the checkout available so the agent can read `kits/`, `recipes/`, `profiles/`, `rules/`, `templates/`, and `tools/`. The copy examples assume the checkout sits beside the product repository as `../designwright`.
+`<reviewed-commit>` is the full 40-character SHA you reviewed. Keep the checkout available so the agent can read `kits/`, `recipes/`, `profiles/`, `rules/`, `templates/`, `catalog/`, and `tools/`. The copy examples assume the checkout sits beside the product repository as `../designwright`.
 
 | Client | Project skills | User skills | Project instructions |
 | :--- | :--- | :--- | :--- |
@@ -164,7 +165,7 @@ Copy the project snippets from **[docs/agent-setup.md](docs/agent-setup.md)** in
 
 1. **Init.** Run `designwright-init` when the project has no `.design/project.json`, or when routes, tokens, components, or ownership are uncertain. Inventory first. Propose writes; do not edit product code yet.
 2. **Direction.** Run `designwright-direction`. Read the project's `DESIGN.md` if it exists. If it is missing, write one from `templates/DESIGN.md` after the theme mode is chosen. Pick the app profile from `profiles/`. Unbranded new projects auto-pick that profile's Base Kit. Validate the kit, remix, or creative theme with `python tools/validate_theme.py` before UI code is written.
-3. **UI loop.** Run `designwright-ui-loop`. Write the UX spec from `templates/UX_SPEC.md`. Select components in this order: `project-local -> approved private -> approved curated external -> new`. Prefer patterns from `patterns/patterns.json` and recipes from `recipes/index.json`. Use `--line-subtle` for structural hairlines and `--line` only for interactive control outlines. Keep theme toggles as a small sun/moon icon or a settings control.
+3. **UI loop.** Run `designwright-ui-loop`. Write the UX spec from `templates/UX_SPEC.md`. Select components in this order: `project-local -> approved private -> approved curated external -> new`. Prefer patterns from `patterns/patterns.json` and recipes from `recipes/index.json`. When a brief names a product category, consult [`catalog/README.md`](catalog/README.md) for comparable implementations. Check each app's license before reuse. Use `--line-subtle` for structural hairlines and `--line` only for interactive control outlines. Keep theme toggles as a small sun/moon icon or a settings control.
 4. **Visual verification and independent critique.** Run `designwright-verify-visual` and `designwright-independent-critique`. Capture required states at 390px, 768px, 1440px, and 2560px, in light and dark when the product supports themes. Run `page-checks.js` in the agent's browser. Inspect rendered desktop and mobile screenshots for border clutter, realistic sample data, and mobile touch ergonomics. Fix accepted findings, then log the decision in `.design/decisions.md`.
 
 Treat screenshots as evidence that still needs interaction, inspection, and independent critique. Material work separates implementer, critic, and verifier roles.
@@ -190,6 +191,8 @@ Treat screenshots as evidence that still needs interaction, inspection, and inde
 | Theme contrast and anti-slop checks | [`tools/validate_theme.py`](tools/validate_theme.py) |
 | Project setup snippets | [`docs/agent-setup.md`](docs/agent-setup.md) |
 | Patterns | [`patterns/patterns.json`](patterns/patterns.json) |
+| Open-source app catalog | [`catalog/README.md`](catalog/README.md), [`catalog/catalog.json`](catalog/catalog.json) |
+| Resolve a catalog app checkout | [`tools/resolve_catalog_source.py`](tools/resolve_catalog_source.py) |
 | UX rubric | [`rubrics/ux-rubric.md`](rubrics/ux-rubric.md) |
 
 Project identity, canonical design memory, local components, tokens, constraints, and human decisions outrank central guidance.
@@ -295,6 +298,7 @@ recipes/                    22 offline recipes, index, and preview.html
 profiles/                   four app profiles
 rules/                      UX and UI invariants
 patterns/                   pattern catalog with when_to_use / avoid_when
+catalog/                    open-source app reference catalog, licenses, and local checkout notes
 templates/                  STACK.md, DESIGN.md, UX_SPEC.md, token template
 rubrics/                    UX rubric
 tools/                      local validators and theme helpers
@@ -320,7 +324,9 @@ python tools/validate_theme.py kits/signal-workbench
 
 `page-checks.js` is not a Python command. Load `skills/designwright-verify-visual/scripts/page-checks.js` in the agent's browser and call `window.designwrightPageChecks()` at 390px, 768px, 1440px, and 2560px. See `skills/designwright-verify-visual/references/optional-tests.md`.
 
-The portable validator checks the root manifest, the exact ten skills, YAML frontmatter, portable skill rules, resolving skill links, client plugin and marketplace manifests, and the absence of MCP, native-plugin, and workflow files. `validate_v03_additions.py` checks the contract templates, profiles, kits, patterns, recipes, preview, invariants, UX rubric, and `page-checks.js`. `validate_theme.py` checks WCAG AA contrast, light/dark surface separation, and anti-slop rules. All of these checks run locally. This repository adds no GitHub Actions workflow, and UI script checks run in the agent's browser rather than in GitHub Actions.
+The catalog is a discovery index, not a vendored copy of the upstream apps. MIT and Apache-2.0 code may be reused with attribution. AGPL-3.0-only apps are inspiration only. Third-party assets keep their own licenses. To read a local or private mirror, set `DESIGNWRIGHT_EVERYTHING_CHECKOUT` and `DESIGNWRIGHT_BUILDER_CHECKOUT`, or copy `catalog/local-checkouts.example.json` to untracked `catalog/local-checkouts.json`. If neither is set, agents use the public pinned and current upstream links. Resolve a path with `python tools/resolve_catalog_source.py <app-id>`.
+
+The portable validator checks the root manifest, the exact ten skills, YAML frontmatter, portable skill rules, resolving skill links, client plugin and marketplace manifests, and the absence of MCP, native-plugin, and workflow files. `validate_v03_additions.py` checks the contract templates, profiles, kits, patterns, recipes, preview, invariants, UX rubric, catalog, and `page-checks.js`. `validate_theme.py` checks WCAG AA contrast, light/dark surface separation, and anti-slop rules. All of these checks run locally. This repository adds no GitHub Actions workflow, and UI script checks run in the agent's browser rather than in GitHub Actions.
 
 See [`docs/maintenance-and-growth-plan.md`](docs/maintenance-and-growth-plan.md) for per-project, monthly, and quarterly maintenance.
 

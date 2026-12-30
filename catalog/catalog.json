@@ -1,0 +1,1533 @@
+{
+  "version": "1.0.0",
+  "title": "Open-source app reference catalog",
+  "reviewed": "2026-12-29",
+  "summary": "Lightweight index of 52 open-source apps. Designwright stores descriptions, licenses, and links. It does not vendor the apps' source code.",
+  "sources": {
+    "everything": {
+      "id": "everything",
+      "repository": "https://github.com/HeyPuter/everything",
+      "default_branch": "main",
+      "commit": "29453aee8ca22aa6128d7eb7a5e91353de000631",
+      "commit_date": "2026-12-17T19:54:11-05:00",
+      "checkout_env": "DESIGNWRIGHT_EVERYTHING_CHECKOUT",
+      "checkout_setting": "everything",
+      "license": "MIT unless an app states otherwise"
+    },
+    "builder": {
+      "id": "builder",
+      "repository": "https://github.com/HeyPuter/builder",
+      "default_branch": "main",
+      "commit": "4e5f15419d2811ea9544e5db8c1125bce5d1b0b4",
+      "commit_date": "2026-12-23T16:06:17-05:00",
+      "checkout_env": "DESIGNWRIGHT_BUILDER_CHECKOUT",
+      "checkout_setting": "builder",
+      "license": "Apache-2.0"
+    }
+  },
+  "local_checkouts": {
+    "settings_file": "catalog/local-checkouts.json",
+    "example_file": "catalog/local-checkouts.example.json",
+    "resolver": "python tools/resolve_catalog_source.py",
+    "precedence": [
+      "environment variable for that source",
+      "catalog/local-checkouts.json",
+      "public upstream links"
+    ]
+  },
+  "license_guidance": {
+    "MIT": "May be reused with attribution. Keep the copyright and permission notice.",
+    "Apache-2.0": "May be reused with attribution. Keep the license, copyright, and NOTICE requirements.",
+    "AGPL-3.0-only": "Inspiration only. Do not copy this app's code into a product.",
+    "third_party": "Fonts, icons, models, dictionaries, kernels, and other bundled assets keep their own licenses even when the app itself is MIT or Apache-2.0."
+  },
+  "pattern_index": [
+    {
+      "id": "csv-import-column-mapping",
+      "summary": "Preview mapped CSV rows before saving, keep unmapped columns, and skip lines that were already imported.",
+      "apps": [
+        "contracts",
+        "accounting"
+      ]
+    },
+    {
+      "id": "ai-extraction-human-review",
+      "summary": "Extract fields from a document or receipt, ask before OCR fallback, and require a person to review suggestions before save.",
+      "apps": [
+        "contracts",
+        "expenses"
+      ]
+    },
+    {
+      "id": "renewals-and-reminders",
+      "summary": "Keep one current occurrence of a recurring obligation plus completed history, and export deadlines as calendar files or a revocable feed.",
+      "apps": [
+        "contracts",
+        "fleet"
+      ]
+    },
+    {
+      "id": "public-forms-without-accounts",
+      "summary": "Expose a narrow public worker so visitors can submit or sign without an account, then recheck the payload on the worker.",
+      "apps": [
+        "surveys",
+        "signatures"
+      ]
+    },
+    {
+      "id": "shared-lists-and-collaboration",
+      "summary": "Merge concurrent edits by storing items and deletions separately, using a CRDT, or routing teammates through an owner-controlled worker.",
+      "apps": [
+        "tasks",
+        "wiki",
+        "field-service"
+      ]
+    },
+    {
+      "id": "audit-history-and-safe-retries",
+      "summary": "Record actor-attributed before/after history and use unique commit keys so retries do not duplicate writes.",
+      "apps": [
+        "cap-table",
+        "inventory"
+      ]
+    },
+    {
+      "id": "mock-backends-and-mobile-previews",
+      "summary": "Run against an in-memory backend replacement, including simulated failures, and offer a phone-sized preview.",
+      "apps": [
+        "expenses",
+        "crm"
+      ]
+    },
+    {
+      "id": "typed-records-multiple-views",
+      "summary": "Define typed fields once and render the same records as grids, boards, calendars, galleries, timelines, lists, or forms.",
+      "apps": [
+        "records"
+      ]
+    },
+    {
+      "id": "static-docs-beside-the-app",
+      "summary": "Build crawlable HTML docs with metadata, breadcrumbs, and a sitemap, separate from the signed-in app.",
+      "apps": [
+        "cap-table",
+        "inventory"
+      ]
+    },
+    {
+      "id": "app-to-app-api-and-mcp",
+      "summary": "Expose a versioned message API to other apps and support MCP over the same connection and permissions.",
+      "apps": [
+        "contacts"
+      ]
+    },
+    {
+      "id": "dependency-license-checks",
+      "summary": "Check dependency licenses with a local script and block incompatible licenses before they enter the product.",
+      "apps": [
+        "records",
+        "documents"
+      ]
+    },
+    {
+      "id": "review-comments-on-media",
+      "summary": "Share expiring review copies where reviewers comment on frames or ranges. Inspiration only because the source app is AGPL-3.0-only.",
+      "apps": [
+        "video-studio"
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "id": "spreadsheet",
+      "name": "Spreadsheet",
+      "category": "Office",
+      "what_it_does": "Spreadsheet editor with formulas, charts, data tools, scripting, AI assistance, and native XLSX files.",
+      "resembles": [
+        "Microsoft Excel",
+        "Google Sheets",
+        "Apple Numbers"
+      ],
+      "completeness": "Large implementation",
+      "completeness_notes": "About 168k code lines and 3549 test files. Usable without signing in; cloud saving prompts for sign-in.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Let people start working before sign-in, then prompt when a cloud feature is needed.",
+        "Keep formula, chart, and import tools in one dense editor rather than splitting them across pages."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product.",
+      "source": "everything",
+      "upstream_path": "src/spreadsheet",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/spreadsheet",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/spreadsheet"
+      }
+    },
+    {
+      "id": "documents",
+      "name": "Documents",
+      "category": "Office",
+      "what_it_does": "Word processor with a custom canvas editor that saves DOCX documents and supports real-time co-editing.",
+      "resembles": [
+        "Microsoft Word",
+        "Google Docs",
+        "Apple Pages"
+      ],
+      "completeness": "Limited prototype despite large codebase",
+      "completeness_notes": "About 193k code lines and 2221 test files. README calls it a restricted editor prototype; unsupported DOCX structures are rejected and advanced features from the previous editor are not yet connected.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Reject unsupported document structures instead of silently dropping them.",
+        "Run a dependency-license check that blocks AGPL code and packages.",
+        "Keep third-party fonts, dictionaries, and thesaurus data on their own licenses."
+      ],
+      "notes": "MIT reuse requires attribution. Third-party fonts and WordNet data keep their own licenses.",
+      "source": "everything",
+      "upstream_path": "src/documents",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/documents",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/documents"
+      }
+    },
+    {
+      "id": "presentation",
+      "name": "Presentation",
+      "category": "Office",
+      "what_it_does": "Slide editor for creating, presenting, recording, and exporting PPTX presentations, with themes, animations, charts, and review tools.",
+      "resembles": [
+        "Microsoft PowerPoint",
+        "Google Slides",
+        "Apple Keynote"
+      ],
+      "completeness": "Large implementation",
+      "completeness_notes": "About 220k code lines and 620 test files. Works locally before sign-in; includes an AI assistant.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Keep a local-first editing path that works before sign-in.",
+        "Separate authoring, presenting, and export as distinct modes of the same document."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product.",
+      "source": "everything",
+      "upstream_path": "src/presentation",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/presentation",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/presentation"
+      }
+    },
+    {
+      "id": "whiteboard",
+      "name": "Whiteboard",
+      "category": "Office",
+      "what_it_does": "Collaborative canvas for sketching and planning, with templates, facilitation tools, voting, polls, and Miro migration.",
+      "resembles": [
+        "Miro",
+        "Microsoft Whiteboard",
+        "FigJam"
+      ],
+      "completeness": "Large implementation",
+      "completeness_notes": "About 129k code lines and 155 test files. Contains a large committed scratch folder under tmp/; catalog size figures exclude that folder.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Group reusable canvas components into named categories.",
+        "Treat facilitation tools such as voting and polls as first-class board objects."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product. Ignore the committed tmp/ scratch copies.",
+      "source": "everything",
+      "upstream_path": "src/whiteboard",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/whiteboard",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/whiteboard"
+      }
+    },
+    {
+      "id": "pdf",
+      "name": "PDF",
+      "category": "Office",
+      "what_it_does": "PDF viewer and editor for organizing pages, redaction, scanning and OCR, forms, comments, certificates, comparison, and accessibility.",
+      "resembles": [
+        "Adobe Acrobat",
+        "PDF Expert"
+      ],
+      "completeness": "Large implementation",
+      "completeness_notes": "About 82k code lines and 582 test files. Uses PDF.js and pdf-lib.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Treat page organization, redaction, forms, and comparison as separate tools on one document.",
+        "Keep accessibility and certificate workflows beside the viewer rather than in a separate app."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product. Bundled fonts keep their own licenses.",
+      "source": "everything",
+      "upstream_path": "src/pdf",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/pdf",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/pdf"
+      }
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "category": "Office",
+      "what_it_does": "Free-form notebook with notebooks, sections, pages, tags, handwriting, tables, recordings, search, and password-protected sections.",
+      "resembles": [
+        "Microsoft OneNote",
+        "Evernote",
+        "Apple Notes"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 18k code lines and 19 test files. Includes page history, sharing, dictation, and an assistant.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Nest notebooks, sections, and pages, then add tags and search across that tree.",
+        "Protect sensitive sections without locking the whole notebook."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product.",
+      "source": "everything",
+      "upstream_path": "src/notes",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/notes",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/notes"
+      }
+    },
+    {
+      "id": "records",
+      "name": "Records",
+      "category": "Office",
+      "what_it_does": "Relational database that looks like a spreadsheet, with 27 field types, linked records, formulas, and grid, board, calendar, gallery, timeline, list, and form views.",
+      "resembles": [
+        "Airtable",
+        "Microsoft Access",
+        "Baserow"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 22k code lines and 22 test files. Good reference for no-code internal tools.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Define typed fields once, then render the same records as grid, board, calendar, gallery, timeline, list, or form.",
+        "Keep linked records and formulas in the data layer so every view stays consistent.",
+        "Check dependency licenses with a local script before shipping."
+      ],
+      "notes": "MIT reuse requires attribution. README labels the app alpha.",
+      "source": "everything",
+      "upstream_path": "src/records",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/records",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/records"
+      }
+    },
+    {
+      "id": "ai-site-builder",
+      "name": "AI Site Builder",
+      "category": "Office",
+      "what_it_does": "AI website and app builder with chat and visual editing, live preview, version history, templates, MCP connections, and publishing.",
+      "resembles": [
+        "Lovable",
+        "Replit",
+        "v0"
+      ],
+      "completeness": "Substantial implementation",
+      "completeness_notes": "About 143k code lines and 157 test files. Lives in a separate repository, not in the everything monorepo.",
+      "license": "Apache-2.0",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Pair chat editing with a live preview and a recoverable version history.",
+        "Keep templates, MCP connections, and publishing as explicit steps after generation."
+      ],
+      "notes": "Apache-2.0 reuse requires attribution and NOTICE handling. Third-party notices live in the builder repository.",
+      "source": "builder",
+      "upstream_path": ".",
+      "links": {
+        "repository": "https://github.com/HeyPuter/builder",
+        "folder_pinned": "https://github.com/HeyPuter/builder/tree/4e5f15419d2811ea9544e5db8c1125bce5d1b0b4",
+        "folder_current": "https://github.com/HeyPuter/builder"
+      }
+    },
+    {
+      "id": "meetings",
+      "name": "Meetings",
+      "category": "Collaboration",
+      "what_it_does": "Video meetings with screen sharing, chat, reactions, background effects, noise suppression, and calendar integration.",
+      "resembles": [
+        "Zoom",
+        "Google Meet",
+        "Microsoft Teams"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 17k code lines and 46 test files. Peer-to-peer WebRTC using Puter signaling and TURN relays; has a separately deployed rooms worker.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Keep signaling and room state in a small worker, and media on a peer connection.",
+        "Treat screen share, chat, and reactions as in-call tools rather than separate products."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/meetings",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/meetings",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/meetings"
+      }
+    },
+    {
+      "id": "teamchat",
+      "name": "Teamchat",
+      "category": "Collaboration",
+      "what_it_does": "Team messaging with workspaces, public and private channels, threads, direct messages, reactions, search, and voice huddles.",
+      "resembles": [
+        "Slack",
+        "Microsoft Teams",
+        "Google Chat"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 53k code lines and 175 test files. Documents scaling and search limits; each workspace owner runs a Puter worker.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Give each workspace a clear owner-controlled backend rather than a shared global store.",
+        "Document search and scaling limits in the product instead of implying unbounded history."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/teamchat",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/teamchat",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/teamchat"
+      }
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "category": "Collaboration",
+      "what_it_does": "Email client for reading and sending mail from a Puter @puter.email address, with folders, search, snooze, and notifications.",
+      "resembles": [
+        "Gmail",
+        "Microsoft Outlook",
+        "Apple Mail"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 21k code lines and 122 test files. Depends on Puter backend extensions emailrx and useremailtx.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Keep folders, search, snooze, and notifications as the core mailbox loop.",
+        "Separate receive and send paths so each can fail independently."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product.",
+      "source": "everything",
+      "upstream_path": "src/email",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/email",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/email"
+      }
+    },
+    {
+      "id": "contacts",
+      "name": "Contacts",
+      "category": "Collaboration",
+      "what_it_does": "Address book with search, tags, vCard import/export, AI-assisted contact entry, calendar integration, and an API for other apps.",
+      "resembles": [
+        "Google Contacts",
+        "Apple Contacts"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 10k code lines and 24 test files. Exposes the same operations to other Puter apps and as an MCP server.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Expose one versioned API that other apps and MCP clients can share.",
+        "Keep import/export, tags, and search on the same contact record."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/contacts",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/contacts",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/contacts"
+      }
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "category": "Collaboration",
+      "what_it_does": "Calendar with month, week, day, and list views, recurring events, invitations, booking links, and notifications.",
+      "resembles": [
+        "Google Calendar",
+        "Apple Calendar",
+        "Outlook Calendar"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 37k code lines and 81 test files. Integrates with Contacts, Meetings, and email workers.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Offer month, week, day, and list views over one event model.",
+        "Treat invitations, booking links, and notifications as calendar actions, not separate apps."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/calendar",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/calendar",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/calendar"
+      }
+    },
+    {
+      "id": "signatures",
+      "name": "Signatures",
+      "category": "Collaboration",
+      "what_it_does": "Document signing app where signers open private links without creating an account.",
+      "resembles": [
+        "DocuSign",
+        "Adobe Acrobat Sign",
+        "Dropbox Sign"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 15k code lines and 35 test files. Stores consent evidence, document fingerprints, and an audit trail; limits are listed under Scope notes in its README.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Let external signers open a private link with no account.",
+        "Store token hashes, consent evidence, and document fingerprints with the audit trail."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/signatures",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/signatures",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/signatures"
+      }
+    },
+    {
+      "id": "photo-studio",
+      "name": "Photo Studio",
+      "category": "Creative Tools",
+      "what_it_does": "Layer-based raster image editor with masks, selections, retouching, filters, text, and PSD import/export.",
+      "resembles": [
+        "Adobe Photoshop",
+        "Pixelmator"
+      ],
+      "completeness": "Large implementation",
+      "completeness_notes": "About 187k code lines and 624 test files. TypeScript; WebGPU compositor with WebGL2 fallback.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Keep layers, masks, and selections as the core document model.",
+        "Provide a GPU compositor with a documented fallback path."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product. Bundled fonts keep their own licenses.",
+      "source": "everything",
+      "upstream_path": "src/photo-studio",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/photo-studio",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/photo-studio"
+      }
+    },
+    {
+      "id": "video-studio",
+      "name": "Video Studio",
+      "category": "Creative Tools",
+      "what_it_does": "Multi-track video editor with transitions, keyframes, captions, background removal, and shared review copies.",
+      "resembles": [
+        "CapCut",
+        "Adobe Premiere Pro",
+        "Final Cut Pro",
+        "DaVinci Resolve"
+      ],
+      "completeness": "Large implementation",
+      "completeness_notes": "About 92k code lines and 281 test files. Includes bundled MediaPipe models and a mobile editor layout.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Share expiring review copies where reviewers comment on frames or ranges.",
+        "Keep a dedicated mobile editor layout instead of shrinking the desktop timeline."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product. Bundled models keep their own licenses.",
+      "source": "everything",
+      "upstream_path": "src/video-studio",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/video-studio",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/video-studio"
+      }
+    },
+    {
+      "id": "vector-studio",
+      "name": "Vector Studio",
+      "category": "Creative Tools",
+      "what_it_does": "Vector illustration editor with live objects, non-destructive effects, typography, and collaboration.",
+      "resembles": [
+        "Adobe Illustrator",
+        "CorelDRAW",
+        "Affinity Designer"
+      ],
+      "completeness": "Large implementation",
+      "completeness_notes": "About 190k code lines and 430 test files. Uses Rust/WebAssembly for heavy geometry.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Keep live objects and non-destructive effects editable after they are applied.",
+        "Move heavy geometry to a compiled module while the editor stays in the browser."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product. Dictionary data keeps its own license.",
+      "source": "everything",
+      "upstream_path": "src/vector-studio",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/vector-studio",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/vector-studio"
+      }
+    },
+    {
+      "id": "audio-studio",
+      "name": "Audio Studio",
+      "category": "Creative Tools",
+      "what_it_does": "Waveform and multitrack audio editor for recording, editing, restoration, mixing, and spectral editing.",
+      "resembles": [
+        "Adobe Audition",
+        "Sound Forge"
+      ],
+      "completeness": "Large implementation",
+      "completeness_notes": "About 109k code lines and 283 test files. Audio processing happens on the device; includes guided tutorials and Rust/WebAssembly code.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Process audio on the device and keep the waveform as the primary workspace.",
+        "Offer guided tutorials beside the editor for first-run recovery."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product.",
+      "source": "everything",
+      "upstream_path": "src/audio-studio",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/audio-studio",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/audio-studio"
+      }
+    },
+    {
+      "id": "music-studio",
+      "name": "Music Studio",
+      "category": "Creative Tools",
+      "what_it_does": "Pattern-based music production workstation with a channel rack, piano roll, playlist, mixer, and effects.",
+      "resembles": [
+        "FL Studio",
+        "Ableton Live",
+        "Logic Pro"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 40k code lines and 110 test files. Audio engine written in Rust and compiled to WebAssembly.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Separate pattern editing, arrangement, and mixing into named workspaces.",
+        "Keep the audio engine isolated from the UI so timing stays stable."
+      ],
+      "notes": "MIT reuse requires attribution. Unlike most other creative editors in this collection, this app is MIT. README labels it alpha.",
+      "source": "everything",
+      "upstream_path": "src/music-studio",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/music-studio",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/music-studio"
+      }
+    },
+    {
+      "id": "3d-studio",
+      "name": "3D Studio",
+      "category": "Creative Tools",
+      "what_it_does": "3D creation app covering modeling, sculpting, UV editing, nodes, animation, physics, rendering, and scripting.",
+      "resembles": [
+        "Autodesk Maya",
+        "SketchUp"
+      ],
+      "completeness": "Large implementation",
+      "completeness_notes": "About 426k code lines and 396 test files. The collection README lists Autodesk Maya and SketchUp; the app README describes it as a Blender alternative.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Keep modeling, UV, nodes, animation, and rendering as modes of one scene.",
+        "Publish third-party notices beside the app, including fonts and engine libraries."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product. Third-party notices flag some generated interoperability tables for legal review.",
+      "source": "everything",
+      "upstream_path": "src/3d",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/3d",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/3d"
+      }
+    },
+    {
+      "id": "cad",
+      "name": "CAD",
+      "category": "Engineering",
+      "what_it_does": "2D technical drafting with precise commands, layers, blocks, dimensions, and DWG/DXF exchange.",
+      "resembles": [
+        "AutoCAD",
+        "DraftSight",
+        "BricsCAD"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 43k code lines and 82 test files. Uses WebGL2.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Drive drafting from precise commands, layers, and dimensions rather than freehand drawing.",
+        "Treat DWG/DXF exchange as a first-class import and export path."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product.",
+      "source": "everything",
+      "upstream_path": "src/cad",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/cad",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/cad"
+      }
+    },
+    {
+      "id": "parametric",
+      "name": "Parametric",
+      "category": "Engineering",
+      "what_it_does": "Parametric 3D CAD and CAM with constrained sketches, an editable feature history, and additional simulation tools.",
+      "resembles": [
+        "SolidWorks",
+        "Autodesk Fusion",
+        "Autodesk Inventor"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 66k code lines and 88 test files. Uses the OpenCascade geometry kernel as a separate WebAssembly module.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Keep an editable feature history so earlier sketches and constraints can be revised.",
+        "Load a geometry kernel as a separate module from the editor UI."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product. The OpenCascade kernel is LGPL-2.1.",
+      "source": "everything",
+      "upstream_path": "src/parametric",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/parametric",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/parametric"
+      }
+    },
+    {
+      "id": "circuits",
+      "name": "Circuits",
+      "category": "Engineering",
+      "what_it_does": "Electronic schematic capture and PCB layout with autorouting, design checks, 3D viewing, and Gerber export.",
+      "resembles": [
+        "Altium Designer",
+        "Autodesk Eagle",
+        "OrCAD"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 25k code lines and 40 test files. Can save in the browser when signed out.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Keep schematic capture and board layout as linked views of one design.",
+        "Allow local save before an account is required."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product.",
+      "source": "everything",
+      "upstream_path": "src/circuits",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/circuits",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/circuits"
+      }
+    },
+    {
+      "id": "building-design",
+      "name": "Building Design",
+      "category": "Engineering",
+      "what_it_does": "Building information modeling with walls, floors, roofs, rooms, and generated plans, sections, elevations, and 3D views.",
+      "resembles": [
+        "Autodesk Revit",
+        "ArchiCAD",
+        "Vectorworks"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 38k code lines and 52 test files. Works without an account using browser storage.",
+      "license": "AGPL-3.0-only",
+      "reuse": "inspiration-only",
+      "patterns": [
+        "Generate plans, sections, and elevations from one building model.",
+        "Let the model work offline in browser storage before an account exists."
+      ],
+      "notes": "Inspiration only. Do not copy code into a product.",
+      "source": "everything",
+      "upstream_path": "src/building-design",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/building-design",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/building-design"
+      }
+    },
+    {
+      "id": "tasks",
+      "name": "Tasks",
+      "category": "Productivity",
+      "what_it_does": "Personal and shared to-do lists with recurring reminders, priorities, subtasks, and calendar integration.",
+      "resembles": [
+        "Todoist",
+        "Microsoft To Do",
+        "TickTick"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 11k code lines and 13 test files. Supports offline use, read-only sharing, and multi-user shared lists.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Store each shared item and each deletion separately so concurrent edits merge cleanly.",
+        "Support offline use and read-only sharing without changing the task model."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/tasks",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/tasks",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/tasks"
+      }
+    },
+    {
+      "id": "projects",
+      "name": "Projects",
+      "category": "Productivity",
+      "what_it_does": "Lightweight project management with kanban boards, timelines, milestones, assignees, comments, and attachments.",
+      "resembles": [
+        "Trello",
+        "Asana",
+        "monday.com"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 22k code lines and 29 test files. Aimed at small projects rather than enterprise project tracking.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Offer board and timeline views over the same project records.",
+        "Keep comments and attachments on the work item rather than in a separate inbox."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/projects",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/projects",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/projects"
+      }
+    },
+    {
+      "id": "wiki",
+      "name": "Wiki",
+      "category": "Productivity",
+      "what_it_does": "Workspace for documents and databases, with a block editor, nested pages, comments, and real-time sharing.",
+      "resembles": [
+        "Notion",
+        "Confluence",
+        "Coda"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 15k code lines and 21 test files. Uses Yjs for merging edits; viewer, commenter, and editor roles.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Merge concurrent edits with a CRDT and keep nested pages as the navigation model.",
+        "Separate viewer, commenter, and editor roles on shared pages."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/wiki",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/wiki",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/wiki"
+      }
+    },
+    {
+      "id": "time-tracking",
+      "name": "Time Tracking",
+      "category": "Productivity",
+      "what_it_does": "Timer and timesheets for billable hours by client, project, or task.",
+      "resembles": [
+        "Toggl Track",
+        "Harvest",
+        "Clockify"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 15k code lines and 11 test files. Timers survive reloads; includes weekly and monthly timesheets.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Keep a running timer that survives reloads.",
+        "Roll the same entries into weekly and monthly timesheets."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/time-tracking",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/time-tracking",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/time-tracking"
+      }
+    },
+    {
+      "id": "surveys",
+      "name": "Surveys",
+      "category": "Productivity",
+      "what_it_does": "Survey builder with 14 question types, conditional logic, themes, AI drafting, and response analysis.",
+      "resembles": [
+        "SurveyMonkey",
+        "Google Forms",
+        "Typeform"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 21k code lines and 19 test files. Respondents need no account; a per-owner worker collects and rechecks responses.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Let respondents submit without an account through a narrow public worker.",
+        "Validate responses again on the worker after the public form posts them."
+      ],
+      "notes": "MIT reuse requires attribution. README labels the app alpha.",
+      "source": "everything",
+      "upstream_path": "src/survey",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/survey",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/survey"
+      }
+    },
+    {
+      "id": "accounting",
+      "name": "Accounting",
+      "category": "Finance",
+      "what_it_does": "Double-entry bookkeeping with invoices, bills, bank statement import, reconciliation, and financial reports.",
+      "resembles": [
+        "QuickBooks Online",
+        "Xero",
+        "Wave Accounting"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 17k code lines and 15 test files. Maps imported CSV columns and skips previously imported bank lines.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Map imported CSV columns before posting bank lines.",
+        "Skip bank lines that were already imported so a retry does not duplicate entries."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/accounting",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/accounting",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/accounting"
+      }
+    },
+    {
+      "id": "invoicing",
+      "name": "Invoicing",
+      "category": "Finance",
+      "what_it_does": "Quotes, invoices, recurring invoices, payment reminders, receipts, and payment links.",
+      "resembles": [
+        "FreshBooks",
+        "Zoho Invoice",
+        "Wave Invoicing"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 22k code lines and 27 test files. Includes public share pages, PDF/print output, and backup and restore.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Carry a quote through invoice, reminder, receipt, and payment link without changing the customer record.",
+        "Offer public share pages and printable output beside the editor."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/invoicing",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/invoicing",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/invoicing"
+      }
+    },
+    {
+      "id": "expenses",
+      "name": "Expenses",
+      "category": "Finance",
+      "what_it_does": "Expense tracking with AI receipt OCR, expense reports, and reconciliation.",
+      "resembles": [
+        "Expensify",
+        "SAP Concur",
+        "Zoho Expense"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 6k code lines and 11 test files. The collection README lists no demo link. Folder is named expense.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Extract receipt fields with a vision model, then fall back to image-to-text plus text extraction.",
+        "Provide an in-memory backend mock and a phone-sized preview for local development."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/expense",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/expense",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/expense"
+      }
+    },
+    {
+      "id": "cap-table",
+      "name": "Cap Table",
+      "category": "Finance",
+      "what_it_does": "Company ownership and equity management covering shares, options, fundraising, and transaction history.",
+      "resembles": [
+        "Carta",
+        "Pulley"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 39k code lines and 49 test files. Keeps an actor-attributed history with before/after records; generates a large static documentation site.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Record actor-attributed changes with before and after values, and recover interrupted writes.",
+        "Build crawlable static docs with metadata, breadcrumbs, and a sitemap, separate from the signed-in app."
+      ],
+      "notes": "MIT reuse requires attribution. The audit trail is an application history, not a tamper-proof record against the account owner.",
+      "source": "everything",
+      "upstream_path": "src/cap-table",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/cap-table",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/cap-table"
+      }
+    },
+    {
+      "id": "crm",
+      "name": "CRM",
+      "category": "Business",
+      "what_it_does": "Sales CRM with leads, companies, deal stages, follow-ups, meeting history, playbooks, and forecasts.",
+      "resembles": [
+        "Salesforce",
+        "HubSpot CRM",
+        "Pipedrive"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 23k code lines and 25 test files. Includes a mobile preview page and a mocked backend page.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Keep leads, companies, and deals on one pipeline with follow-ups and meeting history.",
+        "Ship a mocked backend and a mobile preview for local review."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/crm",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/crm",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/crm"
+      }
+    },
+    {
+      "id": "help-desk",
+      "name": "Help Desk",
+      "category": "Business",
+      "what_it_does": "Support desk with a shared ticket inbox, customer help center, macros, automations, service-level targets, and reports.",
+      "resembles": [
+        "Zendesk",
+        "Freshdesk",
+        "Intercom",
+        "Help Scout"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 22k code lines and 36 test files. Has separate client, customer portal, and server-side worker code.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Split agent inbox, customer portal, and worker so each surface has a narrow job.",
+        "Keep macros, automations, and service-level targets on the ticket rather than in a separate admin app."
+      ],
+      "notes": "MIT reuse requires attribution. README labels the app alpha.",
+      "source": "everything",
+      "upstream_path": "src/help-desk",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/help-desk",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/help-desk"
+      }
+    },
+    {
+      "id": "contracts",
+      "name": "Contracts",
+      "category": "Business",
+      "what_it_does": "Contract repository tracking renewals, notice deadlines, recurring obligations, and related contacts.",
+      "resembles": [
+        "ContractSafe",
+        "Juro"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 11k code lines and 9 test files. AI suggests obligations from contract text; users review suggestions before saving.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Preview mapped CSV rows before saving, and put unmapped columns into notes.",
+        "Extract obligations from contract text, ask before OCR fallback, and require human review before save.",
+        "Keep one current occurrence of each recurring obligation plus a history of completed ones, and export deadlines as calendar files or a revocable feed."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/contracts",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/contracts",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/contracts"
+      }
+    },
+    {
+      "id": "point-of-sale",
+      "name": "Point of Sale",
+      "category": "Business",
+      "what_it_does": "Shop register with product catalog, checkout, receipts, refunds, cash reconciliation, and sales reports.",
+      "resembles": [
+        "Square POS",
+        "Shopify POS",
+        "Lightspeed"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 24k code lines and 29 test files. Supports offline use; records payments without requiring a payment processor.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Keep checkout usable offline and reconcile cash at close.",
+        "Record payments without requiring a live payment processor."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/pos",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/pos",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/pos"
+      }
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory",
+      "category": "Business",
+      "what_it_does": "Inventory manager for products, stock by location, barcodes, suppliers, purchase orders, and low-stock alerts.",
+      "resembles": [
+        "Zoho Inventory",
+        "Sortly",
+        "inFlow Inventory"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 25k code lines and 34 test files. Uses immutable commits so retried writes do not duplicate stock movements; has a static public help site.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Use unique commit keys so a retried write does not duplicate a stock movement.",
+        "Publish a static public help site beside the signed-in inventory app."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/inventory",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/inventory",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/inventory"
+      }
+    },
+    {
+      "id": "assets",
+      "name": "Assets",
+      "category": "Business",
+      "what_it_does": "Intended asset tracker for laptops, tools, warranties, assignments, maintenance, and return dates.",
+      "resembles": [
+        "Asset Panda",
+        "EZOfficeInventory"
+      ],
+      "completeness": "Placeholder only",
+      "completeness_notes": "No application code. Only README, icons, HTML shell, and build configuration are present. index.html loads /src/main.js, which does not exist. Upstream CI skips this folder.",
+      "license": "MIT",
+      "reuse": "no-implementation",
+      "patterns": [
+        "Do not treat this folder as a reference implementation; the described product is not implemented."
+      ],
+      "notes": "Placeholder only. There is no application code to reuse.",
+      "source": "everything",
+      "upstream_path": "src/assets",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/assets",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/assets"
+      }
+    },
+    {
+      "id": "hiring",
+      "name": "Hiring",
+      "category": "Business",
+      "what_it_does": "Hiring workflow with job pages, candidate pipeline, interview scheduling, scorecards, offers, and onboarding.",
+      "resembles": [
+        "Greenhouse",
+        "Lever",
+        "Workable"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 22k code lines and 28 test files. Includes public job pages.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Publish public job pages, then move candidates through pipeline, interviews, scorecards, and offers.",
+        "Keep onboarding as the last stage of the same hiring record."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/hiring",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/hiring",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/hiring"
+      }
+    },
+    {
+      "id": "shifts",
+      "name": "Shifts",
+      "category": "Business",
+      "what_it_does": "Shift scheduling with employee availability, assignments, swap requests, attendance, and labor budgets.",
+      "resembles": [
+        "Deputy",
+        "When I Work",
+        "Homebase"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 17k code lines and 29 test files. Includes restore points and offline support.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Schedule from availability, then handle swaps and attendance on the same shift record.",
+        "Keep restore points so a bad schedule change can be rolled back."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/shifts",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/shifts",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/shifts"
+      }
+    },
+    {
+      "id": "childcare",
+      "name": "Childcare",
+      "category": "Business",
+      "what_it_does": "Childcare center management for check-in, children, families, staff, activities, messages, and billing.",
+      "resembles": [
+        "brightwheel",
+        "Procare",
+        "HiMama"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 20k code lines and 71 test files. README says not to use for real children's records or billing yet.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Keep check-in, family records, staff, and billing on one center workspace.",
+        "Treat children's records as high-sensitivity data and do not copy this alpha app into production use."
+      ],
+      "notes": "MIT reuse requires attribution. README labels the app alpha and says not to use it for real children's records or billing yet.",
+      "source": "everything",
+      "upstream_path": "src/childcare",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/childcare",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/childcare"
+      }
+    },
+    {
+      "id": "field-service",
+      "name": "Field Service",
+      "category": "Business",
+      "what_it_does": "Service business manager for clients, requests, quotes, jobs, scheduling, invoices, timesheets, and payments.",
+      "resembles": [
+        "Jobber",
+        "Housecall Pro",
+        "ServiceTitan"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 21k code lines and 34 test files. Team members work through a worker deployed in the business owner's account.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Route team members through an owner-controlled worker instead of sharing the owner's full account.",
+        "Carry a request through quote, job, schedule, invoice, and payment."
+      ],
+      "notes": "MIT reuse requires attribution. README labels the app alpha.",
+      "source": "everything",
+      "upstream_path": "src/field-service",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/field-service",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/field-service"
+      }
+    },
+    {
+      "id": "legal",
+      "name": "Legal",
+      "category": "Business",
+      "what_it_does": "Legal practice management for matters, contacts, conflict checks, time, billing, trust accounting, and documents.",
+      "resembles": [
+        "Clio",
+        "MyCase",
+        "PracticePanther"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 29k code lines and 31 test files. README says not to use for real client matters yet.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Run conflict checks before a matter proceeds.",
+        "Keep time, billing, trust accounting, and documents on the matter record."
+      ],
+      "notes": "MIT reuse requires attribution. README labels the app alpha and says not to use it for real client matters yet.",
+      "source": "everything",
+      "upstream_path": "src/legal",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/legal",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/legal"
+      }
+    },
+    {
+      "id": "fleet",
+      "name": "Fleet",
+      "category": "Business",
+      "what_it_does": "Fleet maintenance manager for vehicles, inspections, issues, service reminders, renewals, work orders, fuel, and parts.",
+      "resembles": [
+        "Fleetio",
+        "Samsara Fleet Maintenance",
+        "Whip Around"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 24k code lines and 62 test files. Tracks recurring registration, insurance, and driver license renewals.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Track recurring registration, insurance, and license renewals as first-class reminders.",
+        "Connect inspections and issues to work orders, fuel, and parts."
+      ],
+      "notes": "MIT reuse requires attribution. README labels the app alpha.",
+      "source": "everything",
+      "upstream_path": "src/fleet",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/fleet",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/fleet"
+      }
+    },
+    {
+      "id": "property-management",
+      "name": "Property Management",
+      "category": "Business",
+      "what_it_does": "Property management for properties, units, leases, tenants, rent, accounting, maintenance, and reports.",
+      "resembles": [
+        "Buildium",
+        "AppFolio",
+        "Rent Manager"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 33k code lines and 30 test files. The collection README lists no demo link.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Keep properties, units, leases, and tenants as the core hierarchy.",
+        "Connect rent, accounting, and maintenance to that hierarchy."
+      ],
+      "notes": "MIT reuse requires attribution. README labels the app alpha.",
+      "source": "everything",
+      "upstream_path": "src/property-management",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/property-management",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/property-management"
+      }
+    },
+    {
+      "id": "api-client",
+      "name": "API Client",
+      "category": "Developer Tools",
+      "what_it_does": "Browser HTTP and GraphQL request client with collections, variables, authentication options, and request tests.",
+      "resembles": [
+        "Postman",
+        "Insomnia",
+        "Hoppscotch"
+      ],
+      "completeness": "Implemented, but labeled alpha by its README",
+      "completeness_notes": "About 32k code lines and 35 test files. Can send requests directly or through Puter's relay.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Save collections and variables so a request can be replayed.",
+        "Offer a direct send path and a relay path when the browser cannot call the target."
+      ],
+      "notes": "MIT reuse requires attribution. README labels the app alpha.",
+      "source": "everything",
+      "upstream_path": "src/api-client",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/api-client",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/api-client"
+      }
+    },
+    {
+      "id": "chess",
+      "name": "Chess",
+      "category": "Games",
+      "what_it_does": "Chess against the computer, locally with another person, or online, with clocks and PGN export.",
+      "resembles": [
+        "Chess.com",
+        "Lichess"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 8k code lines and 11 test files. Chess piece images are CC BY-SA 3.0.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Support computer, local, and online play over one rules engine.",
+        "Keep clocks and PGN export as match records, not as a separate product."
+      ],
+      "notes": "MIT reuse requires attribution. Piece images are CC BY-SA 3.0 and keep that license.",
+      "source": "everything",
+      "upstream_path": "src/chess",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/chess",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/chess"
+      }
+    },
+    {
+      "id": "backgammon",
+      "name": "Backgammon",
+      "category": "Games",
+      "what_it_does": "Backgammon against the computer, locally, or online, including a doubling cube and clocks.",
+      "resembles": [
+        "Backgammon game"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 10k code lines and 14 test files. Online games use the Puter Peer API.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Keep the doubling cube and clocks as match state beside the board.",
+        "Use a peer connection for online play after local rules are solid."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/backgammon",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/backgammon",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/backgammon"
+      }
+    },
+    {
+      "id": "checkers",
+      "name": "Checkers",
+      "category": "Games",
+      "what_it_does": "American checkers against the computer, locally, or online.",
+      "resembles": [
+        "Checkers game"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 8k code lines and 15 test files. Online games use the Puter Peer API.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Share one rules engine across computer, local, and online modes.",
+        "Add online play only after local move validation is complete."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/checkers",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/checkers",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/checkers"
+      }
+    },
+    {
+      "id": "solitaire",
+      "name": "Solitaire",
+      "category": "Games",
+      "what_it_does": "Klondike solitaire with one- or three-card draws and optional Vegas scoring, plus Spider solitaire.",
+      "resembles": [
+        "Microsoft Solitaire Collection"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 5k code lines and 14 test files. Rules adapters separate each game's rules from saving and statistics. README states the default MIT license; the root entry of its package-lock.json says ISC.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Keep each game's rules in an adapter, separate from saving and statistics.",
+        "Offer draw-count and scoring variants without forking the whole game."
+      ],
+      "notes": "MIT reuse requires attribution. README states MIT; the root package-lock entry says ISC. Confirm the license file before reuse. Vendored playing cards are Unlicense.",
+      "source": "everything",
+      "upstream_path": "src/solitaire",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/solitaire",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/solitaire"
+      }
+    },
+    {
+      "id": "sudoku",
+      "name": "Sudoku",
+      "category": "Games",
+      "what_it_does": "Sudoku with generated and graded puzzles, daily puzzles, and hints that explain the reasoning.",
+      "resembles": [
+        "Sudoku game"
+      ],
+      "completeness": "Implemented, with tests",
+      "completeness_notes": "About 6k code lines and 17 test files. Cloud account is optional.",
+      "license": "MIT",
+      "reuse": "reuse-with-attribution",
+      "patterns": [
+        "Generate and grade puzzles, then explain hints instead of only filling a cell.",
+        "Keep a cloud account optional for daily puzzles and progress."
+      ],
+      "notes": "MIT reuse requires attribution.",
+      "source": "everything",
+      "upstream_path": "src/sudoku",
+      "links": {
+        "repository": "https://github.com/HeyPuter/everything",
+        "folder_pinned": "https://github.com/HeyPuter/everything/tree/29453aee8ca22aa6128d7eb7a5e91353de000631/src/sudoku",
+        "folder_current": "https://github.com/HeyPuter/everything/tree/main/src/sudoku"
+      }
+    }
+  ]
+}
